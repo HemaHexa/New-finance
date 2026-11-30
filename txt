@@ -1,0 +1,177 @@
+Created 3 todos
+
+Searched for regex `timestamp|ts|datetime|timezone|IST|UTC|current_timestamp|fromtimestamp|to_datetime` (`**/{Market_ticker/**,silver_news/**,gold/**,dashboard/**,config/**,main_v4.py}`), 200 results
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/dashboard/dap.py#1-1), lines 1 to 260
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/Market_ticker/stock_producer.py#1-1), lines 1 to 260
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/Market_ticker/silver/stock_silver.py#1-1), lines 1 to 260
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/Market_ticker/silver/stock_silver.py#150-150), lines 150 to 360
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/dashboard/dap.py#248-248), lines 248 to 455
+
+Searched for regex `window_end|window_start|computed_at|Timestamp|current_timestamp|now\(|withWatermark|groupBy` (`**/gold/gold_job_v4.py`), 34 results
+
+Read skill [python-fact-grounded-coding](file:///c%3A/Users/2000209445/.vscode/extensions/ms-python.vscode-pylance-2026.4.1/skills/python-fact-grounded-coding/SKILL.md?vscodeLinkType%3Dskill)
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/gold/gold_storage.py#57-57), lines 57 to 180
+
+Searched for regex `ingested_at|timestamp|get_timestamp|fetched_at` (`**/Market_ticker/stock_producer.py`), 23 results
+
+Searched for regex `window_end|computed_at|gold_stock_metrics` (`**/data/**`), 30 results
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/gold/gold_job_v4.py#50-50), lines 50 to 170
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/config/database.py#1-1), lines 1 to 90
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/dashboard/app.py#451-451), lines 451 to 470
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/Market_ticker/stock_producer.py#315-315), lines 315 to 415
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/Market_ticker/stock_producer.py#570-570), lines 570 to 595
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/gold/gold_job_v4.py#260-260), lines 260 to 390
+
+Read [](file:///c%3A/Users/2000209445/Desktop/FINTEL_UPDATE/gold/gold_job_v4.py#440-440), lines 440 to 480
+
+Configuring a Python Environment
+Completed with input: {}
+
+
+Completed with input: {}
+
+Fetching Python executable information for .venv (3.12.2)
+Completed with input: {
+  "resourcePath": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE"
+}
+
+Ran `pylanceRunCodeSnippet` 
+Completed with input: {
+  "workspaceRoot": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE",
+  "codeSnippet": "from datetime import datetime, timezone\nfrom zoneinfo import ZoneInfo\nfrom pathlib import Path\nimport os\nfrom dotenv import load_dotenv\nimport psycopg\nroot=Path(r'C:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE')\nload_dotenv(root/'.env')\nprint('now_local=',datetime.now().isoformat())\nprint('now_utc=',datetime.now(timezone.utc).isoformat())\nprint('now_ist=',datetime.now(ZoneInfo('Asia/Kolkata')).isoformat())\nwith psycopg.connect(host=os.getenv('FINTEL_PG_HOST','localhost'),port=int(os.getenv('FINTEL_PG_PORT','5432')),dbname=os.getenv('FINTEL_PG_DB'),user=os.getenv('FINTEL_PG_USER'),password=os.getenv('FINTEL_PG_PASSWORD'),options='-c timezone=UTC') as conn:\n    with conn.cursor() as cur:\n        cur.execute(\"SELECT window_end, computed_at FROM fintel_gold.gold_stock_metrics ORDER BY window_end DESC LIMIT 5\")\n        print('stock_rows=',cur.fetchall())\n        cur.execute(\"SELECT window_end, computed_at FROM fintel_gold.gold_sentiment_price ORDER BY window_end DESC LIMIT 5\")\n        print('joined_rows=',cur.fetchall())\n        cur.execute(\"SHOW timezone\")\n        print('pg_timezone=',cur.fetchone())",
+  "timeout": 30000
+}
+
+Configuring a Python Environment
+Completed with input: {
+  "pythonPath": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\gold_venv\\Scripts\\python.exe"
+}
+
+Ran `pylanceRunCodeSnippet` 
+Completed with input: {
+  "workspaceRoot": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE",
+  "pythonPath": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\gold_venv\\Scripts\\python.exe",
+  "codeSnippet": "from datetime import datetime, timezone\nfrom zoneinfo import ZoneInfo\nfrom pathlib import Path\nimport os\nfrom dotenv import load_dotenv\nimport psycopg\nroot=Path(r'C:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE')\nload_dotenv(root/'.env')\nprint('now_local=',datetime.now().isoformat())\nprint('now_utc=',datetime.now(timezone.utc).isoformat())\nprint('now_ist=',datetime.now(ZoneInfo('Asia/Kolkata')).isoformat())\nwith psycopg.connect(host=os.getenv('FINTEL_PG_HOST','localhost'),port=int(os.getenv('FINTEL_PG_PORT','5432')),dbname=os.getenv('FINTEL_PG_DB'),user=os.getenv('FINTEL_PG_USER'),password=os.getenv('FINTEL_PG_PASSWORD'),options='-c timezone=UTC') as conn:\n    with conn.cursor() as cur:\n        cur.execute(\"SELECT window_end, computed_at FROM fintel_gold.gold_stock_metrics ORDER BY window_end DESC LIMIT 5\")\n        print('stock_rows=',cur.fetchall())\n        cur.execute(\"SELECT window_end, computed_at FROM fintel_gold.gold_sentiment_price ORDER BY window_end DESC LIMIT 5\")\n        print('joined_rows=',cur.fetchall())\n        cur.execute(\"SHOW timezone\")\n        print('pg_timezone=',cur.fetchone())",
+  "timeout": 30000
+}
+
+Ran `pylanceRunCodeSnippet` 
+Completed with input: {
+  "workspaceRoot": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE",
+  "pythonPath": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\gold_venv\\Scripts\\python.exe",
+  "codeSnippet": "from pyspark.sql import SparkSession\nspark=(SparkSession.builder.master('local[1]').appName('timestamp-audit').config('spark.sql.session.timeZone','UTC').getOrCreate())\npath=r'C:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\Market_ticker\\silver\\data\\stock_silver'\ndf=spark.read.format('delta').load(path)\nprint('columns=',df.columns)\nprint('latest=')\ndf.orderBy('market_timestamp',ascending=False).select('symbol','timestamp','fetched_at','ingested_at','market_timestamp','fetched_timestamp','publication_timestamp','silver_ingested_at','source').show(20,False)\nspark.stop()",
+  "timeout": 120000
+}
+
+Read [](file:///c%3A/Users/2000209445/AppData/Roaming/Code/User/workspaceStorage/f41ac890ed5b23b51c2d8599518808ef/GitHub.copilot-chat/chat-session-resources/d81deb91-ec4e-4730-b381-1a96f6f8f8af/call_zacSju1NHCEZeNitvMhAaKVN__vscode-1796011826789/content.txt#1-1), lines 1 to 80
+
+Ran `pylanceRunCodeSnippet` 
+Completed with input: {
+  "workspaceRoot": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE",
+  "pythonPath": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\gold_venv\\Scripts\\python.exe",
+  "codeSnippet": "import os\nos.environ['PYSPARK_PYTHON']=r'C:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\gold_venv\\Scripts\\python.exe'\nos.environ['PYSPARK_DRIVER_PYTHON']=r'C:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\gold_venv\\Scripts\\python.exe'\nfrom pyspark.sql import SparkSession\nspark=(SparkSession.builder.master('local[1]').appName('timestamp-audit').config('spark.sql.session.timeZone','UTC').getOrCreate())\npath=r'C:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\Market_ticker\\silver\\data\\stock_silver'\ndf=spark.read.format('delta').load(path)\nprint('columns=',df.columns)\ndf.orderBy('market_timestamp',ascending=False).select('symbol','timestamp','fetched_at','ingested_at','market_timestamp','fetched_timestamp','publication_timestamp','silver_ingested_at','source').show(20,False)\nspark.stop()",
+  "timeout": 120000
+}
+
+Read [](file:///c%3A/Users/2000209445/AppData/Roaming/Code/User/workspaceStorage/f41ac890ed5b23b51c2d8599518808ef/GitHub.copilot-chat/chat-session-resources/d81deb91-ec4e-4730-b381-1a96f6f8f8af/call_nbT9gHabJGTwetSvJxJA0BUC__vscode-1796011826791/content.txt#1-1), lines 1 to 120
+
+Ran `pylanceRunCodeSnippet` 
+Completed with input: {
+  "workspaceRoot": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE",
+  "pythonPath": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\gold_venv\\Scripts\\python.exe",
+  "codeSnippet": "mods=['deltalake','delta','pandas','pyarrow']\nfor m in mods:\n try:\n  mod=__import__(m); print(m,'yes',getattr(mod,'__version__',''))\n except Exception as e: print(m,'no',type(e).__name__)",
+  "timeout": 30000
+}
+
+Ran `pylanceRunCodeSnippet` 
+Completed with input: {
+  "workspaceRoot": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE",
+  "pythonPath": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\gold_venv\\Scripts\\python.exe",
+  "codeSnippet": "import os\nos.environ['PYSPARK_PYTHON']=r'C:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\gold_venv\\Scripts\\python.exe'\nos.environ['PYSPARK_DRIVER_PYTHON']=r'C:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\gold_venv\\Scripts\\python.exe'\nfrom pyspark.sql import SparkSession\nfrom delta import configure_spark_with_delta_pip\nb=(SparkSession.builder.master('local[1]').appName('timestamp-audit').config('spark.sql.session.timeZone','UTC').config('spark.ui.enabled','false'))\nspark=configure_spark_with_delta_pip(b).getOrCreate()\npath=r'C:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\Market_ticker\\silver\\data\\stock_silver'\ndf=spark.read.format('delta').load(path)\nprint('count=',df.count())\nprint('columns=',df.columns)\ndf.orderBy('market_timestamp',ascending=False).select('symbol','timestamp','fetched_at','ingested_at','market_timestamp','fetched_timestamp','publication_timestamp','silver_ingested_at','source').show(20,False)\nspark.stop()",
+  "timeout": 180000
+}
+
+Read [](file:///c%3A/Users/2000209445/AppData/Roaming/Code/User/workspaceStorage/f41ac890ed5b23b51c2d8599518808ef/GitHub.copilot-chat/chat-session-resources/d81deb91-ec4e-4730-b381-1a96f6f8f8af/call_49aUBkHvpsHBiYjXpdq0USCL__vscode-1796011826794/content.txt#1-1), lines 1 to 100
+
+Read [](file:///c%3A/Users/2000209445/AppData/Roaming/Code/User/workspaceStorage/f41ac890ed5b23b51c2d8599518808ef/GitHub.copilot-chat/chat-session-resources/d81deb91-ec4e-4730-b381-1a96f6f8f8af/call_49aUBkHvpsHBiYjXpdq0USCL__vscode-1796011826794/content.txt#100-100), lines 100 to 200
+
+Ran `pylanceRunCodeSnippet` 
+Completed with input: {
+  "workspaceRoot": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE",
+  "pythonPath": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\gold_venv\\Scripts\\python.exe",
+  "codeSnippet": "from pathlib import Path\nprint('hadoop=',(Path(r'C:\\hadoop\\bin\\winutils.exe').exists()))\nimport glob,os\nbase=r'C:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\Market_ticker\\silver\\data\\stock_silver'\nprint('parquet_files=',len(glob.glob(base+r'\\**\\*.parquet',recursive=True)))\nprint('delta_log=',glob.glob(base+r'\\_delta_log\\*')[-5:])",
+  "timeout": 30000
+}
+
+Ran `pylanceRunCodeSnippet` 
+Completed with input: {
+  "workspaceRoot": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE",
+  "pythonPath": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\gold_venv\\Scripts\\python.exe",
+  "codeSnippet": "import os\nos.environ['HADOOP_HOME']=r'C:\\hadoop'\nos.environ['PATH']=r'C:\\hadoop\\bin'+os.pathsep+os.environ.get('PATH','')\nos.environ['PYSPARK_PYTHON']=r'C:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\gold_venv\\Scripts\\python.exe'\nos.environ['PYSPARK_DRIVER_PYTHON']=r'C:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\gold_venv\\Scripts\\python.exe'\nfrom pyspark.sql import SparkSession\nfrom delta import configure_spark_with_delta_pip\nb=(SparkSession.builder.master('local[1]').appName('timestamp-audit').config('spark.sql.session.timeZone','UTC').config('spark.ui.enabled','false'))\nspark=configure_spark_with_delta_pip(b).getOrCreate()\npath=r'C:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\Market_ticker\\silver\\data\\stock_silver'\ndf=spark.read.format('delta').load(path)\nprint('count=',df.count())\nprint('columns=',df.columns)\ndf.orderBy('publication_timestamp',ascending=False).select('symbol','timestamp','fetched_at','ingested_at','market_timestamp','fetched_timestamp','publication_timestamp','silver_ingested_at','source').show(30,False)\nspark.stop()",
+  "timeout": 180000
+}
+
+Read [](file:///c%3A/Users/2000209445/AppData/Roaming/Code/User/workspaceStorage/f41ac890ed5b23b51c2d8599518808ef/GitHub.copilot-chat/chat-session-resources/d81deb91-ec4e-4730-b381-1a96f6f8f8af/call_osaEMLVMnE6upBR1xUlyg1J1__vscode-1796011826798/content.txt#100-100), lines 100 to 180
+
+Read [](file:///c%3A/Users/2000209445/AppData/Roaming/Code/User/workspaceStorage/f41ac890ed5b23b51c2d8599518808ef/GitHub.copilot-chat/chat-session-resources/d81deb91-ec4e-4730-b381-1a96f6f8f8af/call_osaEMLVMnE6upBR1xUlyg1J1__vscode-1796011826798/content.txt#180-180), lines 180 to 260
+
+Ran `pylanceRunCodeSnippet` 
+Completed with input: {
+  "workspaceRoot": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE",
+  "pythonPath": "c:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\gold_venv\\Scripts\\python.exe",
+  "codeSnippet": "import pyarrow.dataset as ds\nbase=r'C:\\Users\\2000209445\\Desktop\\FINTEL_UPDATE\\Market_ticker\\silver\\data\\stock_silver'\nd=ds.dataset(base,format='parquet',exclude_invalid_files=True)\ncols=['symbol','timestamp','fetched_at','ingested_at','market_timestamp','fetched_timestamp','publication_timestamp','silver_ingested_at','source']\nprint([c for c in cols if c in d.schema.names])\nframe=d.to_table(columns=[c for c in cols if c in d.schema.names]).to_pandas()\nprint('rows=',len(frame))\nfor c in ['market_timestamp','fetched_timestamp','publication_timestamp','silver_ingested_at']:\n if c in frame:\n  print(c,'max=',frame[c].max())\nprint(frame.sort_values('publication_timestamp',ascending=False).head(30).to_string(index=False))",
+  "timeout": 180000
+}
+
+Completed: *Trace timestamp fields and conversions across pipeline* (1/3)
+
+## Root cause
+
+**This is not double UTC-to-IST conversion.**  
+The dashboard’s dap.py conversion occurs once:
+
+- PostgreSQL session: UTC
+- PG timestamps: UTC
+- Dashboard: converts UTC → `Asia/Kolkata`
+
+## Verified runtime evidence
+
+- PostgreSQL latest `window_end`: `2026-11-30 10:55 UTC`
+- This correctly renders as **16:25 IST**
+- Runtime UTC was `05:44 UTC`, so the latest stored Gold window is about **five hours ahead**
+- Silver’s latest publication timestamp was `05:43 UTC`, which matches the actual producer time
+- PostgreSQL `gold_stock_metrics.computed_at` also showed `11:13 UTC`, inconsistent with the current UTC clock
+
+Therefore, future timestamps are entering or being retained in the Gold/PostgreSQL stage; they are not being created by Stock Producer in the currently observed Silver records.
+
+## Responsible timestamp-defect path
+
+The producer file responsible for timezone-ambiguous stock timestamps is:
+
+**stock_producer.py**
+
+At the Economic Times fallback:
+
+- `nse.get("updatedDateTime")` is emitted directly.
+- If that API value contains an IST/local time without an offset, it is timezone-ambiguous.
+
+Then **stock_silver.py** parses it with:
+
+- `spark.sql.session.timeZone = "UTC"`
+- `F.try_to_timestamp(...)`
+
+That treats the ambiguous/local timestamp as UTC, shifting the resulting Gold windows and making them appear future or incorrectly offset.
+
+**No code was modified.**
