@@ -1,13 +1,18 @@
-# JARVIS – Mavericks Gen AI Designathon Presentation Script
-**Duration: Maximum 12 minutes**
+JARVIS – Complete Mavericks Gen AI Designathon Presentation Script
 
-## Slide 1 – Introduction
+Project: AI Disruption Recovery & Asset Response Orchestrator
+
+Target Duration: 12 Minutes
+
+---
+
+SLIDE 1 – INTRODUCTION
 
 Good morning, everyone.
 
 We are Team JARVIS, and today we are here to present our solution for the Mavericks Gen AI Designathon.
 
-Our project is titled **JARVIS – AI Disruption Recovery and Asset Response Orchestrator**.
+Our project is titled JARVIS – AI Disruption Recovery and Asset Response Orchestrator.
 
 The idea behind JARVIS is to transform how transportation disruptions are managed.
 
@@ -15,21 +20,21 @@ In transportation, disruptions are sometimes unavoidable. But the way we identif
 
 That is exactly what we aim to achieve through JARVIS: from disruption to recovery, smarter decisions and faster action.
 
-## Slide 2 – Team Details
+SLIDE 2 – TEAM DETAILS
 
 We are a team of four members: Hema Meena, Abirami, Jayashri and Sakshi.
 
 Together, we worked on designing and developing JARVIS as an end-to-end prototype, covering the frontend, backend, multi-agent orchestration, operational decision logic and recovery workflow.
 
-## Slide 3 – Problem Statement and Business Impact
+SLIDE 3 – PROBLEM STATEMENT AND BUSINESS IMPACT
 
-Before explaining our solution, let us understand the actual problem.
+Before explaining our solution, let us understand the problem we are trying to solve.
 
 Imagine an airport experiencing heavy rainfall, resulting in a runway closure.
 
-At first, it may look like a simple flight delay. But in reality, one disruption can create multiple connected problems.
+Initially, it may look like just a flight delay. But in reality, one disruption can create multiple connected problems.
 
-A delayed flight can cause passengers to miss their connecting flights. Aircraft schedules can be affected. Crew members may approach their duty-time limits. Other services may also experience delays.
+A delayed flight can cause passengers to miss connecting flights. Aircraft schedules can be affected. Crew members may approach their duty-time limits, and other services may also experience delays.
 
 Now imagine an operations controller trying to manage all of this.
 
@@ -47,13 +52,13 @@ And third, better communication with passengers through personalized journey upd
 
 JARVIS is designed to address all three.
 
-## Slide 4 – Proposed Solution
+SLIDE 4 – PROPOSED SOLUTION
 
 Our proposed solution is JARVIS, a multi-agent disruption management platform.
 
-It connects six important activities: disruption detection, impact assessment, asset fault diagnosis, recovery planning, controller approval and traveler communication.
+It connects the entire process, starting from disruption detection and impact assessment to infrastructure fault diagnosis, recovery planning, controller approval and passenger communication.
 
-One important feature is that we do not simply generate a recovery recommendation and execute it.
+One important feature is that we do not simply generate one recovery recommendation and execute it.
 
 We compare multiple recovery alternatives against a do-nothing baseline.
 
@@ -63,7 +68,7 @@ Finally, the controller remains in control of the decision.
 
 This gives us a combination of intelligent automation, explainability and human supervision.
 
-## Slide 5 – Technologies Used
+SLIDE 5 – TECHNOLOGIES USED
 
 Coming to the technology stack, our frontend is developed using React 18, JavaScript and Vite. Axios is used for communication between the frontend and backend.
 
@@ -77,21 +82,21 @@ PostgreSQL is used for persistent operational records and workflow information, 
 
 We also use external JSON datasets for operational information such as schedules, bookings, crew and asset configurations.
 
-Docker Compose is included for containerized setup.
+HTTPX is used for HTTP communication, and Docker Compose supports our containerized setup.
 
-## Slide 6 – Generative AI and Multi-Agent Orchestration
+SLIDE 6 – GENERATIVE AI AND MULTI-AGENT ORCHESTRATION
 
 Now, this is one of the most important parts of our solution: how we use Generative AI.
 
 We use LangGraph to coordinate four specialized agents.
 
-The first is the **Detection Agent**. It explains the detected disruption and the evidence that triggered it.
+The first is the Detection Agent. It identifies and explains the detected disruption and the evidence that triggered it.
 
-The second is the **Impact Analysis Agent**. It summarizes the affected services, passengers and crew.
+The second is the Impact Analysis Agent. It summarizes the affected services, passengers, connections and crew.
 
-The third is the **Infrastructure Triage Agent**. It explains the diagnosed infrastructure fault and the repair assessment.
+The third is the Infrastructure Triage Agent. It explains the diagnosed infrastructure fault and supports the repair assessment.
 
-The fourth is the **Recovery Planning Agent**. It supports natural-language explanations and comparisons of the generated recovery alternatives.
+The fourth is the Recovery Planning Agent. It supports natural-language explanations and comparisons of the generated recovery alternatives.
 
 Why did we choose a multi-agent approach instead of using one general AI model?
 
@@ -99,13 +104,11 @@ Because disruption management is not a single task. Detection, impact analysis, 
 
 By separating these responsibilities, we can organize the workflow into specialized stages.
 
-Now, where does Generative AI come in?
-
 We use Groq to generate contextual explanations and summaries. Ollama provides a local fallback for this explanation capability.
 
 But we made one very important architectural decision.
 
-**The AI does not independently make operational decisions.**
+The AI does not independently make operational decisions.
 
 For example, imagine that a replacement service has only 40 available seats, but 60 passengers need to be accommodated.
 
@@ -113,47 +116,57 @@ We should not allow a language model to randomly decide which passengers get tho
 
 Instead, the backend applies the defined recovery rules and validates the constraints. The AI can then explain the findings in natural language.
 
-So our core principle is: **AI explains. The backend calculates, validates and determines what is operationally feasible.**
+So our core principle is: AI explains. The backend calculates and validates.
 
-## Slide 7 – System Architecture
+SLIDE 7 – SYSTEM ARCHITECTURE
 
-Let us now understand how the complete system is connected.
+Now let me walk you through the technical architecture of JARVIS and explain how all the components communicate to complete the disruption recovery workflow.
 
-Starting from the top, we have the data input layer.
+We begin with the Data Sources Layer.
 
-This layer provides the operational information required by JARVIS, including asset-health readings, schedules, passenger bookings and crew rosters.
+This layer provides the operational inputs required by our application, including flight and train schedules, passenger bookings, crew rosters, asset configurations and other operational information maintained through our JSON datasets and configured inputs.
 
-These inputs are passed to our FastAPI backend.
+These inputs are received by our FastAPI backend, which acts as the application entry point.
 
-The backend handles event ingestion, API processing and data validation.
+It handles REST API requests, performs data validation and initiates the corresponding disruption workflow.
 
-From there, the request enters the LangGraph multi-agent workflow.
+Now comes the core of our architecture: LangGraph-based multi-agent orchestration.
 
-The workflow coordinates the Detection Agent, Impact Agent, Triage Agent and Recovery Agent.
+Instead of relying on one general-purpose AI model to handle the entire process, we have divided the workflow into four specialized agents.
 
-Alongside this, we have a separate rule-based recovery engine.
+First, the Detection Agent identifies the disruption and explains the triggering event.
 
-This engine checks important operational factors: seat availability, passenger connections, crew duty limits, costs and confidence scores.
+The information is then passed through the LangGraph workflow to the Impact Analysis Agent, which evaluates the affected services, passengers, connecting journeys and crew-related issues.
 
-Now, look at the two paths shown in the architecture.
+Next, the Infrastructure Triage Agent analyses the reported asset fault, supports work-order generation and provides a repair-window assessment.
 
-The first is the **AI explanation path**, where Groq or Ollama generates explanations and summaries.
+Finally, the Recovery Planning Agent supports the explanation and comparison of the generated recovery alternatives.
 
-The second is the **operational calculation path**, where deterministic backend logic performs calculations and validation.
+Here, LangGraph acts as the orchestrator. It defines the workflow nodes and transitions, and maintains the state that allows relevant information to move between processing stages.
 
-These paths work together, but they have different responsibilities.
+Once the agent workflow produces the required analysis, we move to the Rule-Based Recovery Engine.
 
-Once the recovery alternatives are generated, the results are presented to the human controller.
+This is a critical part of JARVIS because operational recovery cannot depend entirely on language-model output.
 
-The controller can compare, review, edit, approve or reject a plan.
+Our backend applies deterministic business rules to evaluate seat availability, passenger connections, crew duty limits and other operational constraints. It also validates the proposed plans and compares recovery alternatives against a do-nothing baseline.
 
-The traveler interface then provides journey updates, alternative services and assistance options.
+For Generative AI, we integrate the Groq API, with Ollama as a local fallback. These support contextual explanations and summaries. They do not independently perform the operational calculations or approve recovery decisions.
 
-Finally, PostgreSQL and external JSON datasets support data persistence.
+The results are then made available through two user interfaces.
 
-So, this architecture ensures that AI-generated explanations do not replace the actual operational decision logic.
+The first is the Operations Controller Dashboard, where the controller can review recovery alternatives, edit plans and approve or reject them.
 
-## Slide 8 – Alignment with Hexaware's Objectives
+The second is the Traveler Self-Service Interface, where passengers can view their updated journey, accept a proposed alternative, select another eligible service or request assistance.
+
+For persistence, we use PostgreSQL to store operational records, events, plans and approval information, while the JSON datasets provide configured operational inputs.
+
+So, our end-to-end architecture follows this sequence:
+
+Data Ingestion → Backend Processing → LangGraph Agent Coordination → Rule-Based Recovery → Human Approval → Traveler Communication.
+
+The most important architectural decision is that LangGraph coordinates the specialized workflow, deterministic backend logic handles operational decisions, and the human controller retains final approval authority.
+
+SLIDE 8 – ALIGNMENT WITH HEXAWARE'S OBJECTIVES
 
 JARVIS aligns with enterprise AI objectives in several ways.
 
@@ -169,7 +182,7 @@ And for human-centric design, we provide controllers with the ability to review,
 
 Our overall objective is to use Generative AI and intelligent automation to improve operational resilience and customer experience.
 
-## Slide 9 – Functional Architecture: How JARVIS Works
+SLIDE 9 – FUNCTIONAL ARCHITECTURE: HOW JARVIS WORKS
 
 Now I would like to explain the actual working process of JARVIS through a practical example.
 
@@ -177,11 +190,11 @@ Let us consider a scenario where heavy rainfall causes a runway closure.
 
 Our workflow has six stages.
 
-**Stage one: Detect.**
+Stage One – Detect.
 
 The system identifies the disruption using the available event information, such as a weather condition or a critical asset reading.
 
-**Stage two: Impact.**
+Stage Two – Impact.
 
 Once the disruption is identified, JARVIS assesses the affected services.
 
@@ -191,7 +204,7 @@ For example, a passenger travelling from Chennai to Delhi through Bengaluru may 
 
 JARVIS identifies these dependencies as part of the impact assessment.
 
-**Stage three: Fault and Repair.**
+Stage Three – Fault and Repair.
 
 Next, the infrastructure triage process evaluates the affected asset.
 
@@ -199,7 +212,7 @@ It supports fault diagnosis, work-order generation, repair-team assignment and r
 
 This is important because the expected repair duration directly affects which recovery option is practical.
 
-**Stage four: Compare Plans.**
+Stage Four – Compare Plans.
 
 This is one of the key features of JARVIS.
 
@@ -209,13 +222,13 @@ The do-nothing baseline helps us understand what happens if no recovery action i
 
 We can then evaluate whether an alternative reduces disruption or improves passenger outcomes.
 
-**Stage five: Decide.**
+Stage Five – Decide.
 
 The controller reviews the available options and can edit, approve or reject the selected plan.
 
 Before approval is committed, critical operational constraints are validated again.
 
-**Stage six: Notify and Track.**
+Stage Six – Notify and Track.
 
 After the recovery process, the traveler interface provides updated journey information. Travelers can accept the proposed journey, view eligible alternatives or request assistance.
 
@@ -223,27 +236,27 @@ And finally, if the repair estimate changes, JARVIS can reassess the disruption 
 
 So the workflow is not just about detecting a disruption. It connects detection all the way through recovery and passenger communication.
 
-## Slide 10 – Technical Architecture
+SLIDE 10 – TECHNICAL ARCHITECTURE
 
 Now let us look at the technical implementation behind this workflow.
 
 We have organized the system into five logical layers.
 
-The first is the **Data Layer**.
+The first is the Data Layer.
 
 We use external JSON datasets for schedules, bookings, crew information and asset configurations. PostgreSQL stores operational records, events and workflow persistence.
 
-The second is the **Backend Layer**.
+The second is the Backend Layer.
 
 We use FastAPI to expose REST endpoints for disruption events, asset readings and controller actions.
 
 Python handles the business logic. Psycopg provides PostgreSQL connectivity, and HTTPX supports communication with external services.
 
-The third is the **Agent Layer**.
+The third is the Agent Layer.
 
 LangGraph coordinates the specialized agents. Groq provides contextual AI explanations, and Ollama acts as the local fallback.
 
-The fourth is the **Decision Layer**, which is particularly important.
+The fourth is the Decision Layer, which is particularly important.
 
 This is where the operational rules are applied.
 
@@ -251,7 +264,7 @@ For example, when generating a recovery plan, the backend checks seat availabili
 
 It also performs rule-based approval validation.
 
-The fifth is the **Frontend Layer**.
+The fifth is the Frontend Layer.
 
 We use React and Vite to build the two interfaces.
 
@@ -261,7 +274,7 @@ The frontend communicates with the backend through Axios.
 
 So, each layer has a clearly defined responsibility, making the overall application easier to maintain and extend.
 
-## Slide 11 – Innovation and Creativity
+SLIDE 11 – INNOVATION AND CREATIVITY
 
 What makes JARVIS innovative is how we combine several capabilities into one recovery workflow.
 
@@ -279,7 +292,7 @@ We also provide traveler self-service and adaptive replanning when operational c
 
 So, our innovation is not simply adding a chatbot to transportation management. It is connecting AI explanations, rule-based planning and human decision-making in one system.
 
-## Slide 12 – Scalability, Performance and Security
+SLIDE 12 – SCALABILITY, PERFORMANCE AND SECURITY
 
 We have also considered scalability, performance and security.
 
@@ -299,7 +312,7 @@ Therefore, this is a controlled demonstration prototype, not a production-ready 
 
 Our future improvements include role-based authentication, stronger traveler-link security, encrypted communication and integration with live airline and railway operational systems.
 
-## Slide 13 – Best Practices and Standards
+SLIDE 13 – BEST PRACTICES AND INDUSTRY STANDARDS
 
 During development, we followed several important engineering practices.
 
@@ -315,11 +328,11 @@ Human oversight is maintained throughout the decision process.
 
 In addition, we log agent execution stages and workflow events to improve traceability, and we use scenario-based and database workflow tests to validate the system.
 
-## Slide 14 – User Experience
+SLIDE 14 – USER EXPERIENCE
 
 Coming to the user experience, JARVIS has two separate interfaces for two different users.
 
-On the first side, we have the **Operations Controller Dashboard**.
+On the first side, we have the Operations Controller Dashboard.
 
 The controller can monitor disruptions, view affected services and passengers, identify priority travelers and check crew alerts.
 
@@ -327,7 +340,7 @@ They can also review infrastructure diagnosis and repair estimates.
 
 Most importantly, the controller can compare recovery plans, edit the selected plan and approve or reject it.
 
-On the other side, we have the **Traveler Self-Service Interface**.
+On the other side, we have the Traveler Self-Service Interface.
 
 A traveler can view their individual journey, understand why it has changed, check connection information and view alternative services.
 
@@ -335,7 +348,7 @@ They can also accept the proposed journey or request assistance.
 
 The main idea is that the controller gets complete operational visibility, while the traveler gets direct access to relevant journey information.
 
-## Slide 15 – Prototype Demonstration
+SLIDE 15 – PROTOTYPE DEMONSTRATION
 
 Now, let us move from the architecture to the working prototype.
 
@@ -357,12 +370,16 @@ Finally, we can view the traveler-facing journey information and the available r
 
 What I would like you to notice is that the system does not rely on an AI-generated answer alone. The recovery calculations and validations are handled by the backend, while Generative AI makes the findings easier to understand.
 
-Our source code and prototype are available in the GitHub repository.
+Our source code and prototype are available in our GitHub repository.
 
-## Slide 16 – Thank You
+SLIDE 16 – THANK YOU
 
 To conclude, JARVIS brings disruption detection, impact assessment, infrastructure triage, recovery planning and traveler communication into one connected platform.
 
-We believe that better recovery decisions can make transportation operations more resilient and improve the experience of every affected traveler.
+We combine multi-agent orchestration with deterministic recovery logic and human supervision to make disruption management more structured, explainable and responsive.
+
+Our vision is simple:
+
+Smarter decisions, faster recovery and a better traveler experience.
 
 Thank you for your time. We are happy to answer your questions.
