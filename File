@@ -1,551 +1,92 @@
 
-from __future__ import annotations
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>dir /a /s ".fintel-v6\live\bronze\stock\_delta_log"
+ Volume in drive C has no label.
+ Volume Serial Number is 56F3-EAA1
 
-import json
-from pathlib import Path
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\live\bronze\stock\_delta_log
 
-import pandas as pd
-import streamlit as st
-from streamlit_autorefresh import st_autorefresh
+06-12-2026  19:29    <DIR>          .
+06-12-2026  19:31    <DIR>          ..
+06-12-2026  19:29    <DIR>          _commits
+               0 File(s)              0 bytes
 
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\live\bronze\stock\_delta_log\_commits
 
-# ---------------------------------------------------------
-# PATHS
-# ---------------------------------------------------------
+06-12-2026  19:29    <DIR>          .
+06-12-2026  19:29    <DIR>          ..
+               0 File(s)              0 bytes
 
-ROOT = Path(__file__).resolve().parent
+     Total Files Listed:
+               0 File(s)              0 bytes
+               5 Dir(s)  221,681,676,288 bytes free
 
-JOINED_DIR = ROOT / "output" / "gold_joined_latest_news"
-WINDOW_DIR = ROOT / "output" / "gold_windowed_latest_news"
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>dir /a /s ".fintel-v6\live\bronze\news\_delta_log" 
+ Volume in drive C has no label.
+ Volume Serial Number is 56F3-EAA1
 
-NEWS_DIR = ROOT / "input" / "silver_news"
-TICKS_DIR = ROOT / "input" / "silver_ticks"
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\live\bronze\news\_delta_log
 
+06-12-2026  19:31    <DIR>          .
+06-12-2026  19:31    <DIR>          ..
+06-12-2026  19:31    <DIR>          _commits
+               0 File(s)              0 bytes
 
-# ---------------------------------------------------------
-# PAGE CONFIGURATION
-# ---------------------------------------------------------
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\live\bronze\news\_delta_log\_commits
 
-st.set_page_config(
-    page_title="FinTel | Gold Streaming",
-    page_icon="📈",
-    layout="wide"
-)
+06-12-2026  19:31    <DIR>          .
+06-12-2026  19:31    <DIR>          ..
+               0 File(s)              0 bytes
 
-st.title("FinTel — Real-Time Market Intelligence")
+     Total Files Listed:
+               0 File(s)              0 bytes
+               5 Dir(s)  221,681,594,368 bytes free
 
-st.caption(
-    "Latest News Carry-Forward · Stock Price Monitoring · "
-    "Sentiment Analysis · Gold Streaming"
-)
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>dir /a /s ".fintel-v6\live\checkpoints\bronze_stock"               
+ Volume in drive C has no label.
+ Volume Serial Number is 56F3-EAA1
 
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\live\checkpoints\bronze_stock
 
-# ---------------------------------------------------------
-# INFORMATION
-# ---------------------------------------------------------
+06-12-2026  19:31    <DIR>          .
+06-12-2026  19:31    <DIR>          ..
+06-12-2026  19:31                12 .metadata.crc
+06-12-2026  19:31    <DIR>          commits
+06-12-2026  19:31                45 metadata
+06-12-2026  19:31    <DIR>          offsets
+06-12-2026  19:31    <DIR>          sources
+               2 File(s)             57 bytes
 
-st.info(
-    "The dashboard associates each new stock tick with the "
-    "latest available news for its ticker. The original news "
-    "publication timestamp is preserved. When a newer article "
-    "arrives, subsequent ticks use that article."
-)
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\live\checkpoints\bronze_stock\commits
 
+06-12-2026  19:31    <DIR>          .
+06-12-2026  19:31    <DIR>          ..
+               0 File(s)              0 bytes
 
-# ---------------------------------------------------------
-# READ JSON OUTPUT
-# ---------------------------------------------------------
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\live\checkpoints\bronze_stock\offsets
 
-def read_json_dir(folder: Path) -> pd.DataFrame:
+06-12-2026  19:31    <DIR>          .
+06-12-2026  19:31    <DIR>          ..
+06-12-2026  19:31                16 .0.crc
+06-12-2026  19:31               681 0
+               2 File(s)            697 bytes
 
-    paths = (
-        list(folder.rglob("part-*.json"))
-        if folder.exists()
-        else []
-    )
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\live\checkpoints\bronze_stock\sources
 
-    frames = []
+06-12-2026  19:31    <DIR>          .
+06-12-2026  19:31    <DIR>          ..
+06-12-2026  19:31    <DIR>          0
+               0 File(s)              0 bytes
 
-    for path in paths:
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\live\checkpoints\bronze_stock\sources\0
 
-        try:
-            if path.stat().st_size:
-                frames.append(
-                    pd.read_json(path, lines=True)
-                )
+06-12-2026  19:31    <DIR>          .
+06-12-2026  19:31    <DIR>          ..
+06-12-2026  19:31                12 .0.crc
+06-12-2026  19:31                40 0
+               2 File(s)             52 bytes
 
-        except (ValueError, OSError, json.JSONDecodeError):
-            continue
+     Total Files Listed:
+               6 File(s)            806 bytes
+              14 Dir(s)  221,680,726,016 bytes free
 
-    if not frames:
-        return pd.DataFrame()
-
-    return pd.concat(frames, ignore_index=True)
-
-
-def count_json_events(folder: Path) -> int:
-
-    paths = (
-        list(folder.rglob("*.json"))
-        if folder.exists()
-        else []
-    )
-
-    count = 0
-
-    for path in paths:
-
-        try:
-            if path.stat().st_size:
-                count += len(
-                    path.read_text(
-                        encoding="utf-8"
-                    ).splitlines()
-                )
-
-        except OSError:
-            continue
-
-    return count
-
-
-# ---------------------------------------------------------
-# LOAD DATA
-# ---------------------------------------------------------
-
-joined = read_json_dir(JOINED_DIR)
-windowed = read_json_dir(WINDOW_DIR)
-
-news_count = count_json_events(NEWS_DIR)
-tick_count = count_json_events(TICKS_DIR)
-
-
-# ---------------------------------------------------------
-# KPI METRICS
-# ---------------------------------------------------------
-
-st.subheader("Pipeline Overview")
-
-c1, c2, c3, c4 = st.columns(4)
-
-c1.metric(
-    "Silver News Events",
-    f"{news_count:,}"
-)
-
-c2.metric(
-    "Silver Stock Ticks",
-    f"{tick_count:,}"
-)
-
-c3.metric(
-    "Gold Enriched Records",
-    f"{len(joined):,}"
-)
-
-c4.metric(
-    "Gold Window Records",
-    f"{len(windowed):,}"
-)
-
-
-# ---------------------------------------------------------
-# GOLD CONFIGURATION
-# ---------------------------------------------------------
-
-st.subheader("Gold Processing Configuration")
-
-cfg1, cfg2, cfg3 = st.columns(3)
-
-cfg1.metric(
-    "News Association",
-    "Latest per ticker"
-)
-
-cfg2.metric(
-    "Window Size",
-    "5 minutes"
-)
-
-cfg3.metric(
-    "Slide Interval",
-    "1 minute"
-)
-
-
-# ---------------------------------------------------------
-# PREPARE DATA
-# ---------------------------------------------------------
-
-if not joined.empty:
-
-    for column in [
-        "market_event_time",
-        "news_event_timestamp",
-        "news_state_timestamp"
-    ]:
-
-        if column in joined.columns:
-
-            joined[column] = pd.to_datetime(
-                joined[column],
-                errors="coerce",
-                utc=True
-            )
-
-
-if not windowed.empty:
-
-    for column in [
-        "window_start",
-        "window_end"
-    ]:
-
-        if column in windowed.columns:
-
-            windowed[column] = pd.to_datetime(
-                windowed[column],
-                errors="coerce",
-                utc=True
-            )
-
-
-# ---------------------------------------------------------
-# TABS
-# ---------------------------------------------------------
-
-tab1, tab2, tab3, tab4 = st.tabs([
-    "Market Overview",
-    "Latest News by Company",
-    "Gold Enriched Records",
-    "Window Analytics"
-])
-
-
-# ---------------------------------------------------------
-# TAB 1 - MARKET OVERVIEW
-# ---------------------------------------------------------
-
-with tab1:
-
-    st.subheader("Continuous Stock Monitoring")
-
-    if not joined.empty:
-
-        latest_ticks = joined.copy()
-
-        latest_ticks = latest_ticks.sort_values(
-            "market_event_time"
-        )
-
-        latest_ticks = (
-            latest_ticks.groupby("ticker", as_index=False)
-            .tail(1)
-            .sort_values("ticker")
-        )
-
-        display_columns = [
-            "ticker",
-            "current_price",
-            "change_percent",
-            "sentiment",
-            "headline",
-            "market_event_time"
-        ]
-
-        available_columns = [
-            col for col in display_columns
-            if col in latest_ticks.columns
-        ]
-
-        st.dataframe(
-            latest_ticks[available_columns],
-            use_container_width=True,
-            hide_index=True
-        )
-
-        if "ticker" in joined.columns and "current_price" in joined.columns:
-
-            st.subheader("Latest Stock Prices")
-
-            price_data = (
-                joined.sort_values("market_event_time")
-                .groupby("ticker", as_index=False)
-                .tail(1)
-            )
-
-            st.bar_chart(
-                price_data.set_index("ticker")["current_price"]
-            )
-
-    else:
-
-        st.warning(
-            "Waiting for enriched Gold stock records. "
-            "Start the Real Silver Adapter and Gold Streaming."
-        )
-
-
-# ---------------------------------------------------------
-# TAB 2 - LATEST NEWS BY COMPANY
-# ---------------------------------------------------------
-
-with tab2:
-
-    st.subheader("Latest Available News")
-
-    if not joined.empty and "ticker" in joined.columns:
-
-        news_records = joined.copy()
-
-        if "article_id" in news_records.columns:
-
-            news_records = news_records[
-                news_records["article_id"].notna()
-            ]
-
-        if "news_state_timestamp" in news_records.columns:
-
-            news_records = news_records.sort_values(
-                "news_state_timestamp"
-            )
-
-        elif "market_event_time" in news_records.columns:
-
-            news_records = news_records.sort_values(
-                "market_event_time"
-            )
-
-        latest_news = (
-            news_records
-            .groupby("ticker", as_index=False)
-            .tail(1)
-            .sort_values("ticker")
-        )
-
-        for _, row in latest_news.iterrows():
-
-            ticker = row.get("ticker", "Unknown")
-            headline = row.get("headline", "No headline")
-
-            sentiment = row.get(
-                "sentiment",
-                "Not available"
-            )
-
-            score = row.get(
-                "sentiment_score"
-            )
-
-            article_time = row.get(
-                "news_event_time",
-                "Not available"
-            )
-
-            updated_time = row.get(
-                "news_state_updated_at",
-                "Not available"
-            )
-
-            with st.container(border=True):
-
-                st.markdown(f"### {ticker}")
-
-                st.write(
-                    headline or "No headline available"
-                )
-
-                col1, col2, col3 = st.columns(3)
-
-                col1.metric(
-                    "Sentiment",
-                    str(sentiment).upper()
-                )
-
-                col2.metric(
-                    "Sentiment Score",
-                    (
-                        f"{float(score):.4f}"
-                        if pd.notna(score)
-                        else "N/A"
-                    )
-                )
-
-                col3.metric(
-                    "Latest News Available",
-                    "Yes"
-                )
-
-                st.caption(
-                    f"Original publication time: {article_time}"
-                )
-
-                st.caption(
-                    f"News state updated at: {updated_time}"
-                )
-
-    else:
-
-        st.warning(
-            "No news-associated Gold records available yet."
-        )
-
-
-# ---------------------------------------------------------
-# TAB 3 - GOLD ENRICHED RECORDS
-# ---------------------------------------------------------
-
-with tab3:
-
-    st.subheader("Stock Ticks with Latest News")
-
-    if not joined.empty:
-
-        st.write(
-            "Each row represents one stock tick enriched "
-            "with the latest available news for that ticker."
-        )
-
-        if "ticker" in joined.columns:
-
-            tickers = sorted(
-                joined["ticker"].dropna().unique().tolist()
-            )
-
-            selected_ticker = st.selectbox(
-                "Select Company",
-                ["All Companies"] + tickers
-            )
-
-            filtered = joined.copy()
-
-            if selected_ticker != "All Companies":
-
-                filtered = filtered[
-                    filtered["ticker"] == selected_ticker
-                ]
-
-            preferred_columns = [
-                "tick_id",
-                "ticker",
-                "current_price",
-                "change_percent",
-                "article_id",
-                "headline",
-                "sentiment",
-                "sentiment_score",
-                "news_event_time",
-                "market_event_time",
-                "news_state_updated_at",
-                "has_latest_news"
-            ]
-
-            available_columns = [
-                col for col in preferred_columns
-                if col in filtered.columns
-            ]
-
-            st.dataframe(
-                filtered[available_columns].tail(300),
-                use_container_width=True,
-                hide_index=True
-            )
-
-    else:
-
-        st.warning(
-            "Waiting for Gold enriched records."
-        )
-
-
-# ---------------------------------------------------------
-# TAB 4 - WINDOW ANALYTICS
-# ---------------------------------------------------------
-
-with tab4:
-
-    st.subheader("Five-Minute Stock Analytics")
-
-    if not windowed.empty:
-
-        if "window_end" in windowed.columns:
-
-            windowed = windowed.sort_values(
-                "window_end",
-                ascending=False
-            )
-
-        st.dataframe(
-            windowed,
-            use_container_width=True,
-            hide_index=True
-        )
-
-        if {
-            "ticker",
-            "avg_price"
-        }.issubset(windowed.columns):
-
-            st.subheader("Average Stock Price by Company")
-
-            latest_windows = (
-                windowed
-                .groupby("ticker", as_index=False)
-                .tail(1)
-            )
-
-            st.bar_chart(
-                latest_windows.set_index("ticker")["avg_price"]
-            )
-
-        if {
-            "ticker",
-            "avg_sentiment_score"
-        }.issubset(windowed.columns):
-
-            st.subheader("Average Latest-News Sentiment")
-
-            sentiment_data = (
-                windowed
-                .dropna(subset=["avg_sentiment_score"])
-                .groupby("ticker", as_index=False)
-                .tail(1)
-            )
-
-            if not sentiment_data.empty:
-
-                st.bar_chart(
-                    sentiment_data.set_index("ticker")[
-                        "avg_sentiment_score"
-                    ]
-                )
-
-    else:
-
-        st.warning(
-            "Waiting for completed Gold event-time windows. "
-            "Append-mode window aggregation emits results "
-            "after the watermark passes the window end."
-        )
-
-
-# ---------------------------------------------------------
-# FOOTER
-# ---------------------------------------------------------
-
-st.divider()
-
-st.caption(
-    "FinTel Gold · Latest News Carry-Forward · "
-    "Stock Tick Enrichment · Five-Minute Sliding Windows"
-)
-
-st.caption(
-    "Dashboard refresh interval: 3 seconds. "
-    "Keep the adapter and Gold streaming processes running."
-)
-
-st_autorefresh(
-    interval=3000,
-    key="gold_refresh"
-)
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>
