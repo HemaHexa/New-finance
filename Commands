@@ -1,385 +1,486 @@
-JARVIS – Complete Mavericks Gen AI Designathon Presentation Script
-
-Project: AI Disruption Recovery & Asset Response Orchestrator
-
-Target Duration: 12 Minutes
-
----
-
-SLIDE 1 – INTRODUCTION
-
-Good morning, everyone.
-
-We are Team JARVIS, and today we are here to present our solution for the Mavericks Gen AI Designathon.
-
-Our project is titled JARVIS – AI Disruption Recovery and Asset Response Orchestrator.
-
-The idea behind JARVIS is to transform how transportation disruptions are managed.
-
-In transportation, disruptions are sometimes unavoidable. But the way we identify their impact, make recovery decisions and communicate with passengers can be improved.
-
-That is exactly what we aim to achieve through JARVIS: from disruption to recovery, smarter decisions and faster action.
-
-SLIDE 2 – TEAM DETAILS
-
-We are a team of four members: Hema Meena, Abirami, Jayashri and Sakshi.
-
-Together, we worked on designing and developing JARVIS as an end-to-end prototype, covering the frontend, backend, multi-agent orchestration, operational decision logic and recovery workflow.
-
-SLIDE 3 – PROBLEM STATEMENT AND BUSINESS IMPACT
-
-Before explaining our solution, let us understand the problem we are trying to solve.
-
-Imagine an airport experiencing heavy rainfall, resulting in a runway closure.
-
-Initially, it may look like just a flight delay. But in reality, one disruption can create multiple connected problems.
-
-A delayed flight can cause passengers to miss connecting flights. Aircraft schedules can be affected. Crew members may approach their duty-time limits, and other services may also experience delays.
-
-Now imagine an operations controller trying to manage all of this.
-
-Information about flights, passengers, crew and infrastructure may be spread across different systems. The controller has to identify the impact, check available alternatives and manually decide how to recover.
-
-This increases decision-making time and creates uncertainty for passengers.
-
-So, we identified three major requirements.
-
-First, faster identification and assessment of disruptions.
-
-Second, recovery planning that considers actual operational constraints.
-
-And third, better communication with passengers through personalized journey updates and self-service options.
-
-JARVIS is designed to address all three.
-
-SLIDE 4 – PROPOSED SOLUTION
-
-Our proposed solution is JARVIS, a multi-agent disruption management platform.
-
-It connects the entire process, starting from disruption detection and impact assessment to infrastructure fault diagnosis, recovery planning, controller approval and passenger communication.
-
-One important feature is that we do not simply generate one recovery recommendation and execute it.
-
-We compare multiple recovery alternatives against a do-nothing baseline.
-
-We also validate operational constraints such as seat availability, passenger connections and crew duty limits.
-
-Finally, the controller remains in control of the decision.
-
-This gives us a combination of intelligent automation, explainability and human supervision.
-
-SLIDE 5 – TECHNOLOGIES USED
-
-Coming to the technology stack, our frontend is developed using React 18, JavaScript and Vite. Axios is used for communication between the frontend and backend.
-
-For the backend, we use Python and FastAPI, served through Uvicorn.
-
-For multi-agent orchestration, we use LangGraph.
-
-For Generative AI, we integrate the Groq API, with Ollama as our local AI fallback.
-
-PostgreSQL is used for persistent operational records and workflow information, and Psycopg provides database connectivity.
-
-We also use external JSON datasets for operational information such as schedules, bookings, crew and asset configurations.
-
-HTTPX is used for HTTP communication, and Docker Compose supports our containerized setup.
-
-SLIDE 6 – GENERATIVE AI AND MULTI-AGENT ORCHESTRATION
-
-Now, this is one of the most important parts of our solution: how we use Generative AI.
-
-We use LangGraph to coordinate four specialized agents.
-
-The first is the Detection Agent. It identifies and explains the detected disruption and the evidence that triggered it.
-
-The second is the Impact Analysis Agent. It summarizes the affected services, passengers, connections and crew.
-
-The third is the Infrastructure Triage Agent. It explains the diagnosed infrastructure fault and supports the repair assessment.
-
-The fourth is the Recovery Planning Agent. It supports natural-language explanations and comparisons of the generated recovery alternatives.
-
-Why did we choose a multi-agent approach instead of using one general AI model?
-
-Because disruption management is not a single task. Detection, impact analysis, infrastructure diagnosis and recovery planning have different responsibilities.
-
-By separating these responsibilities, we can organize the workflow into specialized stages.
-
-We use Groq to generate contextual explanations and summaries. Ollama provides a local fallback for this explanation capability.
-
-But we made one very important architectural decision.
-
-The AI does not independently make operational decisions.
-
-For example, imagine that a replacement service has only 40 available seats, but 60 passengers need to be accommodated.
-
-We should not allow a language model to randomly decide which passengers get those seats.
-
-Instead, the backend applies the defined recovery rules and validates the constraints. The AI can then explain the findings in natural language.
-
-So our core principle is: AI explains. The backend calculates and validates.
-
-SLIDE 7 – SYSTEM ARCHITECTURE
-
-Now let me walk you through the technical architecture of JARVIS and explain how all the components communicate to complete the disruption recovery workflow.
-
-We begin with the Data Sources Layer.
-
-This layer provides the operational inputs required by our application, including flight and train schedules, passenger bookings, crew rosters, asset configurations and other operational information maintained through our JSON datasets and configured inputs.
-
-These inputs are received by our FastAPI backend, which acts as the application entry point.
-
-It handles REST API requests, performs data validation and initiates the corresponding disruption workflow.
-
-Now comes the core of our architecture: LangGraph-based multi-agent orchestration.
-
-Instead of relying on one general-purpose AI model to handle the entire process, we have divided the workflow into four specialized agents.
-
-First, the Detection Agent identifies the disruption and explains the triggering event.
-
-The information is then passed through the LangGraph workflow to the Impact Analysis Agent, which evaluates the affected services, passengers, connecting journeys and crew-related issues.
-
-Next, the Infrastructure Triage Agent analyses the reported asset fault, supports work-order generation and provides a repair-window assessment.
-
-Finally, the Recovery Planning Agent supports the explanation and comparison of the generated recovery alternatives.
-
-Here, LangGraph acts as the orchestrator. It defines the workflow nodes and transitions, and maintains the state that allows relevant information to move between processing stages.
-
-Once the agent workflow produces the required analysis, we move to the Rule-Based Recovery Engine.
-
-This is a critical part of JARVIS because operational recovery cannot depend entirely on language-model output.
-
-Our backend applies deterministic business rules to evaluate seat availability, passenger connections, crew duty limits and other operational constraints. It also validates the proposed plans and compares recovery alternatives against a do-nothing baseline.
-
-For Generative AI, we integrate the Groq API, with Ollama as a local fallback. These support contextual explanations and summaries. They do not independently perform the operational calculations or approve recovery decisions.
-
-The results are then made available through two user interfaces.
-
-The first is the Operations Controller Dashboard, where the controller can review recovery alternatives, edit plans and approve or reject them.
-
-The second is the Traveler Self-Service Interface, where passengers can view their updated journey, accept a proposed alternative, select another eligible service or request assistance.
-
-For persistence, we use PostgreSQL to store operational records, events, plans and approval information, while the JSON datasets provide configured operational inputs.
-
-So, our end-to-end architecture follows this sequence:
-
-Data Ingestion → Backend Processing → LangGraph Agent Coordination → Rule-Based Recovery → Human Approval → Traveler Communication.
-
-The most important architectural decision is that LangGraph coordinates the specialized workflow, deterministic backend logic handles operational decisions, and the human controller retains final approval authority.
-
-SLIDE 8 – ALIGNMENT WITH HEXAWARE'S OBJECTIVES
-
-JARVIS aligns with enterprise AI objectives in several ways.
-
-For AI-first innovation, we use LangGraph-based specialized agents.
-
-For business process automation, we automate disruption impact assessment and recovery calculations.
-
-For customer experience, we provide personalized traveler journey information and self-service options.
-
-For responsible AI, we keep AI explanations separate from operational decisions.
-
-And for human-centric design, we provide controllers with the ability to review, edit, approve and reject recovery plans.
-
-Our overall objective is to use Generative AI and intelligent automation to improve operational resilience and customer experience.
-
-SLIDE 9 – FUNCTIONAL ARCHITECTURE: HOW JARVIS WORKS
-
-Now I would like to explain the actual working process of JARVIS through a practical example.
-
-Let us consider a scenario where heavy rainfall causes a runway closure.
-
-Our workflow has six stages.
-
-Stage One – Detect.
-
-The system identifies the disruption using the available event information, such as a weather condition or a critical asset reading.
-
-Stage Two – Impact.
-
-Once the disruption is identified, JARVIS assesses the affected services.
-
-It checks which passengers are impacted, who may miss connecting services, which travelers have priority requirements and whether any crew members may exceed their duty-time limits.
-
-For example, a passenger travelling from Chennai to Delhi through Bengaluru may miss the connecting service if the first flight is delayed.
-
-JARVIS identifies these dependencies as part of the impact assessment.
-
-Stage Three – Fault and Repair.
-
-Next, the infrastructure triage process evaluates the affected asset.
-
-It supports fault diagnosis, work-order generation, repair-team assignment and repair-window estimation.
-
-This is important because the expected repair duration directly affects which recovery option is practical.
-
-Stage Four – Compare Plans.
-
-This is one of the key features of JARVIS.
-
-We generate alternative recovery strategies and compare them with a do-nothing baseline.
-
-The do-nothing baseline helps us understand what happens if no recovery action is taken.
-
-We can then evaluate whether an alternative reduces disruption or improves passenger outcomes.
-
-Stage Five – Decide.
-
-The controller reviews the available options and can edit, approve or reject the selected plan.
-
-Before approval is committed, critical operational constraints are validated again.
-
-Stage Six – Notify and Track.
-
-After the recovery process, the traveler interface provides updated journey information. Travelers can accept the proposed journey, view eligible alternatives or request assistance.
-
-And finally, if the repair estimate changes, JARVIS can reassess the disruption and display updated recovery recommendations.
-
-So the workflow is not just about detecting a disruption. It connects detection all the way through recovery and passenger communication.
-
-SLIDE 10 – TECHNICAL ARCHITECTURE
-
-Now let us look at the technical implementation behind this workflow.
-
-We have organized the system into five logical layers.
-
-The first is the Data Layer.
-
-We use external JSON datasets for schedules, bookings, crew information and asset configurations. PostgreSQL stores operational records, events and workflow persistence.
-
-The second is the Backend Layer.
-
-We use FastAPI to expose REST endpoints for disruption events, asset readings and controller actions.
-
-Python handles the business logic. Psycopg provides PostgreSQL connectivity, and HTTPX supports communication with external services.
-
-The third is the Agent Layer.
-
-LangGraph coordinates the specialized agents. Groq provides contextual AI explanations, and Ollama acts as the local fallback.
-
-The fourth is the Decision Layer, which is particularly important.
-
-This is where the operational rules are applied.
-
-For example, when generating a recovery plan, the backend checks seat availability, passenger connections, crew duty limits and other planning constraints.
-
-It also performs rule-based approval validation.
-
-The fifth is the Frontend Layer.
-
-We use React and Vite to build the two interfaces.
-
-The controller dashboard supports monitoring, comparison and approval. The traveler pages support journey updates, alternative services and assistance.
-
-The frontend communicates with the backend through Axios.
-
-So, each layer has a clearly defined responsibility, making the overall application easier to maintain and extend.
-
-SLIDE 11 – INNOVATION AND CREATIVITY
-
-What makes JARVIS innovative is how we combine several capabilities into one recovery workflow.
-
-First, multi-agent collaboration allows us to divide disruption management into specialized responsibilities.
-
-Second, explainable AI makes operational findings easier to understand.
-
-Third, priority-based recovery allows priority traveler requirements to be considered.
-
-Fourth, multiple recovery strategies allow controllers to compare different approaches instead of depending on a single recommendation.
-
-Fifth, human-controlled planning ensures that the controller can edit and approve the proposed actions.
-
-We also provide traveler self-service and adaptive replanning when operational conditions change.
-
-So, our innovation is not simply adding a chatbot to transportation management. It is connecting AI explanations, rule-based planning and human decision-making in one system.
-
-SLIDE 12 – SCALABILITY, PERFORMANCE AND SECURITY
-
-We have also considered scalability, performance and security.
-
-Our modular backend and specialized agent workflows provide a foundation for extending the system to additional disruption scenarios.
-
-For reliability, operational calculations are separated from AI explanation processing. We also have Ollama as a local fallback for AI explanations.
-
-For data protection, sensitive traveler and crew details are excluded from AI explanation requests.
-
-Approval operations also revalidate critical constraints before committing changes.
-
-However, we want to be transparent about the current prototype limitations.
-
-The controller interface does not yet have login authentication. Traveler pages use token-based links, but anyone possessing a valid link can access the page.
-
-Therefore, this is a controlled demonstration prototype, not a production-ready transportation platform.
-
-Our future improvements include role-based authentication, stronger traveler-link security, encrypted communication and integration with live airline and railway operational systems.
-
-SLIDE 13 – BEST PRACTICES AND INDUSTRY STANDARDS
-
-During development, we followed several important engineering practices.
-
-We used modular architecture to separate the backend, agent workflows and frontend components.
-
-We separated operational data from application logic by using JSON datasets and PostgreSQL.
-
-We implemented constraint validation to check seats, connections and crew duty limits.
-
-We also use transactional approval so that critical changes are validated before they are committed.
-
-Human oversight is maintained throughout the decision process.
-
-In addition, we log agent execution stages and workflow events to improve traceability, and we use scenario-based and database workflow tests to validate the system.
-
-SLIDE 14 – USER EXPERIENCE
-
-Coming to the user experience, JARVIS has two separate interfaces for two different users.
-
-On the first side, we have the Operations Controller Dashboard.
-
-The controller can monitor disruptions, view affected services and passengers, identify priority travelers and check crew alerts.
-
-They can also review infrastructure diagnosis and repair estimates.
-
-Most importantly, the controller can compare recovery plans, edit the selected plan and approve or reject it.
-
-On the other side, we have the Traveler Self-Service Interface.
-
-A traveler can view their individual journey, understand why it has changed, check connection information and view alternative services.
-
-They can also accept the proposed journey or request assistance.
-
-The main idea is that the controller gets complete operational visibility, while the traveler gets direct access to relevant journey information.
-
-SLIDE 15 – PROTOTYPE DEMONSTRATION
-
-Now, let us move from the architecture to the working prototype.
-
-We will demonstrate how JARVIS processes a disruption from beginning to end.
-
-First, we trigger or select a disruption event.
-
-The backend receives the event and initiates the corresponding workflow.
-
-The agents then support disruption explanation, impact assessment and infrastructure triage.
-
-Next, the rule-based recovery engine evaluates the possible recovery alternatives against the operational constraints.
-
-The controller can view the alternatives, compare them with the do-nothing baseline and review the proposed recovery plan.
-
-The controller can then edit, approve or reject the plan.
-
-Finally, we can view the traveler-facing journey information and the available response options.
-
-What I would like you to notice is that the system does not rely on an AI-generated answer alone. The recovery calculations and validations are handled by the backend, while Generative AI makes the findings easier to understand.
-
-Our source code and prototype are available in our GitHub repository.
-
-SLIDE 16 – THANK YOU
-
-To conclude, JARVIS brings disruption detection, impact assessment, infrastructure triage, recovery planning and traveler communication into one connected platform.
-
-We combine multi-agent orchestration with deterministic recovery logic and human supervision to make disruption management more structured, explainable and responsive.
-
-Our vision is simple:
-
-Smarter decisions, faster recovery and a better traveler experience.
-
-Thank you for your time. We are happy to answer your questions.
+ 
+(.venv-v6) PS C:\Users\2000209446\Downloads\Fintel> $env:V6_EXTERNAL_INFRA="true"
+(.venv-v6) PS C:\Users\2000209446\Downloads\Fintel> powershell -ExecutionPolicy Bypass -File scripts\start-v6.ps1
+2026-12-06T19:07:15.638+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=bootstrap-0 host=127.0.0.1:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: connecting to 127.0.0.1:9092 [('127.0.0.1', 9092) IPv4]
+2026-12-06T19:07:15.655+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=bootstrap-0 host=127.0.0.1:9092 <checking_api_versions_recv> [IPv4 ('127.0.0.1', 9092)]>: Broker version identified as 2.6
+2026-12-06T19:07:15.655+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Connection complete.
+2026-12-06T19:07:15.685+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2026-12-06T19:07:15.685+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2026-12-06T19:07:15.685+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Closing connection. 
+2026-12-06T19:07:15.700+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2026-12-06T19:07:18.914+05:30 INFO fintel_v6.common.nse REGISTRY READY equities=2641 nifty=50
+2026-12-06T19:07:19.208+05:30 INFO __main__ START engine pid=31208
+2026-12-06T19:07:19.255+05:30 INFO __main__ START news pid=44256
+2026-12-06T19:07:19.309+05:30 INFO __main__ START stock pid=40396
+2026-12-06T19:07:19.374+05:30 INFO __main__ START dashboard pid=17996
+2026-12-06T19:07:22.570+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: connecting to 127.0.0.1:9092 [('127.0.0.1', 9092) IPv4]
+2026-12-06T19:07:22.576+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <checking_api_versions_recv> [IPv4 ('127.0.0.1', 9092)]>: Broker version identified as 2.6
+2026-12-06T19:07:22.576+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Connection complete.
+2026-12-06T19:07:22.624+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: connecting to 127.0.0.1:9092 [('127.0.0.1', 9092) IPv4]
+2026-12-06T19:07:22.635+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <checking_api_versions_recv> [IPv4 ('127.0.0.1', 9092)]>: Broker version identified as 2.6
+2026-12-06T19:07:22.636+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Connection complete.
+2026-12-06T19:07:22.717+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2026-12-06T19:07:22.717+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2026-12-06T19:07:22.720+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Closing connection. 
+2026-12-06T19:07:23.917+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2026-12-06T19:07:23.919+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2026-12-06T19:07:23.920+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Closing connection. 
+2026-12-06T19:07:26.201+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796564246176 input=3 output=3 duration=2312.7ms {} ==========
+2026-12-06T19:07:27.541+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796564247525 input=16 output=16 duration=3667.3ms {} ==========
+2026-12-06T19:07:27.643+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=0 input=4 output=4 duration=5000.0ms {'pending': 0} ==========
+2026-12-06T19:07:27.651+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=0 input=13 output=13 duration=5050.2ms {'pending': 0} ==========
+2026-12-06T19:07:29.409+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796564249389 input=2 output=2 duration=5524.1ms {} ==========
+2026-12-06T19:07:29.736+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796564249712 input=7 output=7 duration=5845.5ms {} ==========
+2026-12-06 19:07:29.943 Uvicorn server started on 127.0.0.1:8501
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://127.0.0.1:8501
+
+2026-12-06T19:07:32.086+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796564252046 input=10 output=10 duration=2309.8ms {} ==========
+2026-12-06T19:07:32.680+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=1 input=0 output=0 duration=5003.8ms {'pending': 0} ==========
+2026-12-06T19:07:32.738+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=1 input=4 output=4 duration=5071.7ms {'pending': 0} ==========
+2026-12-06T19:07:32.920+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796564252900 input=6 output=6 duration=3162.9ms {} ==========
+2026-12-06T19:07:33.236+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796564253215 input=1 output=1 duration=3478.4ms {} ==========
+2026-12-06T19:07:33.540+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796564253520 input=10 output=10 duration=3783.4ms {} ==========
+2026-12-06T19:07:34.468+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796564254446 input=7 output=7 duration=2358.9ms {} ==========
+2026-12-06T19:07:35.885+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796564255848 input=10 output=10 duration=2306.7ms {} ==========
+2026-12-06T19:07:36.254+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796564256231 input=29 output=29 duration=2692.3ms {} ==========
+2026-12-06T19:07:36.761+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796564256744 input=1 output=1 duration=3202.5ms {} ==========
+2026-12-06T19:07:37.049+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796564257025 input=19 output=19 duration=2554.7ms {} ==========
+2026-12-06T19:07:37.717+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=2 input=0 output=0 duration=5008.2ms {'pending': 0} ==========
+2026-12-06T19:07:37.773+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=2 input=9 output=9 duration=5013.7ms {'pending': 0} ==========
+:: loading settings :: url = jar:file:/C:/Users/2000209446/Downloads/Fintel/.venv-v6/Lib/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: C:\Users\2000209446\.ivy2\cache
+The jars for the packages stored in: C:\Users\2000209446\.ivy2\jars
+io.delta#delta-spark_2.12 added as a dependency
+org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-e0457a15-7efe-437b-ad90-520c647c754b;1.0
+        confs: [default]
+        found io.delta#delta-spark_2.12;3.3.2 in central
+        found io.delta#delta-storage;3.3.2 in central
+        found org.antlr#antlr4-runtime;4.9.3 in central
+2026-12-06T19:07:42.786+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=3 input=0 output=0 duration=5047.5ms {'pending': 0} ==========
+2026-12-06T19:07:42.862+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=3 input=0 output=0 duration=5053.8ms {'pending': 0} ==========
+        found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.3 in central
+        found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.3 in central
+        found org.apache.kafka#kafka-clients;3.4.1 in central
+        found org.lz4#lz4-java;1.8.0 in central
+        found org.xerial.snappy#snappy-java;1.1.10.5 in central
+        found org.slf4j#slf4j-api;2.0.7 in central
+        found org.apache.hadoop#hadoop-client-runtime;3.3.4 in central
+        found org.apache.hadoop#hadoop-client-api;3.3.4 in central
+        found commons-logging#commons-logging;1.1.3 in central
+        found com.google.code.findbugs#jsr305;3.0.0 in central
+        found org.apache.commons#commons-pool2;2.11.1 in central
+:: resolution report :: resolve 1920ms :: artifacts dl 148ms
+        :: modules in use:
+        com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+        commons-logging#commons-logging;1.1.3 from central in [default]
+        io.delta#delta-spark_2.12;3.3.2 from central in [default]
+        io.delta#delta-storage;3.3.2 from central in [default]
+        org.antlr#antlr4-runtime;4.9.3 from central in [default]
+        org.apache.commons#commons-pool2;2.11.1 from central in [default]
+        org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
+        org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
+        org.apache.kafka#kafka-clients;3.4.1 from central in [default]
+        org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.3 from central in [default]
+        org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.3 from central in [default]
+        org.lz4#lz4-java;1.8.0 from central in [default]
+        org.slf4j#slf4j-api;2.0.7 from central in [default]
+        org.xerial.snappy#snappy-java;1.1.10.5 from central in [default]
+        ---------------------------------------------------------------------
+        |                  |            modules            ||   artifacts   |
+        |       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+        ---------------------------------------------------------------------
+        |      default     |   14  |   0   |   0   |   0   ||   14  |   0   |
+        ---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-e0457a15-7efe-437b-ad90-520c647c754b
+        confs: [default]
+        0 artifacts copied, 14 already retrieved (0kB/84ms)
+26/12/06 19:07:45 WARN Shell: Did not find winutils.exe: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://wiki.apache.org/hadoop/WindowsProblems
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+2026-12-06T19:07:47.845+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=4 input=0 output=0 duration=5035.8ms {'pending': 0} ==========
+2026-12-06T19:07:47.944+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=4 input=1 output=1 duration=5004.2ms {'pending': 0} ==========
+26/12/06 19:07:52 ERROR SparkContext: Error initializing SparkContext.
+java.lang.RuntimeException: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://wiki.apache.org/hadoop/WindowsProblems
+        at org.apache.hadoop.util.Shell.getWinUtilsPath(Shell.java:735)
+        at org.apache.hadoop.util.Shell.getSetPermissionCommand(Shell.java:270)
+        at org.apache.hadoop.fs.FileUtil.chmod(FileUtil.java:1139)
+        at org.apache.hadoop.fs.FileUtil.chmod(FileUtil.java:1125)
+        at org.apache.spark.util.Utils$.fetchFile(Utils.scala:489)
+        at org.apache.spark.SparkContext.addFile(SparkContext.scala:1790)
+        at org.apache.spark.SparkContext.$anonfun$new$16(SparkContext.scala:528)
+        at org.apache.spark.SparkContext.$anonfun$new$16$adapted(SparkContext.scala:528)
+        at scala.collection.immutable.List.foreach(List.scala:431)
+        at org.apache.spark.SparkContext.<init>(SparkContext.scala:528)
+        at org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:58)
+        at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+        at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:77)
+        at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+        at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+        at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
+        at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)
+        at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+        at py4j.Gateway.invoke(Gateway.java:238)
+        at py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)
+        at py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)
+        at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+        at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+        at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://wiki.apache.org/hadoop/WindowsProblems
+        at org.apache.hadoop.util.Shell.fileNotFoundException(Shell.java:547)
+        at org.apache.hadoop.util.Shell.getHadoopHomeDir(Shell.java:568)
+        at org.apache.hadoop.util.Shell.getQualifiedBin(Shell.java:591)
+        at org.apache.hadoop.util.Shell.<clinit>(Shell.java:688)
+        at org.apache.hadoop.util.StringUtils.<clinit>(StringUtils.java:79)
+        at org.apache.hadoop.conf.Configuration.getTimeDurationHelper(Configuration.java:1907)
+        at org.apache.hadoop.conf.Configuration.getTimeDuration(Configuration.java:1867)
+        at org.apache.hadoop.conf.Configuration.getTimeDuration(Configuration.java:1840)
+        at org.apache.hadoop.util.ShutdownHookManager.getShutdownTimeout(ShutdownHookManager.java:183)
+        at org.apache.hadoop.util.ShutdownHookManager$HookEntry.<init>(ShutdownHookManager.java:207)
+        at org.apache.hadoop.util.ShutdownHookManager.addShutdownHook(ShutdownHookManager.java:304)
+        at org.apache.spark.util.SparkShutdownHookManager.install(ShutdownHookManager.scala:181)
+        at org.apache.spark.util.ShutdownHookManager$.shutdownHooks$lzycompute(ShutdownHookManager.scala:50)
+        at org.apache.spark.util.ShutdownHookManager$.shutdownHooks(ShutdownHookManager.scala:48)
+        at org.apache.spark.util.ShutdownHookManager$.addShutdownHook(ShutdownHookManager.scala:153)
+        at org.apache.spark.util.ShutdownHookManager$.<init>(ShutdownHookManager.scala:58)
+        at org.apache.spark.util.ShutdownHookManager$.<clinit>(ShutdownHookManager.scala)
+        at org.apache.spark.util.Utils$.createTempDir(Utils.scala:242)
+        at org.apache.spark.util.SparkFileUtils.createTempDir(SparkFileUtils.scala:103)
+        at org.apache.spark.util.SparkFileUtils.createTempDir$(SparkFileUtils.scala:102)
+        at org.apache.spark.util.Utils$.createTempDir(Utils.scala:94)
+        at org.apache.spark.deploy.SparkSubmit.prepareSubmitEnvironment(SparkSubmit.scala:372)
+        at org.apache.spark.deploy.SparkSubmit.org$apache$spark$deploy$SparkSubmit$$runMain(SparkSubmit.scala:964)
+        at org.apache.spark.deploy.SparkSubmit.doRunMain$1(SparkSubmit.scala:194)
+        at org.apache.spark.deploy.SparkSubmit.submit(SparkSubmit.scala:217)
+        at org.apache.spark.deploy.SparkSubmit.doSubmit(SparkSubmit.scala:91)
+        at org.apache.spark.deploy.SparkSubmit$$anon$2.doSubmit(SparkSubmit.scala:1120)
+        at org.apache.spark.deploy.SparkSubmit$.main(SparkSubmit.scala:1129)
+        at org.apache.spark.deploy.SparkSubmit.main(SparkSubmit.scala)
+Caused by: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset.
+        at org.apache.hadoop.util.Shell.checkHadoopHomeInner(Shell.java:467)
+        at org.apache.hadoop.util.Shell.checkHadoopHome(Shell.java:438)
+        at org.apache.hadoop.util.Shell.<clinit>(Shell.java:515)
+        ... 25 more
+2026-12-06T19:07:52.846+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=5 input=0 output=0 duration=4993.0ms {'pending': 0} ==========
+26/12/06 19:07:52 WARN MetricsSystem: Stopping a MetricsSystem that is not running
+2026-12-06T19:07:52.972+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=5 input=0 output=0 duration=5019.9ms {'pending': 0} ==========
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\2000209446\Downloads\Fintel\fintel_v6\engine.py", line 30, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\fintel_v6\engine.py", line 12, in main
+    s=session(); listener=Progress(); s.streams.addListener(listener); queries=[]
+      ^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\spark.py", line 18, in session
+    s=configure_spark_with_delta_pip(builder,extra_packages=['org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.3']).getOrCreate()
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\sql\session.py", line 497, in getOrCreate
+    sc = SparkContext.getOrCreate(sparkConf)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\context.py", line 515, in getOrCreate
+    SparkContext(conf=conf or SparkConf())
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\context.py", line 203, in __init__
+    self._do_init(
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\context.py", line 296, in _do_init
+    self._jsc = jsc or self._initialize_context(self._conf._jconf)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\context.py", line 421, in _initialize_context
+    return self._jvm.JavaSparkContext(jconf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\py4j\java_gateway.py", line 1587, in __call__
+    return_value = get_return_value(
+                   ^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\py4j\protocol.py", line 326, in get_return_value
+    raise Py4JJavaError(
+py4j.protocol.Py4JJavaError: An error occurred while calling None.org.apache.spark.api.java.JavaSparkContext.
+: java.lang.RuntimeException: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://wiki.apache.org/hadoop/WindowsProblems
+        at org.apache.hadoop.util.Shell.getWinUtilsPath(Shell.java:735)
+        at org.apache.hadoop.util.Shell.getSetPermissionCommand(Shell.java:270)
+        at org.apache.hadoop.fs.FileUtil.chmod(FileUtil.java:1139)
+        at org.apache.hadoop.fs.FileUtil.chmod(FileUtil.java:1125)
+        at org.apache.spark.util.Utils$.fetchFile(Utils.scala:489)
+        at org.apache.spark.SparkContext.addFile(SparkContext.scala:1790)
+        at org.apache.spark.SparkContext.$anonfun$new$16(SparkContext.scala:528)
+        at org.apache.spark.SparkContext.$anonfun$new$16$adapted(SparkContext.scala:528)
+        at scala.collection.immutable.List.foreach(List.scala:431)
+        at org.apache.spark.SparkContext.<init>(SparkContext.scala:528)
+        at org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:58)
+        at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+        at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:77)
+        at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+        at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+        at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
+        at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)
+        at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+        at py4j.Gateway.invoke(Gateway.java:238)
+        at py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)
+        at py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)
+        at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+        at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+        at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://wiki.apache.org/hadoop/WindowsProblems
+        at org.apache.hadoop.util.Shell.fileNotFoundException(Shell.java:547)
+        at org.apache.hadoop.util.Shell.getHadoopHomeDir(Shell.java:568)
+        at org.apache.hadoop.util.Shell.getQualifiedBin(Shell.java:591)
+        at org.apache.hadoop.util.Shell.<clinit>(Shell.java:688)
+        at org.apache.hadoop.util.StringUtils.<clinit>(StringUtils.java:79)
+        at org.apache.hadoop.conf.Configuration.getTimeDurationHelper(Configuration.java:1907)
+        at org.apache.hadoop.conf.Configuration.getTimeDuration(Configuration.java:1867)
+        at org.apache.hadoop.conf.Configuration.getTimeDuration(Configuration.java:1840)
+        at org.apache.hadoop.util.ShutdownHookManager.getShutdownTimeout(ShutdownHookManager.java:183)
+        at org.apache.hadoop.util.ShutdownHookManager$HookEntry.<init>(ShutdownHookManager.java:207)
+        at org.apache.hadoop.util.ShutdownHookManager.addShutdownHook(ShutdownHookManager.java:304)
+        at org.apache.spark.util.SparkShutdownHookManager.install(ShutdownHookManager.scala:181)
+        at org.apache.spark.util.ShutdownHookManager$.shutdownHooks$lzycompute(ShutdownHookManager.scala:50)
+        at org.apache.spark.util.ShutdownHookManager$.shutdownHooks(ShutdownHookManager.scala:48)
+        at org.apache.spark.util.ShutdownHookManager$.addShutdownHook(ShutdownHookManager.scala:153)
+        at org.apache.spark.util.ShutdownHookManager$.<init>(ShutdownHookManager.scala:58)
+        at org.apache.spark.util.ShutdownHookManager$.<clinit>(ShutdownHookManager.scala)
+        at org.apache.spark.util.Utils$.createTempDir(Utils.scala:242)
+        at org.apache.spark.util.SparkFileUtils.createTempDir(SparkFileUtils.scala:103)
+        at org.apache.spark.util.SparkFileUtils.createTempDir$(SparkFileUtils.scala:102)
+        at org.apache.spark.util.Utils$.createTempDir(Utils.scala:94)
+        at org.apache.spark.deploy.SparkSubmit.prepareSubmitEnvironment(SparkSubmit.scala:372)
+        at org.apache.spark.deploy.SparkSubmit.org$apache$spark$deploy$SparkSubmit$$runMain(SparkSubmit.scala:964)
+        at org.apache.spark.deploy.SparkSubmit.doRunMain$1(SparkSubmit.scala:194)
+        at org.apache.spark.deploy.SparkSubmit.submit(SparkSubmit.scala:217)
+        at org.apache.spark.deploy.SparkSubmit.doSubmit(SparkSubmit.scala:91)
+        at org.apache.spark.deploy.SparkSubmit$$anon$2.doSubmit(SparkSubmit.scala:1120)
+        at org.apache.spark.deploy.SparkSubmit$.main(SparkSubmit.scala:1129)
+        at org.apache.spark.deploy.SparkSubmit.main(SparkSubmit.scala)
+Caused by: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset.
+        at org.apache.hadoop.util.Shell.checkHadoopHomeInner(Shell.java:467)
+        at org.apache.hadoop.util.Shell.checkHadoopHome(Shell.java:438)
+        at org.apache.hadoop.util.Shell.<clinit>(Shell.java:515)
+        ... 25 more
+
+2026-12-06T19:07:53.158+05:30 INFO py4j.clientserver Closing down clientserver connection
+SUCCESS: The process with PID 21600 (child process of PID 17564) has been terminated.
+SUCCESS: The process with PID 17564 (child process of PID 39696) has been terminated.
+SUCCESS: The process with PID 39696 (child process of PID 26100) has been terminated.
+2026-12-06T19:07:57.873+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=6 input=0 output=0 duration=5005.6ms {'pending': 0} ==========
+2026-12-06T19:07:58.027+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=6 input=1 output=1 duration=5038.7ms {'pending': 0} ==========
+2026-12-06T19:07:58.772+05:30 WARNING __main__ RESTART engine previous exit=1
+2026-12-06T19:07:58.802+05:30 INFO __main__ START engine pid=47688
+2026-12-06T19:08:02.932+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=7 input=0 output=0 duration=5051.3ms {'pending': 0} ==========
+2026-12-06T19:08:03.115+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=7 input=0 output=0 duration=5055.9ms {'pending': 0} ==========
+2026-12-06T19:08:07.997+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=8 input=0 output=0 duration=5041.1ms {'pending': 0} ==========
+2026-12-06T19:08:08.211+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=8 input=1 output=1 duration=5051.9ms {'pending': 0} ==========
+2026-12-06T19:08:13.053+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=9 input=0 output=0 duration=5049.4ms {'pending': 0} ==========
+2026-12-06T19:08:13.281+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=9 input=0 output=0 duration=5047.3ms {'pending': 0} ==========
+:: loading settings :: url = jar:file:/C:/Users/2000209446/Downloads/Fintel/.venv-v6/Lib/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: C:\Users\2000209446\.ivy2\cache
+The jars for the packages stored in: C:\Users\2000209446\.ivy2\jars
+io.delta#delta-spark_2.12 added as a dependency
+org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-fdbf1ca7-6fa4-4a93-9f2f-af1f75da4d63;1.0
+        confs: [default]
+        found io.delta#delta-spark_2.12;3.3.2 in central
+        found io.delta#delta-storage;3.3.2 in central
+        found org.antlr#antlr4-runtime;4.9.3 in central
+        found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.3 in central
+        found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.3 in central
+        found org.apache.kafka#kafka-clients;3.4.1 in central
+        found org.lz4#lz4-java;1.8.0 in central
+        found org.xerial.snappy#snappy-java;1.1.10.5 in central
+        found org.slf4j#slf4j-api;2.0.7 in central
+        found org.apache.hadoop#hadoop-client-runtime;3.3.4 in central
+        found org.apache.hadoop#hadoop-client-api;3.3.4 in central
+        found commons-logging#commons-logging;1.1.3 in central
+        found com.google.code.findbugs#jsr305;3.0.0 in central
+        found org.apache.commons#commons-pool2;2.11.1 in central
+:: resolution report :: resolve 1834ms :: artifacts dl 112ms
+        :: modules in use:
+        com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+        commons-logging#commons-logging;1.1.3 from central in [default]
+        io.delta#delta-spark_2.12;3.3.2 from central in [default]
+        io.delta#delta-storage;3.3.2 from central in [default]
+        org.antlr#antlr4-runtime;4.9.3 from central in [default]
+        org.apache.commons#commons-pool2;2.11.1 from central in [default]
+        org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
+        org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
+        org.apache.kafka#kafka-clients;3.4.1 from central in [default]
+        org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.3 from central in [default]
+        org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.3 from central in [default]
+        org.lz4#lz4-java;1.8.0 from central in [default]
+        org.slf4j#slf4j-api;2.0.7 from central in [default]
+        org.xerial.snappy#snappy-java;1.1.10.5 from central in [default]
+        ---------------------------------------------------------------------
+        |                  |            modules            ||   artifacts   |
+        |       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+        ---------------------------------------------------------------------
+        |      default     |   14  |   0   |   0   |   0   ||   14  |   0   |
+        ---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-fdbf1ca7-6fa4-4a93-9f2f-af1f75da4d63
+        confs: [default]
+        0 artifacts copied, 14 already retrieved (0kB/50ms)
+26/12/06 19:08:17 WARN Shell: Did not find winutils.exe: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://wiki.apache.org/hadoop/WindowsProblems
+2026-12-06T19:08:18.111+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=10 input=0 output=0 duration=5028.3ms {'pending': 0} ==========
+2026-12-06T19:08:18.335+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=10 input=1 output=1 duration=5013.2ms {'pending': 0} ==========
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+2026-12-06T19:08:23.150+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=11 input=0 output=0 duration=5032.2ms {'pending': 0} ==========
+2026-12-06T19:08:23.569+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=11 input=0 output=0 duration=5057.5ms {'pending': 0} ==========
+26/12/06 19:08:23 ERROR SparkContext: Error initializing SparkContext.
+java.lang.RuntimeException: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://wiki.apache.org/hadoop/WindowsProblems
+        at org.apache.hadoop.util.Shell.getWinUtilsPath(Shell.java:735)
+        at org.apache.hadoop.util.Shell.getSetPermissionCommand(Shell.java:270)
+        at org.apache.hadoop.fs.FileUtil.chmod(FileUtil.java:1139)
+        at org.apache.hadoop.fs.FileUtil.chmod(FileUtil.java:1125)
+        at org.apache.spark.util.Utils$.fetchFile(Utils.scala:489)
+        at org.apache.spark.SparkContext.addFile(SparkContext.scala:1790)
+        at org.apache.spark.SparkContext.$anonfun$new$16(SparkContext.scala:528)
+        at org.apache.spark.SparkContext.$anonfun$new$16$adapted(SparkContext.scala:528)
+        at scala.collection.immutable.List.foreach(List.scala:431)
+        at org.apache.spark.SparkContext.<init>(SparkContext.scala:528)
+        at org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:58)
+        at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+        at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:77)
+        at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+        at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+        at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
+        at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)
+        at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+        at py4j.Gateway.invoke(Gateway.java:238)
+        at py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)
+        at py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)
+        at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+        at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+        at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://wiki.apache.org/hadoop/WindowsProblems
+        at org.apache.hadoop.util.Shell.fileNotFoundException(Shell.java:547)
+        at org.apache.hadoop.util.Shell.getHadoopHomeDir(Shell.java:568)
+        at org.apache.hadoop.util.Shell.getQualifiedBin(Shell.java:591)
+        at org.apache.hadoop.util.Shell.<clinit>(Shell.java:688)
+        at org.apache.hadoop.util.StringUtils.<clinit>(StringUtils.java:79)
+        at org.apache.hadoop.conf.Configuration.getTimeDurationHelper(Configuration.java:1907)
+        at org.apache.hadoop.conf.Configuration.getTimeDuration(Configuration.java:1867)
+        at org.apache.hadoop.conf.Configuration.getTimeDuration(Configuration.java:1840)
+        at org.apache.hadoop.util.ShutdownHookManager.getShutdownTimeout(ShutdownHookManager.java:183)
+        at org.apache.hadoop.util.ShutdownHookManager$HookEntry.<init>(ShutdownHookManager.java:207)
+        at org.apache.hadoop.util.ShutdownHookManager.addShutdownHook(ShutdownHookManager.java:304)
+        at org.apache.spark.util.SparkShutdownHookManager.install(ShutdownHookManager.scala:181)
+        at org.apache.spark.util.ShutdownHookManager$.shutdownHooks$lzycompute(ShutdownHookManager.scala:50)
+        at org.apache.spark.util.ShutdownHookManager$.shutdownHooks(ShutdownHookManager.scala:48)
+        at org.apache.spark.util.ShutdownHookManager$.addShutdownHook(ShutdownHookManager.scala:153)
+        at org.apache.spark.util.ShutdownHookManager$.<init>(ShutdownHookManager.scala:58)
+        at org.apache.spark.util.ShutdownHookManager$.<clinit>(ShutdownHookManager.scala)
+        at org.apache.spark.util.Utils$.createTempDir(Utils.scala:242)
+        at org.apache.spark.util.SparkFileUtils.createTempDir(SparkFileUtils.scala:103)
+        at org.apache.spark.util.SparkFileUtils.createTempDir$(SparkFileUtils.scala:102)
+        at org.apache.spark.util.Utils$.createTempDir(Utils.scala:94)
+        at org.apache.spark.deploy.SparkSubmit.prepareSubmitEnvironment(SparkSubmit.scala:372)
+        at org.apache.spark.deploy.SparkSubmit.org$apache$spark$deploy$SparkSubmit$$runMain(SparkSubmit.scala:964)
+        at org.apache.spark.deploy.SparkSubmit.doRunMain$1(SparkSubmit.scala:194)
+        at org.apache.spark.deploy.SparkSubmit.submit(SparkSubmit.scala:217)
+        at org.apache.spark.deploy.SparkSubmit.doSubmit(SparkSubmit.scala:91)
+        at org.apache.spark.deploy.SparkSubmit$$anon$2.doSubmit(SparkSubmit.scala:1120)
+        at org.apache.spark.deploy.SparkSubmit$.main(SparkSubmit.scala:1129)
+        at org.apache.spark.deploy.SparkSubmit.main(SparkSubmit.scala)
+Caused by: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset.
+        at org.apache.hadoop.util.Shell.checkHadoopHomeInner(Shell.java:467)
+        at org.apache.hadoop.util.Shell.checkHadoopHome(Shell.java:438)
+        at org.apache.hadoop.util.Shell.<clinit>(Shell.java:515)
+        ... 25 more
+26/12/06 19:08:24 WARN MetricsSystem: Stopping a MetricsSystem that is not running
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\2000209446\Downloads\Fintel\fintel_v6\engine.py", line 30, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\fintel_v6\engine.py", line 12, in main
+    s=session(); listener=Progress(); s.streams.addListener(listener); queries=[]
+      ^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\spark.py", line 18, in session
+    s=configure_spark_with_delta_pip(builder,extra_packages=['org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.3']).getOrCreate()
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\sql\session.py", line 497, in getOrCreate
+    sc = SparkContext.getOrCreate(sparkConf)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\context.py", line 515, in getOrCreate
+    SparkContext(conf=conf or SparkConf())
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\context.py", line 203, in __init__
+    self._do_init(
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\context.py", line 296, in _do_init
+    self._jsc = jsc or self._initialize_context(self._conf._jconf)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\context.py", line 421, in _initialize_context
+    return self._jvm.JavaSparkContext(jconf)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\py4j\java_gateway.py", line 1587, in __call__
+    return_value = get_return_value(
+                   ^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\py4j\protocol.py", line 326, in get_return_value
+    raise Py4JJavaError(
+py4j.protocol.Py4JJavaError: An error occurred while calling None.org.apache.spark.api.java.JavaSparkContext.
+: java.lang.RuntimeException: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://wiki.apache.org/hadoop/WindowsProblems
+        at org.apache.hadoop.util.Shell.getWinUtilsPath(Shell.java:735)
+        at org.apache.hadoop.util.Shell.getSetPermissionCommand(Shell.java:270)
+        at org.apache.hadoop.fs.FileUtil.chmod(FileUtil.java:1139)
+        at org.apache.hadoop.fs.FileUtil.chmod(FileUtil.java:1125)
+        at org.apache.spark.util.Utils$.fetchFile(Utils.scala:489)
+        at org.apache.spark.SparkContext.addFile(SparkContext.scala:1790)
+        at org.apache.spark.SparkContext.$anonfun$new$16(SparkContext.scala:528)
+        at org.apache.spark.SparkContext.$anonfun$new$16$adapted(SparkContext.scala:528)
+        at scala.collection.immutable.List.foreach(List.scala:431)
+        at org.apache.spark.SparkContext.<init>(SparkContext.scala:528)
+        at org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:58)
+        at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+        at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:77)
+        at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+        at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+        at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
+        at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)
+        at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+        at py4j.Gateway.invoke(Gateway.java:238)
+        at py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)
+        at py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)
+        at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+        at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+        at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: java.io.FileNotFoundException: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset. -see https://wiki.apache.org/hadoop/WindowsProblems
+        at org.apache.hadoop.util.Shell.fileNotFoundException(Shell.java:547)
+        at org.apache.hadoop.util.Shell.getHadoopHomeDir(Shell.java:568)
+        at org.apache.hadoop.util.Shell.getQualifiedBin(Shell.java:591)
+        at org.apache.hadoop.util.Shell.<clinit>(Shell.java:688)
+        at org.apache.hadoop.util.StringUtils.<clinit>(StringUtils.java:79)
+        at org.apache.hadoop.conf.Configuration.getTimeDurationHelper(Configuration.java:1907)
+        at org.apache.hadoop.conf.Configuration.getTimeDuration(Configuration.java:1867)
+        at org.apache.hadoop.conf.Configuration.getTimeDuration(Configuration.java:1840)
+        at org.apache.hadoop.util.ShutdownHookManager.getShutdownTimeout(ShutdownHookManager.java:183)
+        at org.apache.hadoop.util.ShutdownHookManager$HookEntry.<init>(ShutdownHookManager.java:207)
+        at org.apache.hadoop.util.ShutdownHookManager.addShutdownHook(ShutdownHookManager.java:304)
+        at org.apache.spark.util.SparkShutdownHookManager.install(ShutdownHookManager.scala:181)
+        at org.apache.spark.util.ShutdownHookManager$.shutdownHooks$lzycompute(ShutdownHookManager.scala:50)
+        at org.apache.spark.util.ShutdownHookManager$.shutdownHooks(ShutdownHookManager.scala:48)
+        at org.apache.spark.util.ShutdownHookManager$.addShutdownHook(ShutdownHookManager.scala:153)
+        at org.apache.spark.util.ShutdownHookManager$.<init>(ShutdownHookManager.scala:58)
+        at org.apache.spark.util.ShutdownHookManager$.<clinit>(ShutdownHookManager.scala)
+        at org.apache.spark.util.Utils$.createTempDir(Utils.scala:242)
+        at org.apache.spark.util.SparkFileUtils.createTempDir(SparkFileUtils.scala:103)
+        at org.apache.spark.util.SparkFileUtils.createTempDir$(SparkFileUtils.scala:102)
+        at org.apache.spark.util.Utils$.createTempDir(Utils.scala:94)
+        at org.apache.spark.deploy.SparkSubmit.prepareSubmitEnvironment(SparkSubmit.scala:372)
+        at org.apache.spark.deploy.SparkSubmit.org$apache$spark$deploy$SparkSubmit$$runMain(SparkSubmit.scala:964)
+        at org.apache.spark.deploy.SparkSubmit.doRunMain$1(SparkSubmit.scala:194)
+        at org.apache.spark.deploy.SparkSubmit.submit(SparkSubmit.scala:217)
+        at org.apache.spark.deploy.SparkSubmit.doSubmit(SparkSubmit.scala:91)
+        at org.apache.spark.deploy.SparkSubmit$$anon$2.doSubmit(SparkSubmit.scala:1120)
+        at org.apache.spark.deploy.SparkSubmit$.main(SparkSubmit.scala:1129)
+        at org.apache.spark.deploy.SparkSubmit.main(SparkSubmit.scala)
+Caused by: java.io.FileNotFoundException: HADOOP_HOME and hadoop.home.dir are unset.
+        at org.apache.hadoop.util.Shell.checkHadoopHomeInner(Shell.java:467)
+        at org.apache.hadoop.util.Shell.checkHadoopHome(Shell.java:438)
+        at org.apache.hadoop.util.Shell.<clinit>(Shell.java:515)
+        ... 25 more
+
+2026-12-06T19:08:24.441+05:30 INFO py4j.clientserver Closing down clientserver connection
+SUCCESS: The process with PID 40992 (child process of PID 19792) has been terminated.
+SUCCESS: The process with PID 19792 (child process of PID 28932) has been terminated.
+SUCCESS: The process with PID 28932 (child process of PID 52348) has been terminated.
