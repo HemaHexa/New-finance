@@ -1,67 +1,51 @@
 
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>type fintel_v6\common\db.py & type fintel_v6\common\infra.py & type scripts\start-v6.ps1
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>type fintel_v6\common\spark.py & type fintel_v6\bronze\job.py
+import os,uuid
 from pathlib import Path
-from contextlib import contextmanager
-import psycopg
-from psycopg import sql
-from psycopg.rows import dict_row
-from .settings import DSN, SCHEMA
-@contextmanager
-def connect():
-    if not DSN: raise RuntimeError('Set DATABASE_URL in .env.v6')
-    with psycopg.connect(DSN,connect_timeout=4,row_factory=dict_row,options='-c timezone=Asia/Kolkata') as c:
-        c.execute(sql.SQL('SET search_path TO {}').format(sql.Identifier(SCHEMA)))
-        yield c
-def migrate():
-    if not DSN: raise RuntimeError('Set DATABASE_URL in .env.v6')
-    with psycopg.connect(DSN,connect_timeout=4) as c:
-        c.execute(sql.SQL('CREATE SCHEMA IF NOT EXISTS {}').format(sql.Identifier(SCHEMA)))
-        c.execute(sql.SQL('SET search_path TO {}').format(sql.Identifier(SCHEMA)))
-        c.execute(Path(__file__).with_name('schema.sql').read_text())
-def query(statement,args=()):
-    with connect() as c: return c.execute(statement,args).fetchall()
-def execute(statement,args=()):
-    with connect() as c: c.execute(statement,args)
-import time,logging
-from kafka.admin import KafkaAdminClient,NewTopic
-from .settings import BROKER,PARTITIONS,STOCK_TOPIC,NEWS_TOPIC,log_setup
-from .db import migrate
-from .nse import refresh
-def main():
-    log_setup()
-    for i in range(30):
-        try:
-            migrate()
-            admin=KafkaAdminClient(bootstrap_servers=BROKER)
-            try:
-                existing=set(admin.list_topics())
-                new=[NewTopic(x,PARTITIONS,1) for x in (STOCK_TOPIC,NEWS_TOPIC) if x not in existing]
-                if new: admin.create_topics(new)
-            finally: admin.close()
-            refresh()
-            return
-        except Exception as exc:
-            logging.warning('Infrastructure not ready %s/30: %s',i+1,type(exc).__name__)
-            time.sleep(2)
-    raise RuntimeError('Kafka/Postgres/registry startup failed')
-if __name__=='__main__': main()
-$ErrorActionPreference = 'Stop'
-Set-Location (Join-Path $PSScriptRoot '..')
-$python = (Resolve-Path '.venv-v6\Scripts\python.exe').Path
-$env:PYSPARK_PYTHON = $python
-$env:PYSPARK_DRIVER_PYTHON = $python
-$env:OMP_NUM_THREADS = '2'
-$env:MKL_NUM_THREADS = '2'
-$env:TOKENIZERS_PARALLELISM = 'false'
-# Native infrastructure is supported: set V6_EXTERNAL_INFRA=true.
-if ($env:V6_EXTERNAL_INFRA -ne 'true') {
-    if ($env:EXTERNAL_POSTGRES -eq 'true') {
-        docker compose --env-file .env.v6 -f compose.v6.yml -p fintelv6 up -d kafka
-    } else {
-        docker compose --env-file .env.v6 -f compose.v6.yml -p fintelv6 up -d
-    }
-    if ($LASTEXITCODE -ne 0) { throw 'Infrastructure startup failed' }
-}
-& $python -m fintel_v6.supervisor
+from pyspark.sql import SparkSession
+from delta import configure_spark_with_delta_pip
+from .settings import DATA
+def session():
+    os.environ.setdefault('SPARK_LOCAL_IP','127.0.0.1')
+    builder=(SparkSession.builder.appName('FinTel V6').master(os.getenv('SPARK_MASTER','local[3]'))
+        .config('spark.driver.memory',os.getenv('SPARK_DRIVER_MEMORY','3g'))
+        .config('spark.sql.session.timeZone','UTC')
+        .config('spark.sql.shuffle.partitions',os.getenv('SPARK_SHUFFLE_PARTITIONS','4'))
+        .config('spark.sql.extensions','io.delta.sql.DeltaSparkSessionExtension')
+        .config('spark.sql.catalog.spark_catalog','org.apache.spark.sql.delta.catalog.DeltaCatalog')
+        .config('spark.python.worker.reuse','true')
+        .config('spark.sql.execution.arrow.pyspark.enabled','true')
+        .config('spark.ui.enabled','false')
+        .config('spark.scheduler.mode','FAIR'))
+    s=configure_spark_with_delta_pip(builder,extra_packages=['org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.9']).getOrCreate()
+    s.sparkContext.setLogLevel('WARN')
+    return s
+def ensure(s,path,schema):
+    if not (Path(path)/'_delta_log').exists():
+        s.createDataFrame([],schema).write.format('delta').mode('errorifexists').save(str(path))
+def lineage(name):
+    p=DATA/'checkpoints'/name/'fintel-lineage'
+    p.parent.mkdir(parents=True,exist_ok=True)
+    if not p.exists(): p.write_text(uuid.uuid4().hex)
+    return p.read_text().strip()
+def delta_sink(df,name,path,trigger=None):
+    return (df.writeStream.format('delta').queryName(name).outputMode('append')
+        .option('checkpointLocation',str(DATA/'checkpoints'/name))
+        .trigger(processingTime=trigger or os.getenv('TRIGGER_SECONDS','1')+' seconds').start(str(path)))
+from pyspark.sql import functions as F
+from ..common.settings import BROKER,DATA,STOCK_TOPIC,NEWS_TOPIC
+from ..common.spark import ensure,delta_sink
+import os
+def start(spark,kind):
+    topic=STOCK_TOPIC if kind=='stock' else NEWS_TOPIC
+    cap=os.getenv('STOCK_MAX_OFFSETS','1000') if kind=='stock' else os.getenv('NEWS_MAX_OFFSETS','16')
+    raw=(spark.readStream.format('kafka').option('kafka.bootstrap.servers',BROKER).option('subscribe',topic)
+        .option('startingOffsets','earliest').option('failOnDataLoss','true').option('maxOffsetsPerTrigger',cap).load()
+        .select('topic','partition','offset',F.col('timestamp').alias('kafka_timestamp'),
+                F.col('key').cast('string').alias('kafka_key'),F.col('value').cast('string').alias('raw_payload'),
+                F.current_timestamp().alias('bronze_ingested_at')))
+    path=DATA/'bronze'/kind
+    ensure(spark,path,raw.schema)
+    return delta_sink(raw,'bronze_'+kind,path)
 
 (.venv-v6) C:\Users\2000209446\Downloads\Fintel>
