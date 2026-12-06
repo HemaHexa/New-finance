@@ -1,32 +1,24 @@
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>set "PYSPARK_PYTHON=%CD%\.venv-v6\Scripts\python.exe"
 
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>python -c "import sys,pyspark,cloudpickle; print('Python:',sys.version); print('PySpark:',pyspark.__version__); print('Cloudpickle:',cloudpickle.__version__)"
-Python: 3.12.2 (tags/v3.12.2:6abddd9, Feb  6 2024, 21:26:36) [MSC v.1937 64 bit (AMD64)]
-PySpark: 3.5.3
-Cloudpickle: 3.1.3
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>set "PYSPARK_DRIVER_PYTHON=%CD%\.venv-v6\Scripts\python.exe"
 
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>java --version
-openjdk 17.0.20 2026-07-21
-OpenJDK Runtime Environment OpenLogic-OpenJDK (build 17.0.20+8-adhoc..jdk17u)
-OpenJDK 64-Bit Server VM OpenLogic-OpenJDK (build 17.0.20+8-adhoc..jdk17u, mixed mode, sharing)
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>set "HADOOP_HOME=C:\hadoop"
 
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>python -c "from pyspark.sql import SparkSession; s=SparkSession.builder.master('local[1]').appName('worker-debug').config('spark.python.worker.faulthandler.enabled','true').config('spark.python.worker.reuse','false').config('spark.driver.host','127.0.0.1').config('spark.driver.bindAddress','127.0.0.1').getOrCreate(); s.sparkContext.setLogLevel('INFO'); print('RESULT:',s.sparkContext.parallelize([1,2,3],1).map(lambda x:x+1).collect()); s.stop()"
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>set "SPARK_LOCAL_IP=127.0.0.1"
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>echo %PYSPARK_PYTHON%
+C:\Users\2000209446\Downloads\Fintel\.venv-v6\Scripts\python.exe
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>echo %PYSPARK_DRIVER_PYTHON%
+C:\Users\2000209446\Downloads\Fintel\.venv-v6\Scripts\python.exe
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>echo %HADOOP_HOME%
+C:\hadoop
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>python -c "from pyspark.sql import SparkSession; s=SparkSession.builder.master('local[1]').appName('worker-test').getOrCreate(); print('WORKER RESULT:',s.sparkContext.parallelize([1,2,3],1).map(lambda x:x+1).collect()); s.stop()"
 Setting default log level to "WARN".
 To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
-26/12/06 19:42:18 INFO SparkContext: Starting job: collect at <string>:1
-26/12/06 19:42:18 INFO DAGScheduler: Got job 0 (collect at <string>:1) with 1 output partitions
-26/12/06 19:42:18 INFO DAGScheduler: Final stage: ResultStage 0 (collect at <string>:1)
-26/12/06 19:42:18 INFO DAGScheduler: Parents of final stage: List()
-26/12/06 19:42:18 INFO DAGScheduler: Missing parents: List()
-26/12/06 19:42:18 INFO DAGScheduler: Submitting ResultStage 0 (PythonRDD[1] at collect at <string>:1), which has no missing parents
-26/12/06 19:42:19 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 5.8 KiB, free 434.4 MiB)
-26/12/06 19:42:19 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 3.8 KiB, free 434.4 MiB)
-26/12/06 19:42:19 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on 127.0.0.1:53726 (size: 3.8 KiB, free: 434.4 MiB)
-26/12/06 19:42:19 INFO SparkContext: Created broadcast 0 from broadcast at DAGScheduler.scala:1585
-26/12/06 19:42:19 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 0 (PythonRDD[1] at collect at <string>:1) (first 15 tasks are for partitions Vector(0))
-26/12/06 19:42:19 INFO TaskSchedulerImpl: Adding task set 0.0 with 1 tasks resource profile 0
-26/12/06 19:42:19 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (LTCH-5CD141CTBV, executor driver, partition 0, PROCESS_LOCAL, 9011 bytes) 
-26/12/06 19:42:19 INFO Executor: Running task 0.0 in stage 0.0 (TID 0)
-26/12/06 19:42:22 ERROR Executor: Exception in task 0.0 in stage 0.0 (TID 0)/ 1]
+[Stage 0:>                                                          (0 + [Stage 0:>                                                          (0 + 26/12/06 19:47:10 ERROR Executor: Exception in task 0.0 in stage 0.0 (TID 0)
 org.apache.spark.SparkException: Python worker exited unexpectedly (crashed)
         at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:612)
         at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:594)
@@ -68,7 +60,7 @@ Caused by: java.io.EOFException
         at java.base/java.io.DataInputStream.readInt(DataInputStream.java:386)
         at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:774)
         ... 32 more
-26/12/06 19:42:22 WARN TaskSetManager: Lost task 0.0 in stage 0.0 (TID 0) (LTCH-5CD141CTBV executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed)
+26/12/06 19:47:11 WARN TaskSetManager: Lost task 0.0 in stage 0.0 (TID 0) (127.0.0.1 executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed)
         at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:612)
         at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:594)
         at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:38)
@@ -110,96 +102,7 @@ Caused by: java.io.EOFException
         at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:774)
         ... 32 more
 
-26/12/06 19:42:22 ERROR TaskSetManager: Task 0 in stage 0.0 failed 1 times; aborting job
-26/12/06 19:42:22 INFO TaskSchedulerImpl: Removed TaskSet 0.0, whose tasks have all completed, from pool 
-26/12/06 19:42:23 INFO TaskSchedulerImpl: Cancelling stage 0
-26/12/06 19:42:23 INFO TaskSchedulerImpl: Killing all running tasks in stage 0: Stage cancelled: Job aborted due to stage failure: Task 0 in stage 0.0 failed 1 times, most recent failure: Lost task 0.0 in stage 0.0 (TID 0) (LTCH-5CD141CTBV executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed)
-        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:612)
-        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:594)
-        at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:38)
-        at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:789)
-        at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:766)
-        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:525)
-        at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
-        at scala.collection.Iterator.foreach(Iterator.scala:943)
-        at scala.collection.Iterator.foreach$(Iterator.scala:943)
-        at org.apache.spark.InterruptibleIterator.foreach(InterruptibleIterator.scala:28)
-        at scala.collection.generic.Growable.$plus$plus$eq(Growable.scala:62)
-        at scala.collection.generic.Growable.$plus$plus$eq$(Growable.scala:53)
-        at scala.collection.mutable.ArrayBuffer.$plus$plus$eq(ArrayBuffer.scala:105)
-        at scala.collection.mutable.ArrayBuffer.$plus$plus$eq(ArrayBuffer.scala:49)
-        at scala.collection.TraversableOnce.to(TraversableOnce.scala:366)
-        at scala.collection.TraversableOnce.to$(TraversableOnce.scala:364)
-        at org.apache.spark.InterruptibleIterator.to(InterruptibleIterator.scala:28)
-        at scala.collection.TraversableOnce.toBuffer(TraversableOnce.scala:358)
-        at scala.collection.TraversableOnce.toBuffer$(TraversableOnce.scala:358)
-        at org.apache.spark.InterruptibleIterator.toBuffer(InterruptibleIterator.scala:28)
-        at scala.collection.TraversableOnce.toArray(TraversableOnce.scala:345)
-        at scala.collection.TraversableOnce.toArray$(TraversableOnce.scala:339)
-        at org.apache.spark.InterruptibleIterator.toArray(InterruptibleIterator.scala:28)
-        at org.apache.spark.rdd.RDD.$anonfun$collect$2(RDD.scala:1049)
-        at org.apache.spark.SparkContext.$anonfun$runJob$5(SparkContext.scala:2433)
-        at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
-        at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
-        at org.apache.spark.scheduler.Task.run(Task.scala:141)
-        at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
-        at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
-        at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
-        at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
-        at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: java.io.EOFException
-        at java.base/java.io.DataInputStream.readInt(DataInputStream.java:386)
-        at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:774)
-        ... 32 more
-
-Driver stacktrace:
-26/12/06 19:42:23 INFO DAGScheduler: ResultStage 0 (collect at <string>:1) failed in 4.191 s due to Job aborted due to stage failure: Task 0 in stage 0.0 failed 1 times, most recent failure: Lost task 0.0 in stage 0.0 (TID 0) (LTCH-5CD141CTBV executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed)
-        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:612)
-        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:594)
-        at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:38)
-        at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:789)
-        at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:766)
-        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:525)
-        at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
-        at scala.collection.Iterator.foreach(Iterator.scala:943)
-        at scala.collection.Iterator.foreach$(Iterator.scala:943)
-        at org.apache.spark.InterruptibleIterator.foreach(InterruptibleIterator.scala:28)
-        at scala.collection.generic.Growable.$plus$plus$eq(Growable.scala:62)
-        at scala.collection.generic.Growable.$plus$plus$eq$(Growable.scala:53)
-        at scala.collection.mutable.ArrayBuffer.$plus$plus$eq(ArrayBuffer.scala:105)
-        at scala.collection.mutable.ArrayBuffer.$plus$plus$eq(ArrayBuffer.scala:49)
-        at scala.collection.TraversableOnce.to(TraversableOnce.scala:366)
-        at scala.collection.TraversableOnce.to$(TraversableOnce.scala:364)
-        at org.apache.spark.InterruptibleIterator.to(InterruptibleIterator.scala:28)
-        at scala.collection.TraversableOnce.toBuffer(TraversableOnce.scala:358)
-        at scala.collection.TraversableOnce.toBuffer$(TraversableOnce.scala:358)
-        at org.apache.spark.InterruptibleIterator.toBuffer(InterruptibleIterator.scala:28)
-        at scala.collection.TraversableOnce.toArray(TraversableOnce.scala:345)
-        at scala.collection.TraversableOnce.toArray$(TraversableOnce.scala:339)
-        at org.apache.spark.InterruptibleIterator.toArray(InterruptibleIterator.scala:28)
-        at org.apache.spark.rdd.RDD.$anonfun$collect$2(RDD.scala:1049)
-        at org.apache.spark.SparkContext.$anonfun$runJob$5(SparkContext.scala:2433)
-        at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
-        at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
-        at org.apache.spark.scheduler.Task.run(Task.scala:141)
-        at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
-        at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
-        at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
-        at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
-        at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: java.io.EOFException
-        at java.base/java.io.DataInputStream.readInt(DataInputStream.java:386)
-        at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:774)
-        ... 32 more
-
-Driver stacktrace:
-26/12/06 19:42:23 INFO DAGScheduler: Job 0 failed: collect at <string>:1, took 4.337976 s
+26/12/06 19:47:11 ERROR TaskSetManager: Task 0 in stage 0.0 failed 1 times; aborting job
 Traceback (most recent call last):
   File "<string>", line 1, in <module>
   File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\rdd.py", line 1833, in collect
@@ -214,7 +117,7 @@ Traceback (most recent call last):
   File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\py4j\protocol.py", line 326, in get_return_value
     raise Py4JJavaError(
 py4j.protocol.Py4JJavaError: An error occurred while calling z:org.apache.spark.api.python.PythonRDD.collectAndServe.
-: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 0.0 failed 1 times, most recent failure: Lost task 0.0 in stage 0.0 (TID 0) (LTCH-5CD141CTBV executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed)
+: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 0.0 failed 1 times, most recent failure: Lost task 0.0 in stage 0.0 (TID 0) (127.0.0.1 executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed)
         at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:612)
         at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:594)
         at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:38)
@@ -338,21 +241,7 @@ Caused by: java.io.EOFException
         at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:774)
         ... 32 more
 
-26/12/06 19:42:23 INFO SparkContext: Invoking stop() from shutdown hook
-26/12/06 19:42:23 INFO SparkContext: SparkContext is stopping with exitCode 0.
 
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>26/12/06 19:42:23 INFO SparkUI: Stopped Spark web UI at http://127.0.0.1:4040
-26/12/06 19:42:23 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
-26/12/06 19:42:23 INFO MemoryStore: MemoryStore cleared
-26/12/06 19:42:23 INFO BlockManager: BlockManager stopped
-26/12/06 19:42:23 INFO BlockManagerMaster: BlockManagerMaster stopped
-26/12/06 19:42:23 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
-26/12/06 19:42:23 INFO SparkContext: Successfully stopped SparkContext
-26/12/06 19:42:23 INFO ShutdownHookManager: Shutdown hook called
-26/12/06 19:42:23 INFO ShutdownHookManager: Deleting directory C:\Users\2000209446\AppData\Local\Temp\spark-441c83db-bee5-4a2f-90cc-cae7733e4a20\pyspark-b7cc82ee-abb6-4103-ac0a-697570af686f
-26/12/06 19:42:23 INFO ShutdownHookManager: Deleting directory C:\Users\2000209446\AppData\Local\Temp\spark-441c83db-bee5-4a2f-90cc-cae7733e4a20
-26/12/06 19:42:23 INFO ShutdownHookManager: Deleting directory C:\Users\2000209446\AppData\Local\Temp\faulthandler-0627d297-4f6a-4970-bbd5-13572b1368eb
-26/12/06 19:42:23 INFO ShutdownHookManager: Deleting directory C:\Users\2000209446\AppData\Local\Temp\spark-10301d0a-ff15-47d1-9c6f-9026044e7951
-SUCCESS: The process with PID 8096 (child process of PID 26768) has been terminated.
-SUCCESS: The process with PID 26768 (child process of PID 52728) has been terminated.
-SUCCESS: The process with PID 52728 (child process of PID 28480) has been terminated.
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>SUCCESS: The process with PID 39896 (child process of PID 41432) has been terminated.
+SUCCESS: The process with PID 41432 (child process of PID 41768) has been terminated.
+SUCCESS: The process with PID 41768 (child process of PID 18016) has been terminated.
