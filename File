@@ -1,45 +1,3 @@
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>powershell -ExecutionPolicy Bypass -File scripts\start-v6.ps1
-2026-12-06T20:57:35.198+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=bootstrap-0 host=127.0.0.1:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: connecting to 127.0.0.1:9092 [('127.0.0.1', 9092) IPv4]
-2026-12-06T20:57:35.198+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=bootstrap-0 host=127.0.0.1:9092 <checking_api_versions_recv> [IPv4 ('127.0.0.1', 9092)]>: Broker version identified as 2.6
-2026-12-06T20:57:35.198+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Connection complete.
-2026-12-06T20:57:35.223+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
-2026-12-06T20:57:35.223+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
-2026-12-06T20:57:35.223+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Closing connection. 
-2026-12-06T20:57:35.231+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
-2026-12-06T20:57:35.659+05:30 INFO __main__ START engine pid=4608
-2026-12-06T20:57:35.699+05:30 INFO __main__ START news pid=51304
-2026-12-06T20:57:35.745+05:30 INFO __main__ START stock pid=21132
-2026-12-06T20:57:35.795+05:30 INFO __main__ START dashboard pid=51392
-2026-12-06T20:57:37.900+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: connecting to 127.0.0.1:9092 [('127.0.0.1', 9092) IPv4]
-2026-12-06T20:57:37.925+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <checking_api_versions_recv> [IPv4 ('127.0.0.1', 9092)]>: Broker version identified as 2.6
-2026-12-06T20:57:37.944+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Connection complete.
-2026-12-06T20:57:37.995+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: connecting to 127.0.0.1:9092 [('127.0.0.1', 9092) IPv4]
-2026-12-06T20:57:38.009+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <checking_api_versions_recv> [IPv4 ('127.0.0.1', 9092)]>: Broker version identified as 2.6
-2026-12-06T20:57:38.009+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Connection complete.
-2026-12-06T20:57:38.580+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
-2026-12-06T20:57:38.584+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
-2026-12-06T20:57:38.585+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Closing connection. 
-2026-12-06 20:57:40.702 Uvicorn server started on 127.0.0.1:8501
-2026-12-06T20:57:40.772+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796570860754 input=4 output=4 duration=2203.4ms {} ==========
-
-  You can now view your Streamlit app in your browser.
-
-  URL: http://127.0.0.1:8501
-
-2026-12-06T20:57:41.079+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796570861065 input=4 output=4 duration=2525.3ms {} ==========
-2026-12-06T20:57:41.262+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796570861248 input=16 output=16 duration=2703.6ms {} ==========
-2026-12-06T20:57:41.445+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796570861432 input=2 output=2 duration=2884.1ms {} ==========
-2026-12-06T20:57:42.303+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796570862287 input=6 output=6 duration=1516.6ms {} ==========
-2026-12-06T20:57:42.927+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=0 input=0 output=0 duration=5023.4ms {'pending': 0} ==========
-2026-12-06T20:57:43.036+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=0 input=2 output=2 duration=5051.1ms {'pending': 0} ==========
-2026-12-06T20:57:43.057+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796570863042 input=10 output=10 duration=1596.1ms {} ==========
-2026-12-06T20:57:43.300+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796570863285 input=10 output=10 duration=1839.6ms {} ==========
-2026-12-06T20:57:43.736+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796570863721 input=1 output=1 duration=2275.1ms {} ==========
-2026-12-06T20:57:44.001+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796570863982 input=7 output=7 duration=1678.8ms {} ==========
-2026-12-06T20:57:45.440+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796570865422 input=10 output=10 duration=2122.5ms {} ==========
-2026-12-06T20:57:45.740+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796570865722 input=25 output=25 duration=2423.5ms {} ==========
-2026-12-06T20:57:46.052+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796570866036 input=17 output=17 duration=2034.8ms {} ==========
-2026-12-06T20:57:46.712+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796570866696 input=1 output=1 duration=2693.8ms {} ==========
 2026-12-06T20:57:47.970+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=1 input=0 output=0 duration=5027.0ms {'pending': 0} ==========
 2026-12-06T20:57:48.101+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=1 input=2 output=2 duration=5050.9ms {'pending': 0} ==========
 :: loading settings :: url = jar:file:/C:/Users/2000209446/Downloads/Fintel/.venv-v6/Lib/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
@@ -294,4 +252,376 @@ ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
 2026-12-06T21:02:38.030+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
 2026-12-06T21:02:38.069+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Closing connection. 
 2026-12-06T21:02:38.123+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=58 input=0 output=0 duration=5062.9ms {'pending': 0} ==========
-                                                                                
+2026-12-06T21:02:41.521+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=59 input=0 output=0 duration=5019.2ms {'pending': 0} ==========
+2026-12-06T21:02:43.183+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=59 input=1 output=1 duration=5011.8ms {'pending': 0} ==========
+2026-12-06T21:02:43.204+05:30 INFO py4j.clientserver Received command c on object id p0
+26/12/06 21:02:43 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 37701 milliseconds
+2026-12-06T21:02:43.724+05:30 INFO fintel_v6.audit.log ========== SILVER_STOCK | SUCCESS | batch=3 input=998 output=None duration=37699.0ms {'watermark': '2026-12-06T08:27:04.635Z', 'input_rate': 27.971635976344626, 'process_rate': 26.472850738746388, 'state_rows': 5, 'spark_duration_ms': 37699, 'within_spec': False} ==========
+2026-12-06T21:02:45.304+05:30 INFO py4j.clientserver Received command c on object id p0
+26/12/06 21:02:45 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 28021 milliseconds
+2026-12-06T21:02:45.742+05:30 INFO fintel_v6.audit.log ========== BRONZE_NEWS | SUCCESS | batch=6 input=15 output=None duration=28021.0ms {'watermark': None, 'input_rate': 0.5872680291284942, 'process_rate': 0.5353128011134506, 'state_rows': 0, 'spark_duration_ms': 28021, 'within_spec': None} ==========
+2026-12-06T21:02:45.775+05:30 INFO py4j.clientserver Received command c on object id p0
+26/12/06 21:02:45 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 26934 milliseconds
+2026-12-06T21:02:46.152+05:30 INFO fintel_v6.audit.log ========== SILVER_STOCK_REJECTED | SUCCESS | batch=4 input=998 output=None duration=26933.0ms {'watermark': None, 'input_rate': 40.279291278201555, 'process_rate': 37.054914045965916, 'state_rows': 0, 'spark_duration_ms': 26933, 'within_spec': False} ==========
+2026-12-06T21:02:46.667+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=60 input=0 output=0 duration=5042.8ms {'pending': 0} ==========
+26/12/06 21:02:48 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 24264 milliseconds
+2026-12-06T21:02:48.119+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T21:02:48.370+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=60 input=0 output=0 duration=5138.8ms {'pending': 0} ==========
+2026-12-06T21:02:48.537+05:30 INFO fintel_v6.audit.log ========== BRONZE_STOCK | SUCCESS | batch=7 input=998 output=None duration=24264.0ms {'watermark': None, 'input_rate': 40.21436918241528, 'process_rate': 41.130893504780744, 'state_rows': 0, 'spark_duration_ms': 24264, 'within_spec': None} ==========
+2026-12-06T21:02:51.676+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=61 input=0 output=0 duration=4997.1ms {'pending': 0} ==========
+2026-12-06T21:02:53.429+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=61 input=1 output=1 duration=5045.6ms {'pending': 0} ==========
+2026-12-06T21:02:56.768+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=62 input=0 output=0 duration=5068.5ms {'pending': 0} ==========
+2026-12-06T21:02:58.504+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=62 input=0 output=0 duration=5008.1ms {'pending': 0} ==========
+2026-12-06T21:03:01.882+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=63 input=0 output=0 duration=5091.2ms {'pending': 0} ==========
+2026-12-06T21:03:03.657+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=63 input=1 output=1 duration=5081.7ms {'pending': 0} ==========
+2026-12-06T21:03:06.930+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=64 input=0 output=0 duration=5033.7ms {'pending': 0} ==========
+2026-12-06T21:03:07.132+05:30 INFO sentence_transformers.SentenceTransformer Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-12-06T21:03:08.688+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=64 input=0 output=0 duration=5014.0ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json
+2026-12-06T21:03:08.814+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json
+Retrying in 1s [Retry 1/5].
+2026-12-06T21:03:08.831+05:30 WARNING huggingface_hub.utils._http Retrying in 1s [Retry 1/5].
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json
+2026-12-06T21:03:11.299+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json
+Retrying in 2s [Retry 2/5].
+2026-12-06T21:03:11.306+05:30 WARNING huggingface_hub.utils._http Retrying in 2s [Retry 2/5].
+2026-12-06T21:03:12.026+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=65 input=0 output=0 duration=5073.1ms {'pending': 0} ==========
+2026-12-06T21:03:13.816+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=65 input=1 output=1 duration=5076.5ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json
+2026-12-06T21:03:14.790+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json
+Retrying in 4s [Retry 3/5].
+2026-12-06T21:03:14.805+05:30 WARNING huggingface_hub.utils._http Retrying in 4s [Retry 3/5].
+26/12/06 21:03:16 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 31604 milliseconds
+2026-12-06T21:03:16.916+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T21:03:17.084+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=66 input=0 output=0 duration=5033.4ms {'pending': 0} ==========
+2026-12-06T21:03:17.309+05:30 INFO fintel_v6.audit.log ========== BRONZE_NEWS | SUCCESS | batch=7 input=15 output=None duration=31604.0ms {'watermark': None, 'input_rate': 0.5351791066076781, 'process_rate': 0.4746234653841286, 'state_rows': 0, 'spark_duration_ms': 31604, 'within_spec': None} ==========
+2026-12-06 21:03:17.657 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-06T21:03:18.460+05:30 INFO py4j.clientserver Received command c on object id p0
+26/12/06 21:03:18 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 32670 milliseconds
+2026-12-06T21:03:18.893+05:30 INFO fintel_v6.audit.log ========== SILVER_STOCK_REJECTED | SUCCESS | batch=5 input=998 output=None duration=32667.0ms {'watermark': None, 'input_rate': 37.03291402278377, 'process_rate': 30.550708666238098, 'state_rows': 0, 'spark_duration_ms': 32667, 'within_spec': False} ==========
+2026-12-06T21:03:18.945+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=66 input=0 output=0 duration=5039.5ms {'pending': 0} ==========
+2026-12-06 21:03:20.313 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json
+2026-12-06T21:03:20.321+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json
+Retrying in 8s [Retry 4/5].
+2026-12-06T21:03:20.334+05:30 WARNING huggingface_hub.utils._http Retrying in 8s [Retry 4/5].
+2026-12-06 21:03:20.825 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+26/12/06 21:03:21 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 33656 milliseconds
+2026-12-06T21:03:21.777+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06 21:03:21.845 Please replace `use_container_width` with `width`. / 50]
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-06T21:03:22.178+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=67 input=0 output=0 duration=5061.9ms {'pending': 0} ==========
+2026-12-06T21:03:22.213+05:30 INFO fintel_v6.audit.log ========== BRONZE_STOCK | SUCCESS | batch=8 input=998 output=None duration=33655.0ms {'watermark': None, 'input_rate': 41.1258087114188, 'process_rate': 29.65384043975635, 'state_rows': 0, 'spark_duration_ms': 33655, 'within_spec': None} ==========
+26/12/06 21:03:23 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 40222 milliseconds
+2026-12-06T21:03:23.454+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T21:03:23.888+05:30 INFO fintel_v6.audit.log ========== SILVER_STOCK | SUCCESS | batch=4 input=1996 output=None duration=40222.0ms {'watermark': '2026-12-06T08:27:14.652Z', 'input_rate': 52.902199840975356, 'process_rate': 49.62458356123514, 'state_rows': 6, 'spark_duration_ms': 40222, 'within_spec': False} ==========
+2026-12-06T21:03:23.991+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=67 input=1 output=1 duration=5008.1ms {'pending': 0} ==========
+2026-12-06 21:03:25.570 Please replace `use_container_width` with `width`. 50]0]
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-06 21:03:26.030 Please replace `use_container_width` with `width`.      
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-06T21:03:27.213+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=68 input=0 output=0 duration=5021.4ms {'pending': 0} ==========
+2026-12-06T21:03:29.025+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=68 input=0 output=0 duration=5004.8ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json
+2026-12-06T21:03:29.705+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json
+Retrying in 8s [Retry 5/5].
+2026-12-06T21:03:29.710+05:30 WARNING huggingface_hub.utils._http Retrying in 8s [Retry 5/5].
+2026-12-06 21:03:30.877 Please replace `use_container_width` with `width`.) / 3]
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-06 21:03:31.668 Please replace `use_container_width` with `width`.      
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-06T21:03:32.320+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=69 input=0 output=0 duration=5088.9ms {'pending': 0} ==========
+2026-12-06T21:03:34.062+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=69 input=1 output=1 duration=5008.3ms {'pending': 0} ==========
+2026-12-06 21:03:35.590 Please replace `use_container_width` with `width`./ 3]
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-06 21:03:36.081 Please replace `use_container_width` with `width`./ 3]
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-06T21:03:37.400+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=70 input=0 output=0 duration=5052.9ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json
+2026-12-06T21:03:38.859+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json
+2026-12-06T21:03:39.182+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=70 input=0 output=0 duration=5071.5ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json
+2026-12-06T21:03:40.276+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json
+Retrying in 1s [Retry 1/5].
+2026-12-06T21:03:40.291+05:30 WARNING huggingface_hub.utils._http Retrying in 1s [Retry 1/5].
+2026-12-06 21:03:40.878 Please replace `use_container_width` with `width`. / 50]
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-06 21:03:41.579 Please replace `use_container_width` with `width`.) / 3]
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-06T21:03:42.433+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=71 input=0 output=0 duration=5005.2ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json
+2026-12-06T21:03:42.691+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json
+Retrying in 2s [Retry 2/5].
+2026-12-06T21:03:42.701+05:30 WARNING huggingface_hub.utils._http Retrying in 2s [Retry 2/5].
+2026-12-06T21:03:44.254+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=71 input=1 output=1 duration=5052.9ms {'pending': 0} ==========
+26/12/06 21:03:44 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 27767 milliseconds
+2026-12-06T21:03:44.687+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T21:03:45.049+05:30 INFO fintel_v6.audit.log ========== BRONZE_NEWS | SUCCESS | batch=8 input=14 output=None duration=27766.0ms {'watermark': None, 'input_rate': 0.44291182890948777, 'process_rate': 0.5042137866455377, 'state_rows': 0, 'spark_duration_ms': 27766, 'within_spec': None} ==========
+26/12/06 21:03:45 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 27107 milliseconds
+2026-12-06T21:03:45.586+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06 21:03:45.883 Please replace `use_container_width` with `width`. / 50]
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-06T21:03:46.031+05:30 INFO fintel_v6.audit.log ========== SILVER_STOCK_REJECTED | SUCCESS | batch=6 input=998 output=None duration=27106.0ms {'watermark': None, 'input_rate': 30.530147756125913, 'process_rate': 36.81841658673356, 'state_rows': 0, 'spark_duration_ms': 27106, 'within_spec': False} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json
+2026-12-06T21:03:46.447+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json
+Retrying in 4s [Retry 3/5].
+2026-12-06T21:03:46.452+05:30 WARNING huggingface_hub.utils._http Retrying in 4s [Retry 3/5].
+2026-12-06 21:03:46.606 Please replace `use_container_width` with `width`. / 50]
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-06T21:03:47.492+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=72 input=0 output=0 duration=5045.2ms {'pending': 0} ==========
+2026-12-06T21:03:49.330+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=72 input=0 output=0 duration=5023.3ms {'pending': 0} ==========
+26/12/06 21:03:49 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 26223 milliseconds
+2026-12-06T21:03:49.677+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T21:03:50.134+05:30 INFO fintel_v6.audit.log ========== SILVER_STOCK | SUCCESS | batch=5 input=998 output=None duration=26220.0ms {'watermark': '2026-12-06T08:27:31.416Z', 'input_rate': 24.81229178061757, 'process_rate': 38.05964457325909, 'state_rows': 7, 'spark_duration_ms': 26220, 'within_spec': False} ==========
+2026-12-06 21:03:50.902 Please replace `use_container_width` with `width`. / 50]
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-06 21:03:51.416 Please replace `use_container_width` with `width`. 50]0]
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json
+2026-12-06T21:03:51.886+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json
+Retrying in 8s [Retry 4/5].
+2026-12-06T21:03:51.889+05:30 WARNING huggingface_hub.utils._http Retrying in 8s [Retry 4/5].
+2026-12-06T21:03:52.546+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=73 input=0 output=0 duration=5039.6ms {'pending': 0} ==========
+2026-12-06T21:03:54.431+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=73 input=1 output=1 duration=5046.7ms {'pending': 0} ==========
+2026-12-06T21:03:57.575+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=74 input=0 output=0 duration=5003.8ms {'pending': 0} ==========
+2026-12-06T21:03:59.583+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=74 input=0 output=0 duration=5074.1ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json
+2026-12-06T21:04:01.441+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json
+Retrying in 8s [Retry 5/5].
+2026-12-06T21:04:01.453+05:30 WARNING huggingface_hub.utils._http Retrying in 8s [Retry 5/5].
+2026-12-06 21:04:02.475 Please replace `use_container_width` with `width`.      
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-06T21:04:02.678+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=75 input=0 output=0 duration=5073.5ms {'pending': 0} ==========
+2026-12-06T21:04:04.680+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=75 input=1 output=1 duration=5054.8ms {'pending': 0} ==========
+2026-12-06 21:04:05.452 Please replace `use_container_width` with `width`./ 3]3]
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-06T21:04:05.843+05:30 INFO py4j.clientserver Received command c on object id p0
+26/12/06 21:04:05 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 44061 milliseconds
+2026-12-06T21:04:06.236+05:30 INFO fintel_v6.audit.log ========== BRONZE_STOCK | SUCCESS | batch=9 input=998 output=None duration=44056.0ms {'watermark': None, 'input_rate': 29.648554707227948, 'process_rate': 22.652987107317962, 'state_rows': 0, 'spark_duration_ms': 44056, 'within_spec': None} ==========
+2026-12-06 21:04:07.192 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-06T21:04:07.765+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=76 input=0 output=0 duration=5017.1ms {'pending': 0} ==========
+2026-12-06 21:04:07.907 Please replace `use_container_width` with `width`.
+
+`use_container_width` will be removed after 2025-12-31.
+
+For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
+2026-12-06T21:04:09.781+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=76 input=0 output=0 duration=5076.2ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json
+2026-12-06T21:04:10.753+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/config_sentence_transformers.json
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/README.md
+2026-12-06T21:04:12.159+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/README.md
+Retrying in 1s [Retry 1/5].
+2026-12-06T21:04:12.163+05:30 WARNING huggingface_hub.utils._http Retrying in 1s [Retry 1/5].
+2026-12-06T21:04:12.816+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=77 input=0 output=0 duration=5024.7ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/README.md
+2026-12-06T21:04:14.510+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/README.md
+Retrying in 2s [Retry 2/5].
+2026-12-06T21:04:14.516+05:30 WARNING huggingface_hub.utils._http Retrying in 2s [Retry 2/5].
+2026-12-06T21:04:14.834+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=77 input=1 output=1 duration=5038.1ms {'pending': 0} ==========
+2026-12-06T21:04:17.891+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=78 input=0 output=0 duration=5050.8ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/README.md
+2026-12-06T21:04:17.988+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/README.md
+Retrying in 4s [Retry 3/5].
+2026-12-06T21:04:17.990+05:30 WARNING huggingface_hub.utils._http Retrying in 4s [Retry 3/5].
+26/12/06 21:04:18 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 33180 milliseconds
+2026-12-06T21:04:18.774+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T21:04:19.166+05:30 INFO fintel_v6.audit.log ========== SILVER_STOCK_REJECTED | SUCCESS | batch=7 input=998 output=None duration=33180.0ms {'watermark': None, 'input_rate': 36.80891085457161, 'process_rate': 30.078360458107294, 'state_rows': 0, 'spark_duration_ms': 33180, 'within_spec': False} ==========
+2026-12-06T21:04:19.864+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=78 input=0 output=0 duration=4998.5ms {'pending': 0} ==========
+2026-12-06T21:04:22.970+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=79 input=0 output=0 duration=5032.9ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/README.md
+2026-12-06T21:04:23.349+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/README.md
+Retrying in 8s [Retry 4/5].
+2026-12-06T21:04:23.364+05:30 WARNING huggingface_hub.utils._http Retrying in 8s [Retry 4/5].
+2026-12-06T21:04:24.331+05:30 INFO py4j.clientserver Received command c on object id p0
+26/12/06 21:04:24 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 34654 milliseconds
+2026-12-06T21:04:24.777+05:30 INFO fintel_v6.audit.log ========== SILVER_STOCK | SUCCESS | batch=6 input=998 output=None duration=34651.0ms {'watermark': '2026-12-06T08:27:40.465Z', 'input_rate': 38.05819318918507, 'process_rate': 28.801477590834317, 'state_rows': 7, 'spark_duration_ms': 34651, 'within_spec': False} ==========
+2026-12-06T21:04:24.901+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=79 input=1 output=1 duration=5015.3ms {'pending': 0} ==========
+2026-12-06T21:04:27.995+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=80 input=0 output=0 duration=5010.1ms {'pending': 0} ==========
+2026-12-06T21:04:29.981+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=80 input=0 output=0 duration=5040.4ms {'pending': 0} ==========
+26/12/06 21:04:31 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 46653 milliseconds
+2026-12-06T21:04:31.341+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T21:04:31.725+05:30 INFO fintel_v6.audit.log ========== BRONZE_NEWS | SUCCESS | batch=9 input=14 output=None duration=46649.0ms {'watermark': None, 'input_rate': 0.5041774704696053, 'process_rate': 0.3001136144397522, 'state_rows': 0, 'spark_duration_ms': 46649, 'within_spec': None} ==========
+2026-12-06T21:04:33.082+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=81 input=0 output=0 duration=5060.4ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/README.md
+2026-12-06T21:04:33.095+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/README.md
+Retrying in 8s [Retry 5/5].
+2026-12-06T21:04:33.111+05:30 WARNING huggingface_hub.utils._http Retrying in 8s [Retry 5/5].
+2026-12-06T21:04:34.373+05:30 INFO py4j.clientserver Received command c on object id p0
+26/12/06 21:04:34 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 28517 milliseconds
+2026-12-06T21:04:34.763+05:30 INFO fintel_v6.audit.log ========== BRONZE_STOCK | SUCCESS | batch=10 input=998 output=None duration=28517.0ms {'watermark': None, 'input_rate': 22.643735535689977, 'process_rate': 34.99666865378546, 'state_rows': 0, 'spark_duration_ms': 28517, 'within_spec': None} ==========
+2026-12-06T21:04:35.068+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=81 input=1 output=1 duration=5048.2ms {'pending': 0} ==========
+2026-12-06T21:04:38.125+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=82 input=0 output=0 duration=5019.1ms {'pending': 0} ==========
+2026-12-06T21:04:40.196+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=82 input=0 output=0 duration=5048.1ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/README.md
+2026-12-06T21:04:42.530+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/README.md
+2026-12-06T21:04:43.177+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=83 input=0 output=0 duration=5028.8ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json
+2026-12-06T21:04:44.025+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json
+Retrying in 1s [Retry 1/5].
+2026-12-06T21:04:44.031+05:30 WARNING huggingface_hub.utils._http Retrying in 1s [Retry 1/5].
+2026-12-06T21:04:45.240+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=83 input=1 output=1 duration=5001.2ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json
+2026-12-06T21:04:46.473+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json
+Retrying in 2s [Retry 2/5].
+2026-12-06T21:04:46.479+05:30 WARNING huggingface_hub.utils._http Retrying in 2s [Retry 2/5].
+2026-12-06T21:04:48.239+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=84 input=0 output=0 duration=5036.3ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json
+2026-12-06T21:04:49.940+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json
+Retrying in 4s [Retry 3/5].
+2026-12-06T21:04:49.971+05:30 WARNING huggingface_hub.utils._http Retrying in 4s [Retry 3/5].
+2026-12-06T21:04:50.722+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=84 input=0 output=0 duration=5102.0ms {'pending': 0} ==========
+2026-12-06T21:04:53.299+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=85 input=0 output=0 duration=5031.7ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json
+2026-12-06T21:04:55.079+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json
+Retrying in 8s [Retry 4/5].
+2026-12-06T21:04:55.079+05:30 WARNING huggingface_hub.utils._http Retrying in 8s [Retry 4/5].
+2026-12-06T21:04:55.874+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=85 input=1 output=1 duration=5097.8ms {'pending': 0} ==========
+2026-12-06T21:04:58.332+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=86 input=0 output=0 duration=5004.0ms {'pending': 0} ==========
+2026-12-06T21:05:00.908+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=86 input=0 output=0 duration=5020.9ms {'pending': 0} ==========
+26/12/06 21:05:02 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 37133 milliseconds
+2026-12-06T21:05:02.137+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T21:05:02.521+05:30 INFO fintel_v6.audit.log ========== SILVER_STOCK_REJECTED | SUCCESS | batch=8 input=998 output=None duration=37132.0ms {'watermark': None, 'input_rate': 1001.0030090270812, 'process_rate': 26.877087148551116, 'state_rows': 0, 'spark_duration_ms': 37132, 'within_spec': False} ==========
+2026-12-06T21:05:03.430+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=87 input=0 output=0 duration=5079.6ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json
+2026-12-06T21:05:04.241+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json
+Retrying in 8s [Retry 5/5].
+2026-12-06T21:05:04.241+05:30 WARNING huggingface_hub.utils._http Retrying in 8s [Retry 5/5].
+2026-12-06T21:05:05.990+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=87 input=1 output=1 duration=5056.9ms {'pending': 0} ==========
+26/12/06 21:05:06 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 31733 milliseconds
+2026-12-06T21:05:06.124+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T21:05:06.474+05:30 INFO fintel_v6.audit.log ========== BRONZE_STOCK | SUCCESS | batch=11 input=998 output=None duration=31732.0ms {'watermark': None, 'input_rate': 34.974592605572106, 'process_rate': 31.450901298373882, 'state_rows': 0, 'spark_duration_ms': 31732, 'within_spec': None} ==========
+2026-12-06T21:05:08.493+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=88 input=0 output=0 duration=5030.3ms {'pending': 0} ==========
+26/12/06 21:05:10 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 39296 milliseconds
+2026-12-06T21:05:10.640+05:30 INFO py4j.clientserver Received command c on object id p0
+26/12/06 21:05:10 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 46534 milliseconds
+2026-12-06T21:05:11.082+05:30 INFO fintel_v6.audit.log ========== BRONZE_NEWS | SUCCESS | batch=10 input=14 output=None duration=39296.0ms {'watermark': None, 'input_rate': 0.3000685871056242, 'process_rate': 0.3562703583061889, 'state_rows': 0, 'spark_duration_ms': 39296, 'within_spec': None} ==========
+2026-12-06T21:05:11.083+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T21:05:11.113+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=88 input=0 output=0 duration=5100.5ms {'pending': 0} ==========
+2026-12-06T21:05:11.497+05:30 INFO fintel_v6.audit.log ========== SILVER_STOCK | SUCCESS | batch=7 input=998 output=None duration=46530.0ms {'watermark': '2026-12-06T08:27:40.465Z', 'input_rate': 28.789845665657005, 'process_rate': 21.448527831506553, 'state_rows': 8, 'spark_duration_ms': 46530, 'within_spec': False} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json
+2026-12-06T21:05:13.546+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/modules.json
+2026-12-06T21:05:13.683+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=89 input=0 output=0 duration=5099.4ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json
+2026-12-06T21:05:15.294+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json
+Retrying in 1s [Retry 1/5].
+2026-12-06T21:05:15.294+05:30 WARNING huggingface_hub.utils._http Retrying in 1s [Retry 1/5].
+2026-12-06T21:05:16.249+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=89 input=1 output=1 duration=5087.6ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json
+2026-12-06T21:05:17.769+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json
+Retrying in 2s [Retry 2/5].
+2026-12-06T21:05:17.770+05:30 WARNING huggingface_hub.utils._http Retrying in 2s [Retry 2/5].
+2026-12-06T21:05:18.726+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=90 input=0 output=0 duration=5027.7ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json
+2026-12-06T21:05:21.097+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json
+Retrying in 4s [Retry 3/5].
+2026-12-06T21:05:21.097+05:30 WARNING huggingface_hub.utils._http Retrying in 4s [Retry 3/5].
+2026-12-06T21:05:21.333+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=90 input=0 output=0 duration=5070.4ms {'pending': 0} ==========
+2026-12-06T21:05:23.779+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=91 input=0 output=0 duration=5040.6ms {'pending': 0} ==========
+2026-12-06T21:05:26.436+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=91 input=1 output=1 duration=5074.3ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json
+2026-12-06T21:05:26.441+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json
+Retrying in 8s [Retry 4/5].
+2026-12-06T21:05:26.441+05:30 WARNING huggingface_hub.utils._http Retrying in 8s [Retry 4/5].
+2026-12-06T21:05:28.836+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=92 input=0 output=0 duration=5046.5ms {'pending': 0} ==========
+2026-12-06T21:05:31.462+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=92 input=0 output=0 duration=5005.8ms {'pending': 0} ==========
+2026-12-06T21:05:32.907+05:30 INFO py4j.clientserver Received command c on object id p0
+26/12/06 21:05:32 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 26780 milliseconds
+2026-12-06T21:05:33.302+05:30 INFO fintel_v6.audit.log ========== BRONZE_STOCK | SUCCESS | batch=12 input=998 output=None duration=26780.0ms {'watermark': None, 'input_rate': 31.448919140354192, 'process_rate': 37.266616878267364, 'state_rows': 0, 'spark_duration_ms': 26780, 'within_spec': None} ==========
+2026-12-06T21:05:33.926+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=93 input=0 output=0 duration=5070.1ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json
+2026-12-06T21:05:36.075+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json
+Retrying in 8s [Retry 5/5].
+2026-12-06T21:05:36.086+05:30 WARNING huggingface_hub.utils._http Retrying in 8s [Retry 5/5].
+2026-12-06T21:05:36.571+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=93 input=1 output=1 duration=5059.6ms {'pending': 0} ==========
+2026-12-06T21:05:38.971+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=94 input=0 output=0 duration=5025.6ms {'pending': 0} ==========
+26/12/06 21:05:41 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 30908 milliseconds
+2026-12-06T21:05:41.548+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T21:05:41.629+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=94 input=0 output=0 duration=5037.6ms {'pending': 0} ==========
+2026-12-06T21:05:41.974+05:30 INFO fintel_v6.audit.log ========== BRONZE_NEWS | SUCCESS | batch=11 input=14 output=None duration=30907.0ms {'watermark': None, 'input_rate': 0.3562703583061889, 'process_rate': 0.452971818681852, 'state_rows': 0, 'spark_duration_ms': 30907, 'within_spec': None} ==========
+26/12/06 21:05:43 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 41256 milliseconds
+2026-12-06T21:05:43.393+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T21:05:43.825+05:30 INFO fintel_v6.audit.log ========== SILVER_STOCK_REJECTED | SUCCESS | batch=9 input=998 output=None duration=41256.0ms {'watermark': None, 'input_rate': 26.876363342579374, 'process_rate': 24.190420787279425, 'state_rows': 0, 'spark_duration_ms': 41256, 'within_spec': False} ==========
+2026-12-06T21:05:44.031+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=95 input=0 output=0 duration=5010.8ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json
+2026-12-06T21:05:45.636+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/sentence_bert_config.json
+2026-12-06T21:05:46.786+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=95 input=1 output=1 duration=5065.2ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/adapter_config.json
+2026-12-06T21:05:47.139+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/adapter_config.json
+Retrying in 1s [Retry 1/5].
+2026-12-06T21:05:47.164+05:30 WARNING huggingface_hub.utils._http Retrying in 1s [Retry 1/5].
+2026-12-06T21:05:49.055+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=96 input=0 output=0 duration=4997.3ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/adapter_config.json
+2026-12-06T21:05:49.582+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/adapter_config.json
+Retrying in 2s [Retry 2/5].
+2026-12-06T21:05:49.591+05:30 WARNING huggingface_hub.utils._http Retrying in 2s [Retry 2/5].
+26/12/06 21:05:49 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 39117 milliseconds
+2026-12-06T21:05:49.992+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T21:05:50.408+05:30 INFO fintel_v6.audit.log ========== SILVER_STOCK | SUCCESS | batch=8 input=998 output=None duration=39109.0ms {'watermark': '2026-12-06T08:27:52.526Z', 'input_rate': 21.447605948594518, 'process_rate': 25.518422869416245, 'state_rows': 9, 'spark_duration_ms': 39109, 'within_spec': False} ==========
+2026-12-06T21:05:51.966+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=96 input=0 output=0 duration=5083.5ms {'pending': 0} ==========
+HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/adapter_config.json
+2026-12-06T21:05:53.109+05:30 WARNING huggingface_hub.utils._http HTTP Error 503 thrown while requesting HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/main/adapter_config.json
+Retrying in 4s [Retry 3/5].
+2026-12-06T21:05:53.124+05:30 WARNING huggingface_hub.utils._http Retrying in 4s [Retry 3/5].
+2026-12-06T21:05:54.126+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=97 input=0 output=0 duration=5015.0ms {'pending': 0} ==========
+2026-12-06T21:05:56.998+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCC
