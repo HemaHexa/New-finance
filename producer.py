@@ -1,0 +1,132 @@
+"""Independent stock/news processes. New subscriptions bypass the 600s timer."""
+import argparse,concurrent.futures,logging,os,signal,threading,time,uuid
+from .settings import LIVE,MODE,STOCK_TOPIC,NEWS_TOPIC,NEWS_INTERVAL,now,session_open,log_setup
+from .nse import refresh,active
+from .providers import Simulator,reference,live_quote,stable
+from .news import fetch
+from .outbox import Outbox
+from .db import execute
+from ..audit.log import record
+LOG=logging.getLogger(__name__)
+def status(symbol,kind,state,detail=''):
+    try: execute("""INSERT INTO provider_status VALUES(%s,%s,%s,%s,now())
+        ON CONFLICT(symbol,kind) DO UPDATE SET status=excluded.status,detail=excluded.detail,updated_at=now()""",(symbol,kind,state,detail))
+    except Exception: LOG.warning('Provider status unavailable')
+def fetch_stock(row):
+    if LIVE:
+        return live_quote(row)
+    return reference(row['symbol'])
+def run(kind,stop):
+    out=Outbox(kind); sender=threading.Thread(target=out.send_loop,args=(stop,),daemon=True); sender.start()
+    topic=STOCK_TOPIC if kind=='stock' else NEWS_TOPIC
+    # Separate reserved priority workers keep new searches out of NIFTY prefetch backlog.
+    normal=concurrent.futures.ThreadPoolExecutor(max_workers=4)
+    priority=concurrent.futures.ThreadPoolExecutor(max_workers=2)
+    jobs={}; last={}; seen_request={}; cache={}; seq={}; rows=[]; last_registry=0; last_sub=0; last_clock=0
+    run_id=uuid.uuid4().hex; next_registry=0
+    cache_lock=threading.Lock()
+    # Dedicated publication clock: provider HTTP/registry/DB waits cannot stop
+    # generation for symbols that are already active.
+    def ticker():
+        deadline=time.monotonic()
+        while not stop.is_set():
+            try:
+                t=now()
+                # Live provider observations are collected only during NSE sessions.
+                # Simulation remains available after hours for deterministic demos.
+                if LIVE and not session_open(t):
+                    stop.wait(.1); deadline=time.monotonic(); continue
+                events=[]
+                with cache_lock:
+                    for sym,state in list(cache.items()):
+                        seq[sym]=seq.get(sym,0)+1
+                        if LIVE:
+                            event=dict(state); event['snapshot']=True
+                        else:
+                            event=state.next(sym,run_id,seq[sym],t)
+                        event['publication_id']=stable(run_id,sym,seq[sym])
+                        event['published_at']=t.isoformat()
+                        events.append(event)
+                if events: out.put(topic,events)
+            except Exception:
+                LOG.exception('Ticker persistence failed')
+                stop.set()
+            deadline+=.1
+            if deadline<time.monotonic(): deadline=time.monotonic()
+            stop.wait(max(0.,deadline-time.monotonic()))
+    ticker_thread=None
+    if kind=='stock':
+        ticker_thread=threading.Thread(target=ticker,daemon=True,name='100ms-publisher')
+        ticker_thread.start()
+    try:
+        while not stop.is_set():
+            mono=time.monotonic()
+            if kind=='stock' and LIVE and not session_open(now()):
+                stop.wait(1)
+                continue
+            if mono>=next_registry and kind=='news':
+                try: refresh()
+                except Exception: LOG.exception('Registry refresh failed')
+                next_registry=mono+3600
+            if mono-last_sub>=1:
+                try: rows=active()
+                except Exception: LOG.warning('Subscription refresh failed; cached active list retained')
+                last_sub=mono
+            active_symbols={r['symbol'] for r in rows}
+            with cache_lock:
+                for symbol in list(cache):
+                    if symbol not in active_symbols: cache.pop(symbol,None); last.pop(symbol,None)
+            for symbol,(future,request,started,perf,was_urgent) in list(jobs.items()):
+                if not future.done(): continue
+                del jobs[symbol]; last[symbol]=mono; seen_request[symbol]=request
+                try:
+                    result=future.result()
+                    if kind=='news':
+                        out.put(topic,result)
+                        status(symbol,kind,'FETCHED',str(len(result))+' RSS entries')
+                        record('provider_news','provider-news-'+symbol,int(time.time()*1000),started,perf,input_count=len(result),output_count=len(result))
+                    elif LIVE:
+                        old=cache.get(symbol)
+                        if old and result['timestamp_quality']=='fetch' and old['source']==result['source'] and old['price']==result['price']:
+                            result['event_id']=old['event_id']; result['event_time']=old['event_time']
+                        elif result['timestamp_quality']=='fetch':
+                            result['event_id']=stable(result['event_id'],result['fetched_at'])
+                        with cache_lock:
+                            if symbol in active_symbols: cache[symbol]=result
+                        status(symbol,kind,'LIVE_QUOTE',result['source'])
+                        record('provider_stock','provider-stock-'+symbol,int(time.time()*1000),started,perf,input_count=1,output_count=1,source=result['source'])
+                    elif symbol not in cache:
+                        with cache_lock:
+                            if symbol in active_symbols: cache[symbol]=Simulator(result,int(stable(run_id,symbol)[:12],16))
+                        status(symbol,kind,'SIMULATING','previous close='+str(result['close']))
+                        record('provider_stock','provider-stock-'+symbol,int(time.time()*1000),started,perf,input_count=1,output_count=1,source='previous-session OHLC')
+                except Exception as exc:
+                    status(symbol,kind,'UNAVAILABLE',type(exc).__name__)
+                    record('provider_'+kind,'provider-'+kind+'-'+symbol,int(time.time()*1000),started,perf,status='FAILED',error=type(exc).__name__)
+            interval=NEWS_INTERVAL if kind=='news' else float(os.getenv('LIVE_POLL_SECONDS','60')) if LIVE else 86400
+            # Cap queued fetches: prioritize new requests over scheduled refresh.
+            for row in rows:
+                sym=row['symbol']; request=row['requested_at']
+                urgent=(sym in seen_request and request>seen_request[sym]) or (not row['nifty50'] and sym not in seen_request)
+                if sym in jobs or (not urgent and mono-last.get(sym,-1e9)<interval): continue
+                if kind=='stock' and not LIVE and sym in cache: continue
+                if not urgent and sum(not j[4] for j in jobs.values())>=4: continue
+                if urgent and sum(j[4] for j in jobs.values())>=2: continue
+                fn=fetch if kind=='news' else fetch_stock
+                jobs[sym]=((priority if urgent else normal).submit(fn,row),request,now(),time.perf_counter(),urgent)
+            if mono-last_clock>=10:
+                t=now().isoformat()
+                out.put(topic,[dict(kind=kind,symbol='__CLOCK__',event_id=stable(run_id,t),article_id=stable(run_id,t),event_time=t,published_at=t,fetched_at=t,control=True,mode=MODE)])
+                last_clock=mono
+            stop.wait(.02 if kind=='stock' else .1)
+    finally:
+        normal.shutdown(wait=False,cancel_futures=True); priority.shutdown(wait=False,cancel_futures=True)
+        stop.set()
+        if ticker_thread: ticker_thread.join(timeout=12)
+        sender.join(timeout=15)
+def main():
+    p=argparse.ArgumentParser(); p.add_argument('kind',choices=['stock','news']); a=p.parse_args()
+    log_setup(); stop=threading.Event()
+    for sig in (signal.SIGINT,signal.SIGTERM)+((signal.SIGBREAK,) if hasattr(signal,'SIGBREAK') else ()): signal.signal(sig,lambda *_:stop.set())
+    run(a.kind,stop)
+if __name__=='__main__': main()
