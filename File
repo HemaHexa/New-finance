@@ -1,196 +1,67 @@
 
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>powershell -NoProfile -Command "Get-ChildItem .\fintel_v6,.\scripts -Recurse -File -Include *.py,*.sql,*.ps1 | Where-Object { $_.FullName -notmatch '\\__pycache__\\' } | Select-String -Pattern 'POSTGRES|DATABASE_URL|create_engine|create_all|CREATE TABLE|psycopg|to_sql|gold_' | Select-Object Path,LineNumber,Line | Format-List; if (Test-Path .env.v6) { Write-Output '--- .env.v6 DATABASE SETTINGS ---'; Select-String -Path .env.v6 -Pattern 'POSTGRES|DATABASE|DB_|PGHOST|PGPORT|PGDATABASE|PGUSER' | ForEach-Object { $_.Line -replace '(PASSWORD|PASS|SECRET)=.*','$1=***' } }"
-
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\audit\log.py
-LineNumber : 1
-Line       : """Durable local audit spool; PostgreSQL mirror is asynchronous and idempotent."""
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\audit\log.py
-LineNumber : 4
-Line       : from psycopg.types.json import Jsonb
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\audit\log.py
-LineNumber : 12
-Line       :     c.execute('CREATE TABLE IF NOT EXISTS pending(id TEXT PRIMARY KEY,payload TEXT NOT NULL)')
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\db.py
-LineNumber : 3
-Line       : import psycopg
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\db.py
-LineNumber : 4
-Line       : from psycopg import sql
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\db.py
-LineNumber : 5
-Line       : from psycopg.rows import dict_row
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\db.py
-LineNumber : 9
-Line       :     if not DSN: raise RuntimeError('Set DATABASE_URL in .env.v6')
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\db.py
-LineNumber : 10
-Line       :     with psycopg.connect(DSN,connect_timeout=4,row_factory=dict_row,options='-c timezone=Asia/Kolkata') as c:
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\db.py
-LineNumber : 14
-Line       :     if not DSN: raise RuntimeError('Set DATABASE_URL in .env.v6')
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\db.py
-LineNumber : 15
-Line       :     with psycopg.connect(DSN,connect_timeout=4) as c:
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\infra.py
-LineNumber : 22
-Line       :     raise RuntimeError('Kafka/Postgres/registry startup failed')
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\outbox.py
-LineNumber : 12
-Line       :         c.execute('CREATE TABLE IF NOT EXISTS pending(id TEXT PRIMARY KEY,topic TEXT,k TEXT,body TEXT)')
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\outbox.py
-LineNumber : 13
-Line       :         c.execute('CREATE TABLE IF NOT EXISTS seen(id TEXT PRIMARY KEY,created REAL)')
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\schema.sql
-LineNumber : 1
-Line       : CREATE TABLE IF NOT EXISTS securities(symbol text PRIMARY KEY, name text NOT NULL, isin text, nifty50 boolean NOT 
-             NULL DEFAULT false, listed boolean NOT NULL DEFAULT true, aliases text[] NOT NULL DEFAULT '{}', updated_at 
-             timestamptz NOT NULL DEFAULT now());
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\schema.sql
-LineNumber : 2
-Line       : CREATE TABLE IF NOT EXISTS subscriptions(symbol text PRIMARY KEY REFERENCES securities(symbol), requested_at 
-             timestamptz NOT NULL DEFAULT now(), pinned boolean NOT NULL DEFAULT false, active boolean NOT NULL DEFAULT true);
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\schema.sql
-LineNumber : 4
-Line       : CREATE TABLE IF NOT EXISTS provider_status(symbol text REFERENCES securities(symbol), kind text NOT NULL, status 
-             text NOT NULL, detail text, updated_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY(symbol,kind));
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\schema.sql
-LineNumber : 5
-Line       : CREATE TABLE IF NOT EXISTS reference_prices(symbol text PRIMARY KEY, session_date date NOT NULL, open double 
-             precision NOT NULL, close double precision NOT NULL, fetched_at timestamptz NOT NULL);
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\schema.sql
-LineNumber : 6
-Line       : CREATE TABLE IF NOT EXISTS latest_market(symbol text PRIMARY KEY, event_id text NOT NULL, event_time timestamptz 
-             NOT NULL, fetched_at timestamptz NOT NULL, price double precision NOT NULL, volume double precision, source text 
-             NOT NULL, mode text NOT NULL);
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\schema.sql
-LineNumber : 7
-Line       : CREATE TABLE IF NOT EXISTS market_bars(symbol text NOT NULL, bar_start timestamptz NOT NULL, bar_end timestamptz 
-             NOT NULL, open double precision NOT NULL, high double precision NOT NULL, low double precision NOT NULL, close 
-             double precision NOT NULL, tick_count bigint NOT NULL, volume double precision, PRIMARY KEY(symbol,bar_start));
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\schema.sql
-LineNumber : 10
-Line       : CREATE TABLE IF NOT EXISTS market_samples(symbol text NOT NULL, sample_at timestamptz NOT NULL, event_time 
-             timestamptz NOT NULL, price double precision NOT NULL, PRIMARY KEY(symbol,sample_at));
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\schema.sql
-LineNumber : 11
-Line       : CREATE TABLE IF NOT EXISTS news(article_id text NOT NULL, symbol text NOT NULL, headline text NOT NULL, publisher 
-             text, url text, published_at timestamptz NOT NULL, fetched_at timestamptz NOT NULL, available_at timestamptz NOT 
-             NULL, sentiment text NOT NULL, positive double precision, negative double precision, neutral double precision, 
-             score double precision, model text, dedup_status text NOT NULL, PRIMARY KEY(article_id,symbol));
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\schema.sql
-LineNumber : 14
-Line       : CREATE TABLE IF NOT EXISTS alerts(article_id text NOT NULL,symbol text NOT NULL, created_at timestamptz NOT NULL, 
-             score double precision NOT NULL, price double precision, price_time timestamptz, status text NOT NULL, PRIMARY 
-             KEY(article_id,symbol));
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\schema.sql
-LineNumber : 15
-Line       : CREATE TABLE IF NOT EXISTS gold_stock(symbol text NOT NULL, window_start timestamptz NOT NULL, window_end 
-             timestamptz NOT NULL, open double precision, high double precision, low double precision, close double precision, 
-             tick_count bigint, volume double precision, volatility double precision, PRIMARY KEY(symbol,window_start));
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\schema.sql
-LineNumber : 16
-Line       : CREATE TABLE IF NOT EXISTS gold_join(symbol text NOT NULL, window_start timestamptz NOT NULL, window_end 
-             timestamptz NOT NULL, open double precision, high double precision, low double precision, close double precision, 
-             tick_count bigint, volume double precision, volatility double precision, news_count bigint, avg_sentiment double 
-             precision, positive_count bigint, negative_count bigint, neutral_count bigint, price_change_pct double precision, 
-             PRIMARY KEY(symbol,window_start));
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\schema.sql
-LineNumber : 17
-Line       : CREATE TABLE IF NOT EXISTS pipeline_runs(run_id text PRIMARY KEY, mode text NOT NULL, started_at timestamptz NOT 
-             NULL, completed_at timestamptz, status text NOT NULL);
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\schema.sql
-LineNumber : 18
-Line       : CREATE TABLE IF NOT EXISTS batch_audit(audit_id bigserial PRIMARY KEY, run_id text NOT NULL, query_id text NOT 
-             NULL, batch_id bigint NOT NULL, attempt_id text NOT NULL, stage text NOT NULL, status text NOT NULL, started_at 
-             timestamptz NOT NULL, completed_at timestamptz NOT NULL, duration_ms double precision NOT NULL, input_count 
-             bigint, output_count bigint, exact_duplicates bigint, semantic_duplicates bigint, rejected_count bigint, 
-             late_records bigint, watermark_dropped bigint, details jsonb NOT NULL DEFAULT '{}', 
-             UNIQUE(query_id,batch_id,attempt_id));
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\schema.sql
-LineNumber : 20
-Line       : CREATE TABLE IF NOT EXISTS serving_commits(query_id text NOT NULL,batch_id bigint NOT NULL,committed_at 
-             timestamptz DEFAULT now(),PRIMARY KEY(query_id,batch_id));
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\schema.sql
-LineNumber : 22
-Line       : CREATE OR REPLACE VIEW ticker_audit AS SELECT * FROM batch_audit WHERE stage IN 
-             ('bronze_stock','silver_stock','gold_stock','serving_stock');
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\schema.sql
-LineNumber : 23
-Line       : CREATE OR REPLACE VIEW news_audit AS SELECT * FROM batch_audit WHERE stage IN 
-             ('bronze_news','silver_news','gold_news','serving_news');
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\settings.py
-LineNumber : 22
-Line       : DSN=os.getenv('DATABASE_URL','')
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\gold\job.py
-LineNumber : 39
-Line       :     result=[delta_sink(stock,'gold_stock',sp,'5 seconds'),delta_sink(news,'gold_news',np,'5 seconds')]
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\gold\job.py
-LineNumber : 42
-Line       :     result.append(delta_sink(join,'gold_join',jp,'5 seconds'))
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\gold\serving.py
-LineNumber : 1
-Line       : """Idempotent PostgreSQL projection of committed Delta batches.
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\gold\serving.py
-LineNumber : 90
-Line       :     bulk(c,'gold_join' if joined else 'gold_stock',cols,[tup(r,cols) for r in rows],('symbol','window_start'))
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\gold\serving.py
-LineNumber : 95
-Line       :         start(s,'serving_gold_stock',DATA/'gold'/'stock',lambda c,b: gold(c,b,False)),
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\gold\serving.py
-LineNumber : 96
-Line       :         start(s,'serving_gold_join',DATA/'gold'/'joined',lambda c,b: gold(c,b,True))]
-
-Path       : C:\Users\2000209446\Downloads\Fintel\fintel_v6\dashboard.py
-LineNumber : 99
-Line       :         coalesce(j.news_count,0) AS news_count,j.avg_sentiment,j.price_change_pct FROM gold_stock s LEFT JOIN 
-             gold_join j
-
-Path       : C:\Users\2000209446\Downloads\Fintel\scripts\start-v6.ps1
-LineNumber : 11
-Line       :     if ($env:EXTERNAL_POSTGRES -eq 'true') {
-
-
-
---- .env.v6 DATABASE SETTINGS ---
-DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/fintel
-POSTGRES_DB=fintel
-POSTGRES_USER=postgres
-POSTGRES_PASSWORD=***
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>type fintel_v6\common\db.py & type fintel_v6\common\infra.py & type scripts\start-v6.ps1
+from pathlib import Path
+from contextlib import contextmanager
+import psycopg
+from psycopg import sql
+from psycopg.rows import dict_row
+from .settings import DSN, SCHEMA
+@contextmanager
+def connect():
+    if not DSN: raise RuntimeError('Set DATABASE_URL in .env.v6')
+    with psycopg.connect(DSN,connect_timeout=4,row_factory=dict_row,options='-c timezone=Asia/Kolkata') as c:
+        c.execute(sql.SQL('SET search_path TO {}').format(sql.Identifier(SCHEMA)))
+        yield c
+def migrate():
+    if not DSN: raise RuntimeError('Set DATABASE_URL in .env.v6')
+    with psycopg.connect(DSN,connect_timeout=4) as c:
+        c.execute(sql.SQL('CREATE SCHEMA IF NOT EXISTS {}').format(sql.Identifier(SCHEMA)))
+        c.execute(sql.SQL('SET search_path TO {}').format(sql.Identifier(SCHEMA)))
+        c.execute(Path(__file__).with_name('schema.sql').read_text())
+def query(statement,args=()):
+    with connect() as c: return c.execute(statement,args).fetchall()
+def execute(statement,args=()):
+    with connect() as c: c.execute(statement,args)
+import time,logging
+from kafka.admin import KafkaAdminClient,NewTopic
+from .settings import BROKER,PARTITIONS,STOCK_TOPIC,NEWS_TOPIC,log_setup
+from .db import migrate
+from .nse import refresh
+def main():
+    log_setup()
+    for i in range(30):
+        try:
+            migrate()
+            admin=KafkaAdminClient(bootstrap_servers=BROKER)
+            try:
+                existing=set(admin.list_topics())
+                new=[NewTopic(x,PARTITIONS,1) for x in (STOCK_TOPIC,NEWS_TOPIC) if x not in existing]
+                if new: admin.create_topics(new)
+            finally: admin.close()
+            refresh()
+            return
+        except Exception as exc:
+            logging.warning('Infrastructure not ready %s/30: %s',i+1,type(exc).__name__)
+            time.sleep(2)
+    raise RuntimeError('Kafka/Postgres/registry startup failed')
+if __name__=='__main__': main()
+$ErrorActionPreference = 'Stop'
+Set-Location (Join-Path $PSScriptRoot '..')
+$python = (Resolve-Path '.venv-v6\Scripts\python.exe').Path
+$env:PYSPARK_PYTHON = $python
+$env:PYSPARK_DRIVER_PYTHON = $python
+$env:OMP_NUM_THREADS = '2'
+$env:MKL_NUM_THREADS = '2'
+$env:TOKENIZERS_PARALLELISM = 'false'
+# Native infrastructure is supported: set V6_EXTERNAL_INFRA=true.
+if ($env:V6_EXTERNAL_INFRA -ne 'true') {
+    if ($env:EXTERNAL_POSTGRES -eq 'true') {
+        docker compose --env-file .env.v6 -f compose.v6.yml -p fintelv6 up -d kafka
+    } else {
+        docker compose --env-file .env.v6 -f compose.v6.yml -p fintelv6 up -d
+    }
+    if ($LASTEXITCODE -ne 0) { throw 'Infrastructure startup failed' }
+}
+& $python -m fintel_v6.supervisor
 
 (.venv-v6) C:\Users\2000209446\Downloads\Fintel>
