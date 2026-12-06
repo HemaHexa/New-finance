@@ -1,19 +1,30 @@
 
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>dir /a ".fintel-v6\delta_test\delta_log"
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>dir /a ".fintel-v6\delta_test\_delta_log"
  Volume in drive C has no label.
  Volume Serial Number is 56F3-EAA1
 
- Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\delta_test
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\delta_test\_delta_log
 
-File Not Found
+06-12-2026  20:05    <DIR>          .
+06-12-2026  20:04    <DIR>          ..
+06-12-2026  20:05                20 .00000000000000000000.crc.crc
+06-12-2026  20:04                20 .00000000000000000000.json.crc
+06-12-2026  20:05             1,234 00000000000000000000.crc
+06-12-2026  20:04             1,439 00000000000000000000.json
+06-12-2026  20:04    <DIR>          _commits
+               4 File(s)          2,713 bytes
+               3 Dir(s)  221,709,615,104 bytes free
 
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>type ".fintel-v6\live\checkpoints\bronze_stock\metadata"
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>type ".fintel-v6\live\checkpoints\bronze_stock\metadata" 
 {"id":"3a2b4ea9-6e95-441f-9c50-76d714fcfa38"}
 (.venv-v6) C:\Users\2000209446\Downloads\Fintel>type ".fintel-v6\live\checkpoints\bronze_stock\offsets\0"
 v1
 {"batchWatermarkMs":0,"batchTimestampMs":1796565675738,"conf":{"spark.sql.streaming.stateStore.providerClass":"org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider","spark.sql.streaming.join.stateFormatVersion":"2","spark.sql.streaming.stateStore.compression.codec":"lz4","spark.sql.streaming.stateStore.rocksdb.formatVersion":"5","spark.sql.streaming.statefulOperator.useStrictDistribution":"true","spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion":"2","spark.sql.streaming.multipleWatermarkPolicy":"min","spark.sql.streaming.aggregation.stateFormatVersion":"2","spark.sql.shuffle.partitions":"4"}}
 {"market-ticks":{"2":153,"1":462,"0":383}}
 (.venv-v6) C:\Users\2000209446\Downloads\Fintel>tasklist | findstr /i "java python"
-python.exe                   17864 Console                    9     52,128 K
+python.exe                   17864 Console                    9     49,488 K
 
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>type ".fintel-v6\live\checkpoints\bronze_stock\sources\0\0"
+v1
+{"market-ticks":{"2":0,"1":0,"0":0}}
 (.venv-v6) C:\Users\2000209446\Downloads\Fintel>
