@@ -1,30 +1,42 @@
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter 'ProcessId=17864' | Select-Object ProcessId,Name,CommandLine | Format-List"
 
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>dir /a ".fintel-v6\delta_test\_delta_log"
+
+ProcessId   : 17864
+Name        : python.exe
+CommandLine : "C:\Program Files\PostgreSQL\16\pgAdmin 4\python\python.exe" -s "C:\Program Files\PostgreSQL\16\pgAdmin 
+              4\web\pgAdmin4.py"
+
+
+
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>dir /a ".fintel-v6\live\bronze\stock"
  Volume in drive C has no label.
  Volume Serial Number is 56F3-EAA1
 
- Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\delta_test\_delta_log
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\live\bronze\stock
 
-06-12-2026  20:05    <DIR>          .
-06-12-2026  20:04    <DIR>          ..
-06-12-2026  20:05                20 .00000000000000000000.crc.crc
-06-12-2026  20:04                20 .00000000000000000000.json.crc
-06-12-2026  20:05             1,234 00000000000000000000.crc
-06-12-2026  20:04             1,439 00000000000000000000.json
-06-12-2026  20:04    <DIR>          _commits
-               4 File(s)          2,713 bytes
-               3 Dir(s)  221,709,615,104 bytes free
+06-12-2026  19:31    <DIR>          .
+06-12-2026  19:31    <DIR>          ..
+06-12-2026  19:31                16 .part-00000-22022bae-7343-40de-a6d1-97b3e5538872-c000.snappy.parquet.crc
+06-12-2026  19:30                16 .part-00000-d650131c-c1e2-4056-bd25-de9042a51654-c000.snappy.parquet.crc
+06-12-2026  19:31               872 part-00000-22022bae-7343-40de-a6d1-97b3e5538872-c000.snappy.parquet
+06-12-2026  19:30               872 part-00000-d650131c-c1e2-4056-bd25-de9042a51654-c000.snappy.parquet
+06-12-2026  19:29    <DIR>          _delta_log
+               4 File(s)          1,776 bytes
+               3 Dir(s)  221,732,282,368 bytes free
 
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>type ".fintel-v6\live\checkpoints\bronze_stock\metadata" 
-{"id":"3a2b4ea9-6e95-441f-9c50-76d714fcfa38"}
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>type ".fintel-v6\live\checkpoints\bronze_stock\offsets\0"
-v1
-{"batchWatermarkMs":0,"batchTimestampMs":1796565675738,"conf":{"spark.sql.streaming.stateStore.providerClass":"org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider","spark.sql.streaming.join.stateFormatVersion":"2","spark.sql.streaming.stateStore.compression.codec":"lz4","spark.sql.streaming.stateStore.rocksdb.formatVersion":"5","spark.sql.streaming.statefulOperator.useStrictDistribution":"true","spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion":"2","spark.sql.streaming.multipleWatermarkPolicy":"min","spark.sql.streaming.aggregation.stateFormatVersion":"2","spark.sql.shuffle.partitions":"4"}}
-{"market-ticks":{"2":153,"1":462,"0":383}}
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>tasklist | findstr /i "java python"
-python.exe                   17864 Console                    9     49,488 K
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>dir /a ".fintel-v6\live\bronze\news" 
+ Volume in drive C has no label.
+ Volume Serial Number is 56F3-EAA1
 
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>type ".fintel-v6\live\checkpoints\bronze_stock\sources\0\0"
-v1
-{"market-ticks":{"2":0,"1":0,"0":0}}
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\live\bronze\news
+
+06-12-2026  19:31    <DIR>          .
+06-12-2026  19:31    <DIR>          ..
+06-12-2026  19:31                16 .part-00000-bbaaeeed-3ccf-49a1-a9d7-1b5d2ed967f4-c000.snappy.parquet.crc
+06-12-2026  19:31               872 part-00000-bbaaeeed-3ccf-49a1-a9d7-1b5d2ed967f4-c000.snappy.parquet
+06-12-2026  19:31    <DIR>          _delta_log
+               2 File(s)            888 bytes
+               3 Dir(s)  221,732,052,992 bytes free
+
 (.venv-v6) C:\Users\2000209446\Downloads\Fintel>
