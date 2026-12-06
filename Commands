@@ -1,33 +1,37 @@
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>findstr /n /i "_gbm_fallback GBM_FALLBACK isinstance(state, Simulator) All live providers failed" fintel_v6\common\producer.py
-3:from .settings import LIVE,MODE,STOCK_TOPIC,NEWS_TOPIC,NEWS_INTERVAL,now,session_open,log_setup
-5:from .providers import Simulator,reference,live_quote,stable
-16:    if LIVE:
-18:            return live_quote(row)
-20:        except Exception as live_exc:
-22:                "All live providers failed for %s. Trying GBM fallback.",
-30:                    '_gbm_fallback': True,
-32:                    'live_error': str(live_exc)
-37:                    f"Live providers failed: {type(live_exc).__name__}; "
-58:                # Live provider observations are collected only during NSE sessions.
-60:                if LIVE and not session_open(t):
-66:                        if isinstance(state, Simulator):
-68:                        elif LIVE:
-78:                LOG.exception('Ticker persistence failed')
-90:            if kind=='stock' and LIVE and not session_open(now()):
-95:                except Exception: LOG.exception('Registry refresh failed')
-99:                except Exception: LOG.warning('Subscription refresh failed; cached active list retained')
-114:                    elif LIVE:
-116:                        # All three live providers failed.
-118:                        if result.get('_gbm_fallback'):
-132:                                'GBM_FALLBACK',
-133:                                'All live providers failed; using previous-session reference'
-137:                                "GBM fallback activated for %s",
-150:                                fallback='GBM'
-155:                            # Normal live quote handling.
-181:                                'LIVE_QUOTE',
-202:                    record('provider_'+kind,'provider-'+kind+'-'+symbol,int(time.time()*1000),started,perf,status='FAILED',error=type(exc).__name__)
-203:            interval=NEWS_INTERVAL if kind=='news' else float(os.getenv('LIVE_POLL_SECONDS','60')) if LIVE else 86400
-209:                if kind=='stock' and not LIVE and sym in cache: continue
-219:    finally:
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>findstr /n /i "LIVE_TICK MODE LIVE_POLL_SECONDS SIM_VOLATILITY" .env.v6
+7:LIVE_TICK=true
+28:SIM_VOLATILITY=0.35
+29:LIVE_POLL_SECONDS=10
+36:FINBERT_PATH=./models/finbert
+37:SENTENCE_TRANSFORMER_PATH=./models/all-MiniLM-L6-v2
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>where winutils
+C:\hadoop\bin\winutils.exe
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>where winutils.exe
+C:\hadoop\bin\winutils.exe
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>echo %HADOOP_HOME%
+C:\hadoop
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>type scripts\start-v6.ps1 
+$ErrorActionPreference = 'Stop'
+Set-Location (Join-Path $PSScriptRoot '..')
+$python = (Resolve-Path '.venv-v6\Scripts\python.exe').Path
+$env:PYSPARK_PYTHON = $python
+$env:PYSPARK_DRIVER_PYTHON = $python
+$env:OMP_NUM_THREADS = '2'
+$env:MKL_NUM_THREADS = '2'
+$env:TOKENIZERS_PARALLELISM = 'false'
+# Native infrastructure is supported: set V6_EXTERNAL_INFRA=true.
+if ($env:V6_EXTERNAL_INFRA -ne 'true') {
+    if ($env:EXTERNAL_POSTGRES -eq 'true') {
+        docker compose --env-file .env.v6 -f compose.v6.yml -p fintelv6 up -d kafka
+    } else {
+        docker compose --env-file .env.v6 -f compose.v6.yml -p fintelv6 up -d
+    }
+    if ($LASTEXITCODE -ne 0) { throw 'Infrastructure startup failed' }
+}
+& $python -m fintel_v6.supervisor
 
 (.venv-v6) C:\Users\2000209446\Downloads\Fintel>
