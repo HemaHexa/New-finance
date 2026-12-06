@@ -1,11 +1,10 @@
-
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>python -c "from fintel_v6.common.spark import session; from pyspark.sql import functions as F; s=session(); p='.fintel-v6/delta_test'; s.createDataFrame([(1,'TEST'),(2,'PASS')],['id','status']).write.format('delta').mode('overwrite').save(p); print('DELTA READ:',s.read.format('delta').load(p).collect()); s.stop()"
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>python -c "from fintel_v6.common.spark import session; s=session(); paths={ 'STOCK':'.fintel-v6/live/bronze/stock', 'NEWS':'.fintel-v6/live/bronze/news' };
 :: loading settings :: url = jar:file:/C:/Users/2000209446/Downloads/Fintel/.venv-v6/Lib/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
 Ivy Default Cache set to: C:\Users\2000209446\.ivy2\cache
 The jars for the packages stored in: C:\Users\2000209446\.ivy2\jars
 io.delta#delta-spark_2.12 added as a dependency
 org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
-:: resolving dependencies :: org.apache.spark#spark-submit-parent-6cc327fc-25d5-4245-99bf-96f982d64440;1.0
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-a76f38a6-130c-47c6-a4c0-9bbb0a00fd5f;1.0
         confs: [default]
         found io.delta#delta-spark_2.12;3.3.2 in central
         found io.delta#delta-storage;3.3.2 in central
@@ -21,7 +20,7 @@ org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
         found commons-logging#commons-logging;1.1.3 in central
         found com.google.code.findbugs#jsr305;3.0.0 in central
         found org.apache.commons#commons-pool2;2.11.1 in central
-:: resolution report :: resolve 1644ms :: artifacts dl 75ms
+:: resolution report :: resolve 1195ms :: artifacts dl 67ms
         :: modules in use:
         com.google.code.findbugs#jsr305;3.0.0 from central in [default]
         commons-logging#commons-logging;1.1.3 from central in [default]
@@ -43,145 +42,43 @@ org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
         ---------------------------------------------------------------------
         |      default     |   14  |   0   |   0   |   0   ||   14  |   0   |
         ---------------------------------------------------------------------
-:: retrieving :: org.apache.spark#spark-submit-parent-6cc327fc-25d5-4245-99bf-96f982d64440
+:: retrieving :: org.apache.spark#spark-submit-parent-a76f38a6-130c-47c6-a4c0-9bbb0a00fd5f
         confs: [default]
-        0 artifacts copied, 14 already retrieved (0kB/46ms)
+        0 artifacts copied, 14 already retrieved (0kB/30ms)
 Setting default log level to "WARN".
 To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
-26/12/06 20:04:22 ERROR Inbox: Ignoring error
-java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
-        at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:677)
-        at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
-        at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
-        at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
-        at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
-        at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
-        at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-26/12/06 20:04:22 WARN Executor: Issue communicating with driver in heartbeater
-org.apache.spark.SparkException: Exception thrown in awaitResult: 
-        at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:56)
-        at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:310)
-        at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75)
-        at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:101)
-        at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:85)
-        at org.apache.spark.storage.BlockManagerMaster.registerBlockManager(BlockManagerMaster.scala:80)
-        at org.apache.spark.storage.BlockManager.reregister(BlockManager.scala:642)
-        at org.apache.spark.executor.Executor.reportHeartBeat(Executor.scala:1240)
-        at org.apache.spark.executor.Executor.$anonfun$heartbeater$1(Executor.scala:296)
-        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-        at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1928)
-        at org.apache.spark.Heartbeater$$anon$1.run(Heartbeater.scala:46)
-        at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
-        at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305)
-        at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
-        at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:677)
-        at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
-        at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
-        at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
-        at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
-        at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
-        at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
-        ... 3 more
-26/12/06 20:05:00 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
-DELTA READ: [Row(id=1, status='TEST'), Row(id=2, status='PASS')]                
-26/12/06 20:05:16 WARN SparkEnv: Exception while deleting Spark temp dir: C:\Users\2000209446\AppData\Local\Temp\spark-a76de266-9dbf-4735-aaeb-24d54651b8f9\userFiles-0d7f1a80-d338-41dc-900b-57f2f2ff7678
-java.io.IOException: Failed to delete: C:\Users\2000209446\AppData\Local\Temp\spark-a76de266-9dbf-4735-aaeb-24d54651b8f9\userFiles-0d7f1a80-d338-41dc-900b-57f2f2ff7678\org.xerial.snappy_snappy-java-1.1.10.5.jar
-        at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:147)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:130)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:90)
-        at org.apache.spark.util.SparkFileUtils.deleteRecursively(SparkFileUtils.scala:121)
-        at org.apache.spark.util.SparkFileUtils.deleteRecursively$(SparkFileUtils.scala:120)
-        at org.apache.spark.util.Utils$.deleteRecursively(Utils.scala:1126)
-        at org.apache.spark.SparkEnv.stop(SparkEnv.scala:108)
-        at org.apache.spark.SparkContext.$anonfun$stop$25(SparkContext.scala:2305)
-        at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
-        at org.apache.spark.SparkContext.stop(SparkContext.scala:2305)
-        at org.apache.spark.SparkContext.stop(SparkContext.scala:2211)
-        at org.apache.spark.api.java.JavaSparkContext.stop(JavaSparkContext.scala:550)
-        at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-        at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
-        at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-        at java.base/java.lang.reflect.Method.invoke(Method.java:569)
-        at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
-        at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
-        at py4j.Gateway.invoke(Gateway.java:282)
-        at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
-        at py4j.commands.CallCommand.execute(CallCommand.java:79)
-        at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
-        at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-26/12/06 20:05:16 ERROR ShutdownHookManager: Exception while deleting Spark temp dir: C:\Users\2000209446\AppData\Local\Temp\spark-a76de266-9dbf-4735-aaeb-24d54651b8f9
-java.io.IOException: Failed to delete: C:\Users\2000209446\AppData\Local\Temp\spark-a76de266-9dbf-4735-aaeb-24d54651b8f9\userFiles-0d7f1a80-d338-41dc-900b-57f2f2ff7678\org.xerial.snappy_snappy-java-1.1.10.5.jar
-        at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:147)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:130)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:130)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:90)
-        at org.apache.spark.util.SparkFileUtils.deleteRecursively(SparkFileUtils.scala:121)
-        at org.apache.spark.util.SparkFileUtils.deleteRecursively$(SparkFileUtils.scala:120)
-        at org.apache.spark.util.Utils$.deleteRecursively(Utils.scala:1126)
-        at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4(ShutdownHookManager.scala:65)
-        at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4$adapted(ShutdownHookManager.scala:62)
-        at scala.collection.IndexedSeqOptimized.foreach(IndexedSeqOptimized.scala:36)
-        at scala.collection.IndexedSeqOptimized.foreach$(IndexedSeqOptimized.scala:33)
-        at scala.collection.mutable.ArrayOps$ofRef.foreach(ArrayOps.scala:198)
-        at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$2(ShutdownHookManager.scala:62)
-        at org.apache.spark.util.SparkShutdownHook.run(ShutdownHookManager.scala:214)
-        at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$2(ShutdownHookManager.scala:188)
-        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-        at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1928)
-        at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$1(ShutdownHookManager.scala:188)
-        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-        at scala.util.Try$.apply(Try.scala:213)
-        at org.apache.spark.util.SparkShutdownHookManager.runAll(ShutdownHookManager.scala:188)
-        at org.apache.spark.util.SparkShutdownHookManager$$anon$2.run(ShutdownHookManager.scala:178)
-        at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
-        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        at java.base/java.lang.Thread.run(Thread.java:840)
 
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>26/12/06 20:05:16 ERROR ShutdownHookManager: Exception while deleting Spark temp dir: C:\Users\2000209446\AppData\Local\Temp\spark-a76de266-9dbf-4735-aaeb-24d54651b8f9\userFiles-0d7f1a80-d338-41dc-900b-57f2f2ff7678
-java.io.IOException: Failed to delete: C:\Users\2000209446\AppData\Local\Temp\spark-a76de266-9dbf-4735-aaeb-24d54651b8f9\userFiles-0d7f1a80-d338-41dc-900b-57f2f2ff7678\org.xerial.snappy_snappy-java-1.1.10.5.jar
-        at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:147)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:130)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:90)
-        at org.apache.spark.util.SparkFileUtils.deleteRecursively(SparkFileUtils.scala:121)
-        at org.apache.spark.util.SparkFileUtils.deleteRecursively$(SparkFileUtils.scala:120)
-        at org.apache.spark.util.Utils$.deleteRecursively(Utils.scala:1126)
-        at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4(ShutdownHookManager.scala:65)
-        at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4$adapted(ShutdownHookManager.scala:62)
-        at scala.collection.IndexedSeqOptimized.foreach(IndexedSeqOptimized.scala:36)
-        at scala.collection.IndexedSeqOptimized.foreach$(IndexedSeqOptimized.scala:33)
-        at scala.collection.mutable.ArrayOps$ofRef.foreach(ArrayOps.scala:198)
-        at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$2(ShutdownHookManager.scala:62)
-        at org.apache.spark.util.SparkShutdownHook.run(ShutdownHookManager.scala:214)
-        at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$2(ShutdownHookManager.scala:188)
-        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-        at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1928)
-        at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$1(ShutdownHookManager.scala:188)
-        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-        at scala.util.Try$.apply(Try.scala:213)
-        at org.apache.spark.util.SparkShutdownHookManager.runAll(ShutdownHookManager.scala:188)
-        at org.apache.spark.util.SparkShutdownHookManager$$anon$2.run(ShutdownHookManager.scala:178)
-        at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
-        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-SUCCESS: The process with PID 47888 (child process of PID 32756) has been terminated.
-SUCCESS: The process with PID 32756 (child process of PID 21916) has been terminated.
-SUCCESS: The process with PID 21916 (child process of PID 52840) has been terminated.
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>for name,path in paths.items():
+name was unexpected at this time.
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>print('\nTESTING',name);
+Unable to initialize device PRN
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>try:
+'try:' is not recognized as an internal or external command,
+operable program or batch file.
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>  df=s.read.format('delta').load(path);
+'df' is not recognized as an internal or external command,
+operable program or batch file.
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>  print('DELTA READ SUCCESS');
+Unable to initialize device PRN
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>  print('COUNT:',df.count());
+Unable to initialize device PRN
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>  df.show(5,False)
+'df.show' is not recognized as an internal or external command,
+operable program or batch file.
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>except Exception as e:
+'except' is not recognized as an internal or external command,
+operable program or batch file.
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>  print('DELTA READ FAILED:',str(e)[:1500])
+Unable to initialize device PRN
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>s.stop()"SUCCESS: The process with PID 22836 (child process of PID 38536) has been terminated.
+SUCCESS: The process with PID 38536 (child process of PID 26384) has been terminated.
+SUCCESS: The process with PID 26384 (child process of PID 24716) has been terminated.
