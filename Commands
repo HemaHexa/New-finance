@@ -1,3 +1,4 @@
+
 (.venv-v6) C:\Users\2000209446\Downloads\Fintel>set HADOOP_HOME=C:\hadoop
 
 (.venv-v6) C:\Users\2000209446\Downloads\Fintel>set hadoop.home.dir=C:\hadoop
@@ -169,3 +170,565 @@ Caused by: java.lang.NullPointerException: Cannot invoke "org.apache.spark.stora
 2026-12-06T19:15:32.520+05:30 INFO py4j.clientserver Python Server ready to receive messages
 2026-12-06T19:15:32.522+05:30 INFO py4j.clientserver Received command c on object id p0
 2026-12-06T19:15:32.526+05:30 INFO fintel_v6.audit.progress QUERY START bronze_news 95988714-19c1-4551-afbd-2bc9b75cff37
+26/12/06 19:15:33 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+2026-12-06T19:15:35.147+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=13 input=0 output=0 duration=5006.2ms {'pending': 0} ==========
+2026-12-06T19:15:35.305+05:30 INFO py4j.clientserver Python Server ready to receive messages
+2026-12-06T19:15:35.354+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T19:15:35.373+05:30 INFO fintel_v6.audit.progress QUERY END 95988714-19c1-4551-afbd-2bc9b75cff37 exception=None
+2026-12-06T19:15:35.418+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=13 input=0 output=0 duration=5010.0ms {'pending': 0} ==========
+2026-12-06T19:15:38.679+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T19:15:38.684+05:30 INFO fintel_v6.audit.progress QUERY END 4681bbf0-5d5b-4004-8cda-f700dc401582 exception=None
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\2000209446\Downloads\Fintel\fintel_v6\engine.py", line 30, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\fintel_v6\engine.py", line 16, in main
+    queries.extend(stock.start(s))
+                   ^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\fintel_v6\silver\stock.py", line 12, in start
+    d=build(s.readStream.format('delta').load(str(DATA/'bronze'/'stock')))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\sql\streaming\readwriter.py", line 302, in load
+    return self._df(self._jreader.load(path))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\py4j\java_gateway.py", line 1322, in __call__
+    return_value = get_return_value(
+                   ^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\errors\exceptions\captured.py", line 185, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: [DELTA_SCHEMA_NOT_SET] Table schema is not set.  Write data into it or use CREATE TABLE to set the schema.
+2026-12-06T19:15:39.540+05:30 INFO py4j.clientserver Closing down clientserver connection
+2026-12-06T19:15:40.158+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=14 input=0 output=0 duration=5004.5ms {'pending': 0} ==========
+SUCCESS: The process with PID 8512 (child process of PID 9388) has been terminated.
+SUCCESS: The process with PID 9388 (child process of PID 43588) has been terminated.
+SUCCESS: The process with PID 43588 (child process of PID 4620) has been terminated.
+2026-12-06T19:15:40.443+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=14 input=1 output=1 duration=5012.9ms {'pending': 0} ==========
+2026-12-06T19:15:45.206+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=15 input=0 output=0 duration=5041.3ms {'pending': 0} ==========
+2026-12-06T19:15:45.517+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=15 input=0 output=0 duration=5052.4ms {'pending': 0} ==========
+2026-12-06T19:15:45.756+05:30 WARNING __main__ RESTART engine previous exit=1
+2026-12-06T19:15:45.829+05:30 INFO __main__ START engine pid=30504
+2026-12-06T19:15:50.224+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=16 input=0 output=0 duration=5012.9ms {'pending': 0} ==========
+2026-12-06T19:15:50.574+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=16 input=1 output=1 duration=5045.4ms {'pending': 0} ==========
+2026-12-06T19:15:55.272+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=17 input=0 output=0 duration=5035.8ms {'pending': 0} ==========
+2026-12-06T19:15:55.609+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=17 input=0 output=0 duration=5005.5ms {'pending': 0} ==========
+2026-12-06T19:16:00.315+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=18 input=0 output=0 duration=5039.5ms {'pending': 0} ==========
+2026-12-06T19:16:00.683+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=18 input=1 output=1 duration=5063.8ms {'pending': 0} ==========
+:: loading settings :: url = jar:file:/C:/Users/2000209446/Downloads/Fintel/.venv-v6/Lib/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: C:\Users\2000209446\.ivy2\cache
+The jars for the packages stored in: C:\Users\2000209446\.ivy2\jars
+io.delta#delta-spark_2.12 added as a dependency
+org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-67d6d04f-aab2-4a55-8bc4-a768534229aa;1.0
+        confs: [default]
+        found io.delta#delta-spark_2.12;3.3.2 in central
+        found io.delta#delta-storage;3.3.2 in central
+        found org.antlr#antlr4-runtime;4.9.3 in central
+        found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.3 in central
+        found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.3 in central
+        found org.apache.kafka#kafka-clients;3.4.1 in central
+        found org.lz4#lz4-java;1.8.0 in central
+        found org.xerial.snappy#snappy-java;1.1.10.5 in central
+        found org.slf4j#slf4j-api;2.0.7 in central
+        found org.apache.hadoop#hadoop-client-runtime;3.3.4 in central
+        found org.apache.hadoop#hadoop-client-api;3.3.4 in central
+        found commons-logging#commons-logging;1.1.3 in central
+        found com.google.code.findbugs#jsr305;3.0.0 in central
+        found org.apache.commons#commons-pool2;2.11.1 in central
+:: resolution report :: resolve 2343ms :: artifacts dl 103ms
+        :: modules in use:
+        com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+        commons-logging#commons-logging;1.1.3 from central in [default]
+        io.delta#delta-spark_2.12;3.3.2 from central in [default]
+        io.delta#delta-storage;3.3.2 from central in [default]
+        org.antlr#antlr4-runtime;4.9.3 from central in [default]
+        org.apache.commons#commons-pool2;2.11.1 from central in [default]
+        org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
+        org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
+        org.apache.kafka#kafka-clients;3.4.1 from central in [default]
+        org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.3 from central in [default]
+        org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.3 from central in [default]
+        org.lz4#lz4-java;1.8.0 from central in [default]
+        org.slf4j#slf4j-api;2.0.7 from central in [default]
+        org.xerial.snappy#snappy-java;1.1.10.5 from central in [default]
+        ---------------------------------------------------------------------
+        |                  |            modules            ||   artifacts   |
+        |       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+        ---------------------------------------------------------------------
+        |      default     |   14  |   0   |   0   |   0   ||   14  |   0   |
+        ---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-67d6d04f-aab2-4a55-8bc4-a768534229aa
+        confs: [default]
+        0 artifacts copied, 14 already retrieved (0kB/71ms)
+2026-12-06T19:16:05.331+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=19 input=0 output=0 duration=5000.5ms {'pending': 0} ==========
+2026-12-06T19:16:05.727+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=19 input=0 output=0 duration=5037.4ms {'pending': 0} ==========
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+2026-12-06T19:16:10.395+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=20 input=0 output=0 duration=5055.5ms {'pending': 0} ==========
+2026-12-06T19:16:10.792+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=20 input=1 output=1 duration=5029.4ms {'pending': 0} ==========
+2026-12-06T19:16:15.423+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=21 input=0 output=0 duration=5025.5ms {'pending': 0} ==========
+2026-12-06T19:16:15.807+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=21 input=0 output=0 duration=5008.6ms {'pending': 0} ==========
+2026-12-06T19:16:20.455+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=22 input=0 output=0 duration=5020.3ms {'pending': 0} ==========
+2026-12-06T19:16:20.860+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=22 input=1 output=1 duration=5046.5ms {'pending': 0} ==========
+2026-12-06T19:16:25.454+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=23 input=0 output=0 duration=5001.6ms {'pending': 0} ==========
+2026-12-06T19:16:25.924+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=23 input=0 output=0 duration=5039.6ms {'pending': 0} ==========
+2026-12-06T19:16:30.477+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=24 input=0 output=0 duration=5006.9ms {'pending': 0} ==========
+2026-12-06T19:16:30.942+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=24 input=1 output=1 duration=4997.9ms {'pending': 0} ==========
+2026-12-06T19:16:35.494+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=25 input=0 output=0 duration=5008.8ms {'pending': 0} ==========
+2026-12-06T19:16:35.995+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=25 input=0 output=0 duration=5044.1ms {'pending': 0} ==========
+26/12/06 19:16:37 WARN Executor: Issue communicating with driver in heartbeater
+org.apache.spark.SparkException: Exception thrown in awaitResult: 
+        at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:56)
+        at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:310)
+        at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75)
+        at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:101)
+        at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:85)
+        at org.apache.spark.storage.BlockManagerMaster.registerBlockManager(BlockManagerMaster.scala:80)
+        at org.apache.spark.storage.BlockManager.reregister(BlockManager.scala:642)
+        at org.apache.spark.executor.Executor.reportHeartBeat(Executor.scala:1223)
+        at org.apache.spark.executor.Executor.$anonfun$heartbeater$1(Executor.scala:295)
+        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+        at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1928)
+        at org.apache.spark.Heartbeater$$anon$1.run(Heartbeater.scala:46)
+        at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+        at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305)
+        at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+        at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: org.apache.spark.SparkException: Exception thrown in awaitResult: 
+        at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:56)
+        at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:310)
+        at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75)
+        at org.apache.spark.rpc.RpcEnv.setupEndpointRefByURI(RpcEnv.scala:102)
+        at org.apache.spark.rpc.RpcEnv.setupEndpointRef(RpcEnv.scala:110)
+        at org.apache.spark.util.RpcUtils$.makeDriverRef(RpcUtils.scala:36)
+        at org.apache.spark.storage.BlockManagerMasterEndpoint.driverEndpoint$lzycompute(BlockManagerMasterEndpoint.scala:124)
+        at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$driverEndpoint(BlockManagerMasterEndpoint.scala:123)
+        at org.apache.spark.storage.BlockManagerMasterEndpoint.isExecutorAlive$lzycompute$1(BlockManagerMasterEndpoint.scala:688)
+        at org.apache.spark.storage.BlockManagerMasterEndpoint.isExecutorAlive$1(BlockManagerMasterEndpoint.scala:687)
+        at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:725)
+        at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
+        at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
+        at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
+        at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
+        at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
+        at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
+        ... 3 more
+Caused by: org.apache.spark.rpc.RpcEndpointNotFoundException: Cannot find endpoint: spark://CoarseGrainedScheduler@127.0.0.1:59540
+        at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$asyncSetupEndpointRefByURI$1(NettyRpcEnv.scala:148)
+        at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$asyncSetupEndpointRefByURI$1$adapted(NettyRpcEnv.scala:144)
+        at scala.concurrent.Future.$anonfun$flatMap$1(Future.scala:307)
+        at scala.concurrent.impl.Promise.$anonfun$transformWith$1(Promise.scala:41)
+        at scala.concurrent.impl.CallbackRunnable.run(Promise.scala:64)
+        at org.apache.spark.util.ThreadUtils$$anon$1.execute(ThreadUtils.scala:99)
+        at scala.concurrent.impl.ExecutionContextImpl$$anon$4.execute(ExecutionContextImpl.scala:138)
+        at scala.concurrent.impl.CallbackRunnable.executeWithValue(Promise.scala:72)
+        at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1(Promise.scala:288)
+        at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1$adapted(Promise.scala:288)
+        at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:288)
+        at scala.concurrent.Promise.complete(Promise.scala:53)
+        at scala.concurrent.Promise.complete$(Promise.scala:52)
+        at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:187)
+        at scala.concurrent.impl.Promise.$anonfun$transform$1(Promise.scala:33)
+        at scala.concurrent.impl.CallbackRunnable.run(Promise.scala:64)
+        at org.apache.spark.util.ThreadUtils$$anon$1.execute(ThreadUtils.scala:99)
+        at scala.concurrent.impl.ExecutionContextImpl$$anon$4.execute(ExecutionContextImpl.scala:138)
+        at scala.concurrent.impl.CallbackRunnable.executeWithValue(Promise.scala:72)
+        at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1(Promise.scala:288)
+        at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1$adapted(Promise.scala:288)
+        at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:288)
+        at scala.concurrent.Promise.complete(Promise.scala:53)
+        at scala.concurrent.Promise.complete$(Promise.scala:52)
+        at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:187)
+        at scala.concurrent.impl.Promise.$anonfun$transform$1(Promise.scala:33)
+        at scala.concurrent.impl.CallbackRunnable.run(Promise.scala:64)
+        at scala.concurrent.BatchingExecutor$Batch.processBatch$1(BatchingExecutor.scala:67)
+        at scala.concurrent.BatchingExecutor$Batch.$anonfun$run$1(BatchingExecutor.scala:82)
+        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+        at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:85)
+        at scala.concurrent.BatchingExecutor$Batch.run(BatchingExecutor.scala:59)
+        at scala.concurrent.Future$InternalCallbackExecutor$.unbatchedExecute(Future.scala:875)
+        at scala.concurrent.BatchingExecutor.execute(BatchingExecutor.scala:110)
+        at scala.concurrent.BatchingExecutor.execute$(BatchingExecutor.scala:107)
+        at scala.concurrent.Future$InternalCallbackExecutor$.execute(Future.scala:873)
+        at scala.concurrent.impl.CallbackRunnable.executeWithValue(Promise.scala:72)
+        at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1(Promise.scala:288)
+        at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1$adapted(Promise.scala:288)
+        at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:288)
+        at scala.concurrent.Promise.trySuccess(Promise.scala:94)
+        at scala.concurrent.Promise.trySuccess$(Promise.scala:94)
+        at scala.concurrent.impl.Promise$DefaultPromise.trySuccess(Promise.scala:187)
+        at org.apache.spark.rpc.netty.NettyRpcEnv.onSuccess$1(NettyRpcEnv.scala:225)
+        at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$askAbortable$5(NettyRpcEnv.scala:239)
+        at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$askAbortable$5$adapted(NettyRpcEnv.scala:238)
+        at scala.concurrent.impl.CallbackRunnable.run(Promise.scala:64)
+        at org.apache.spark.util.ThreadUtils$$anon$1.execute(ThreadUtils.scala:99)
+        at scala.concurrent.impl.ExecutionContextImpl$$anon$4.execute(ExecutionContextImpl.scala:138)
+        at scala.concurrent.impl.CallbackRunnable.executeWithValue(Promise.scala:72)
+        at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1(Promise.scala:288)
+        at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1$adapted(Promise.scala:288)
+        at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:288)
+        at scala.concurrent.Promise.complete(Promise.scala:53)
+        at scala.concurrent.Promise.complete$(Promise.scala:52)
+        at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:187)
+        at scala.concurrent.Promise.success(Promise.scala:86)
+        at scala.concurrent.Promise.success$(Promise.scala:86)
+        at scala.concurrent.impl.Promise$DefaultPromise.success(Promise.scala:187)
+        at org.apache.spark.rpc.netty.LocalNettyRpcCallContext.send(NettyRpcCallContext.scala:50)
+        at org.apache.spark.rpc.netty.NettyRpcCallContext.reply(NettyRpcCallContext.scala:32)
+        at org.apache.spark.rpc.netty.RpcEndpointVerifier$$anonfun$receiveAndReply$1.applyOrElse(RpcEndpointVerifier.scala:31)
+        ... 8 more
+26/12/06 19:16:37 ERROR Inbox: Ignoring error
+org.apache.spark.SparkException: Exception thrown in awaitResult: 
+        at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:56)
+        at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:310)
+        at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75)
+        at org.apache.spark.rpc.RpcEnv.setupEndpointRefByURI(RpcEnv.scala:102)
+        at org.apache.spark.rpc.RpcEnv.setupEndpointRef(RpcEnv.scala:110)
+        at org.apache.spark.util.RpcUtils$.makeDriverRef(RpcUtils.scala:36)
+        at org.apache.spark.storage.BlockManagerMasterEndpoint.driverEndpoint$lzycompute(BlockManagerMasterEndpoint.scala:124)
+        at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$driverEndpoint(BlockManagerMasterEndpoint.scala:123)
+        at org.apache.spark.storage.BlockManagerMasterEndpoint.isExecutorAlive$lzycompute$1(BlockManagerMasterEndpoint.scala:688)
+        at org.apache.spark.storage.BlockManagerMasterEndpoint.isExecutorAlive$1(BlockManagerMasterEndpoint.scala:687)
+        at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:725)
+        at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
+        at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
+        at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
+        at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
+        at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
+        at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+        at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: org.apache.spark.rpc.RpcEndpointNotFoundException: Cannot find endpoint: spark://CoarseGrainedScheduler@127.0.0.1:59540
+        at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$asyncSetupEndpointRefByURI$1(NettyRpcEnv.scala:148)
+        at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$asyncSetupEndpointRefByURI$1$adapted(NettyRpcEnv.scala:144)
+        at scala.concurrent.Future.$anonfun$flatMap$1(Future.scala:307)
+        at scala.concurrent.impl.Promise.$anonfun$transformWith$1(Promise.scala:41)
+        at scala.concurrent.impl.CallbackRunnable.run(Promise.scala:64)
+        at org.apache.spark.util.ThreadUtils$$anon$1.execute(ThreadUtils.scala:99)
+        at scala.concurrent.impl.ExecutionContextImpl$$anon$4.execute(ExecutionContextImpl.scala:138)
+        at scala.concurrent.impl.CallbackRunnable.executeWithValue(Promise.scala:72)
+        at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1(Promise.scala:288)
+        at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1$adapted(Promise.scala:288)
+        at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:288)
+        at scala.concurrent.Promise.complete(Promise.scala:53)
+        at scala.concurrent.Promise.complete$(Promise.scala:52)
+        at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:187)
+        at scala.concurrent.impl.Promise.$anonfun$transform$1(Promise.scala:33)
+        at scala.concurrent.impl.CallbackRunnable.run(Promise.scala:64)
+        at org.apache.spark.util.ThreadUtils$$anon$1.execute(ThreadUtils.scala:99)
+        at scala.concurrent.impl.ExecutionContextImpl$$anon$4.execute(ExecutionContextImpl.scala:138)
+        at scala.concurrent.impl.CallbackRunnable.executeWithValue(Promise.scala:72)
+        at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1(Promise.scala:288)
+        at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1$adapted(Promise.scala:288)
+        at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:288)
+        at scala.concurrent.Promise.complete(Promise.scala:53)
+        at scala.concurrent.Promise.complete$(Promise.scala:52)
+        at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:187)
+        at scala.concurrent.impl.Promise.$anonfun$transform$1(Promise.scala:33)
+        at scala.concurrent.impl.CallbackRunnable.run(Promise.scala:64)
+        at scala.concurrent.BatchingExecutor$Batch.processBatch$1(BatchingExecutor.scala:67)
+        at scala.concurrent.BatchingExecutor$Batch.$anonfun$run$1(BatchingExecutor.scala:82)
+        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+        at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:85)
+        at scala.concurrent.BatchingExecutor$Batch.run(BatchingExecutor.scala:59)
+        at scala.concurrent.Future$InternalCallbackExecutor$.unbatchedExecute(Future.scala:875)
+        at scala.concurrent.BatchingExecutor.execute(BatchingExecutor.scala:110)
+        at scala.concurrent.BatchingExecutor.execute$(BatchingExecutor.scala:107)
+        at scala.concurrent.Future$InternalCallbackExecutor$.execute(Future.scala:873)
+        at scala.concurrent.impl.CallbackRunnable.executeWithValue(Promise.scala:72)
+        at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1(Promise.scala:288)
+        at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1$adapted(Promise.scala:288)
+        at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:288)
+        at scala.concurrent.Promise.trySuccess(Promise.scala:94)
+        at scala.concurrent.Promise.trySuccess$(Promise.scala:94)
+        at scala.concurrent.impl.Promise$DefaultPromise.trySuccess(Promise.scala:187)
+        at org.apache.spark.rpc.netty.NettyRpcEnv.onSuccess$1(NettyRpcEnv.scala:225)
+        at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$askAbortable$5(NettyRpcEnv.scala:239)
+        at org.apache.spark.rpc.netty.NettyRpcEnv.$anonfun$askAbortable$5$adapted(NettyRpcEnv.scala:238)
+        at scala.concurrent.impl.CallbackRunnable.run(Promise.scala:64)
+        at org.apache.spark.util.ThreadUtils$$anon$1.execute(ThreadUtils.scala:99)
+        at scala.concurrent.impl.ExecutionContextImpl$$anon$4.execute(ExecutionContextImpl.scala:138)
+        at scala.concurrent.impl.CallbackRunnable.executeWithValue(Promise.scala:72)
+        at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1(Promise.scala:288)
+        at scala.concurrent.impl.Promise$DefaultPromise.$anonfun$tryComplete$1$adapted(Promise.scala:288)
+        at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:288)
+        at scala.concurrent.Promise.complete(Promise.scala:53)
+        at scala.concurrent.Promise.complete$(Promise.scala:52)
+        at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:187)
+        at scala.concurrent.Promise.success(Promise.scala:86)
+        at scala.concurrent.Promise.success$(Promise.scala:86)
+        at scala.concurrent.impl.Promise$DefaultPromise.success(Promise.scala:187)
+        at org.apache.spark.rpc.netty.LocalNettyRpcCallContext.send(NettyRpcCallContext.scala:50)
+        at org.apache.spark.rpc.netty.NettyRpcCallContext.reply(NettyRpcCallContext.scala:32)
+        at org.apache.spark.rpc.netty.RpcEndpointVerifier$$anonfun$receiveAndReply$1.applyOrElse(RpcEndpointVerifier.scala:31)
+        ... 8 more
+2026-12-06T19:16:40.546+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=26 input=0 output=0 duration=5046.2ms {'pending': 0} ==========
+2026-12-06T19:16:41.026+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=26 input=1 output=1 duration=5003.7ms {'pending': 0} ==========
+2026-12-06T19:16:42.213+05:30 INFO py4j.java_gateway Callback Server Starting
+2026-12-06T19:16:42.215+05:30 INFO py4j.java_gateway Socket listening on ('127.0.0.1', 64491)
+26/12/06 19:16:44 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+2026-12-06T19:16:45.221+05:30 INFO py4j.clientserver Python Server ready to receive messages
+2026-12-06T19:16:45.222+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T19:16:45.227+05:30 INFO fintel_v6.audit.progress QUERY START bronze_stock 4681bbf0-5d5b-4004-8cda-f700dc401582
+26/12/06 19:16:45 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+2026-12-06T19:16:45.485+05:30 INFO py4j.clientserver Python Server ready to receive messages
+2026-12-06T19:16:45.485+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T19:16:45.488+05:30 INFO fintel_v6.audit.progress QUERY START bronze_news 95988714-19c1-4551-afbd-2bc9b75cff37
+2026-12-06T19:16:45.572+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=27 input=0 output=0 duration=5020.3ms {'pending': 0} ==========
+2026-12-06T19:16:46.065+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=27 input=0 output=0 duration=5002.0ms {'pending': 0} ==========
+2026-12-06T19:16:46.494+05:30 INFO py4j.clientserver Python Server ready to receive messages
+2026-12-06T19:16:46.497+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T19:16:46.508+05:30 INFO fintel_v6.audit.progress QUERY END 95988714-19c1-4551-afbd-2bc9b75cff37 exception=None
+2026-12-06T19:16:46.976+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T19:16:46.978+05:30 INFO fintel_v6.audit.progress QUERY END 4681bbf0-5d5b-4004-8cda-f700dc401582 exception=None
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\2000209446\Downloads\Fintel\fintel_v6\engine.py", line 30, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\fintel_v6\engine.py", line 16, in main
+    queries.extend(stock.start(s))
+                   ^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\fintel_v6\silver\stock.py", line 12, in start
+    d=build(s.readStream.format('delta').load(str(DATA/'bronze'/'stock')))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\sql\streaming\readwriter.py", line 302, in load
+    return self._df(self._jreader.load(path))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\py4j\java_gateway.py", line 1322, in __call__
+    return_value = get_return_value(
+                   ^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\errors\exceptions\captured.py", line 185, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: [DELTA_SCHEMA_NOT_SET] Table schema is not set.  Write data into it or use CREATE TABLE to set the schema.
+2026-12-06T19:16:47.492+05:30 INFO py4j.clientserver Closing down clientserver connection
+SUCCESS: The process with PID 51532 (child process of PID 43220) has been terminated.
+SUCCESS: The process with PID 43220 (child process of PID 43120) has been terminated.
+SUCCESS: The process with PID 43120 (child process of PID 13984) has been terminated.
+2026-12-06T19:16:50.581+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=28 input=0 output=0 duration=5008.4ms {'pending': 0} ==========
+2026-12-06T19:16:51.087+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=28 input=1 output=1 duration=5005.6ms {'pending': 0} ==========
+2026-12-06T19:16:53.513+05:30 WARNING __main__ RESTART engine previous exit=1
+2026-12-06T19:16:53.560+05:30 INFO __main__ START engine pid=17356
+2026-12-06T19:16:55.610+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=29 input=0 output=0 duration=5016.0ms {'pending': 0} ==========
+2026-12-06T19:16:56.160+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=29 input=0 output=0 duration=5047.2ms {'pending': 0} ==========
+2026-12-06T19:17:00.690+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=30 input=0 output=0 duration=5044.2ms {'pending': 0} ==========
+2026-12-06T19:17:01.191+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=30 input=1 output=1 duration=5007.0ms {'pending': 0} ==========
+2026-12-06T19:17:05.742+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=31 input=0 output=0 duration=5043.0ms {'pending': 0} ==========
+2026-12-06T19:17:06.245+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=31 input=0 output=0 duration=5030.7ms {'pending': 0} ==========
+:: loading settings :: url = jar:file:/C:/Users/2000209446/Downloads/Fintel/.venv-v6/Lib/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: C:\Users\2000209446\.ivy2\cache
+The jars for the packages stored in: C:\Users\2000209446\.ivy2\jars
+io.delta#delta-spark_2.12 added as a dependency
+org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-9727b537-a87a-4b25-971a-fd69db36a513;1.0
+        confs: [default]
+        found io.delta#delta-spark_2.12;3.3.2 in central
+        found io.delta#delta-storage;3.3.2 in central
+        found org.antlr#antlr4-runtime;4.9.3 in central
+        found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.3 in central
+        found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.3 in central
+        found org.apache.kafka#kafka-clients;3.4.1 in central
+        found org.lz4#lz4-java;1.8.0 in central
+        found org.xerial.snappy#snappy-java;1.1.10.5 in central
+        found org.slf4j#slf4j-api;2.0.7 in central
+        found org.apache.hadoop#hadoop-client-runtime;3.3.4 in central
+        found org.apache.hadoop#hadoop-client-api;3.3.4 in central
+        found commons-logging#commons-logging;1.1.3 in central
+        found com.google.code.findbugs#jsr305;3.0.0 in central
+        found org.apache.commons#commons-pool2;2.11.1 in central
+:: resolution report :: resolve 1567ms :: artifacts dl 105ms
+        :: modules in use:
+        com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+        commons-logging#commons-logging;1.1.3 from central in [default]
+        io.delta#delta-spark_2.12;3.3.2 from central in [default]
+        io.delta#delta-storage;3.3.2 from central in [default]
+        org.antlr#antlr4-runtime;4.9.3 from central in [default]
+        org.apache.commons#commons-pool2;2.11.1 from central in [default]
+        org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
+        org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
+        org.apache.kafka#kafka-clients;3.4.1 from central in [default]
+        org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.3 from central in [default]
+        org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.3 from central in [default]
+        org.lz4#lz4-java;1.8.0 from central in [default]
+        org.slf4j#slf4j-api;2.0.7 from central in [default]
+        org.xerial.snappy#snappy-java;1.1.10.5 from central in [default]
+        ---------------------------------------------------------------------
+        |                  |            modules            ||   artifacts   |
+        |       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+        ---------------------------------------------------------------------
+        |      default     |   14  |   0   |   0   |   0   ||   14  |   0   |
+        ---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-9727b537-a87a-4b25-971a-fd69db36a513
+        confs: [default]
+        0 artifacts copied, 14 already retrieved (0kB/52ms)
+2026-12-06T19:17:10.793+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=32 input=0 output=0 duration=5044.2ms {'pending': 0} ==========
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+2026-12-06T19:17:11.303+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=32 input=1 output=1 duration=5051.5ms {'pending': 0} ==========
+2026-12-06T19:17:15.781+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=33 input=0 output=0 duration=4992.7ms {'pending': 0} ==========
+2026-12-06T19:17:16.346+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=33 input=0 output=0 duration=5020.6ms {'pending': 0} ==========
+2026-12-06T19:17:20.818+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=34 input=0 output=0 duration=5025.5ms {'pending': 0} ==========
+2026-12-06T19:17:21.378+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=34 input=1 output=1 duration=5014.7ms {'pending': 0} ==========
+2026-12-06T19:17:25.863+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=35 input=0 output=0 duration=5033.7ms {'pending': 0} ==========
+2026-12-06T19:17:26.404+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=35 input=0 output=0 duration=4996.4ms {'pending': 0} ==========
+2026-12-06T19:17:30.902+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=36 input=0 output=0 duration=5030.0ms {'pending': 0} ==========
+2026-12-06T19:17:31.485+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=36 input=1 output=1 duration=5051.0ms {'pending': 0} ==========
+2026-12-06T19:17:35.932+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=37 input=0 output=0 duration=5020.5ms {'pending': 0} ==========
+2026-12-06T19:17:36.545+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=37 input=0 output=0 duration=5032.4ms {'pending': 0} ==========
+26/12/06 19:17:38 ERROR Inbox: Ignoring error
+java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
+        at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:677)
+        at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
+        at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
+        at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
+        at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
+        at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
+        at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+        at java.base/java.lang.Thread.run(Thread.java:840)
+26/12/06 19:17:38 WARN Executor: Issue communicating with driver in heartbeater
+org.apache.spark.SparkException: Exception thrown in awaitResult: 
+        at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:56)
+        at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:310)
+        at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75)
+        at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:101)
+        at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:85)
+        at org.apache.spark.storage.BlockManagerMaster.registerBlockManager(BlockManagerMaster.scala:80)
+        at org.apache.spark.storage.BlockManager.reregister(BlockManager.scala:642)
+        at org.apache.spark.executor.Executor.reportHeartBeat(Executor.scala:1223)
+        at org.apache.spark.executor.Executor.$anonfun$heartbeater$1(Executor.scala:295)
+        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+        at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1928)
+        at org.apache.spark.Heartbeater$$anon$1.run(Heartbeater.scala:46)
+        at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+        at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305)
+        at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305)
+        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+        at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
+        at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:677)
+        at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
+        at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
+        at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
+        at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
+        at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
+        at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
+        ... 3 more
+2026-12-06T19:17:40.946+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=38 input=0 output=0 duration=5004.6ms {'pending': 0} ==========
+2026-12-06T19:17:41.605+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=38 input=1 output=1 duration=5026.7ms {'pending': 0} ==========
+2026-12-06T19:17:45.975+05:30 INFO py4j.java_gateway Callback Server Starting
+2026-12-06T19:17:45.975+05:30 INFO py4j.java_gateway Socket listening on ('127.0.0.1', 62797)
+2026-12-06T19:17:46.009+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=39 input=0 output=0 duration=5055.8ms {'pending': 0} ==========
+2026-12-06T19:17:46.651+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=39 input=0 output=0 duration=5030.9ms {'pending': 0} ==========
+26/12/06 19:17:49 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+2026-12-06T19:17:49.784+05:30 INFO py4j.clientserver Python Server ready to receive messages
+2026-12-06T19:17:49.788+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T19:17:49.804+05:30 INFO fintel_v6.audit.progress QUERY START bronze_stock 4681bbf0-5d5b-4004-8cda-f700dc401582
+26/12/06 19:17:50 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+2026-12-06T19:17:50.128+05:30 INFO py4j.clientserver Python Server ready to receive messages
+2026-12-06T19:17:50.130+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T19:17:50.137+05:30 INFO fintel_v6.audit.progress QUERY START bronze_news 95988714-19c1-4551-afbd-2bc9b75cff37
+2026-12-06T19:17:51.018+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=40 input=0 output=0 duration=4999.3ms {'pending': 0} ==========
+26/12/06 19:17:51 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
+2026-12-06T19:17:51.753+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=40 input=1 output=1 duration=5086.9ms {'pending': 0} ==========
+2026-12-06T19:17:53.470+05:30 INFO py4j.clientserver Python Server ready to receive messages
+2026-12-06T19:17:53.472+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T19:17:53.476+05:30 INFO fintel_v6.audit.progress QUERY END 95988714-19c1-4551-afbd-2bc9b75cff37 exception=None
+2026-12-06T19:17:56.052+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=41 input=0 output=0 duration=5018.0ms {'pending': 0} ==========
+2026-12-06T19:17:56.827+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=41 input=0 output=0 duration=5045.3ms {'pending': 0} ==========
+26/12/06 19:17:57 ERROR DeltaFileFormatWriter: Aborting job ab96b946-cf72-45da-941a-47ec1a6269f4
+java.lang.InterruptedException
+        at java.base/java.util.concurrent.locks.AbstractQueuedSynchronizer.acquireSharedInterruptibly(AbstractQueuedSynchronizer.java:1048)
+        at scala.concurrent.impl.Promise$DefaultPromise.tryAwait(Promise.scala:242)
+        at scala.concurrent.impl.Promise$DefaultPromise.ready(Promise.scala:258)
+        at scala.concurrent.impl.Promise$DefaultPromise.ready(Promise.scala:187)
+        at org.apache.spark.util.ThreadUtils$.awaitReady(ThreadUtils.scala:342)
+        at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:980)
+        at org.apache.spark.SparkContext.runJob(SparkContext.scala:2393)
+        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeWrite$1(DeltaFileFormatWriter.scala:267)
+        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.writeAndCommit(DeltaFileFormatWriter.scala:300)
+        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeWrite(DeltaFileFormatWriter.scala:236)
+        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.write(DeltaFileFormatWriter.scala:216)
+        at org.apache.spark.sql.delta.files.TransactionalWrite.$anonfun$writeFiles$2(TransactionalWrite.scala:456)
+        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+        at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
+        at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
+        at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
+        at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+        at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
+        at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:414)
+        at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:372)
+        at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:165)
+        at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:247)
+        at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:243)
+        at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:165)
+        at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:236)
+        at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:233)
+        at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:165)
+        at org.apache.spark.sql.delta.sources.DeltaSink.$anonfun$addBatchWithStatusImpl$4(DeltaSink.scala:151)
+        at org.apache.spark.util.Utils$.timeTakenMs(Utils.scala:552)
+        at org.apache.spark.sql.delta.sources.DeltaSink.addBatchWithStatusImpl(DeltaSink.scala:151)
+        at org.apache.spark.sql.delta.sources.DeltaSink.addBatch(DeltaSink.scala:104)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$17(MicroBatchExecution.scala:732)
+        at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
+        at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
+        at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
+        at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+        at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$16(MicroBatchExecution.scala:729)
+        at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427)
+        at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425)
+        at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runBatch(MicroBatchExecution.scala:729)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$2(MicroBatchExecution.scala:286)
+        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+        at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427)
+        at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425)
+        at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:249)
+        at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.execute(TriggerExecutor.scala:67)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:239)
+        at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:311)
+        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+        at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+        at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:289)
+        at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.$anonfun$run$1(StreamExecution.scala:211)
+        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+        at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+        at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:211)
+2026-12-06T19:17:57.759+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T19:17:57.770+05:30 INFO fintel_v6.audit.progress QUERY END 4681bbf0-5d5b-4004-8cda-f700dc401582 exception=None
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\2000209446\Downloads\Fintel\fintel_v6\engine.py", line 30, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\fintel_v6\engine.py", line 16, in main
+    queries.extend(stock.start(s))
+                   ^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\fintel_v6\silver\stock.py", line 12, in start
+    d=build(s.readStream.format('delta').load(str(DATA/'bronze'/'stock')))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\sql\streaming\readwriter.py", line 302, in load
+    return self._df(self._jreader.load(path))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\py4j\java_gateway.py", line 1322, in __call__
+    return_value = get_return_value(
+                   ^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\errors\exceptions\captured.py", line 185, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: [DELTA_SCHEMA_NOT_SET] Table schema is not set.  Write data into it or use CREATE TABLE to set the schema.
+2026-12-06T19:17:58.734+05:30 INFO py4j.clientserver Closing down clientserver connection
+SUCCESS: The process with PID 26028 (child process of PID 31828) has been terminated.
+SUCCESS: The process with PID 31828 (child process of PID 32240) has been terminated.
+SUCCESS: The process with PID 32240 (child process of PID 24468) has been terminated.
+2026-12-06T19:18:01.083+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=42 input=0 output=0 duration=5024.7ms {'pending': 0} ==========
+2026-12-06T19:18:01.838+05:3
