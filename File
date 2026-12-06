@@ -1,42 +1,214 @@
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter 'ProcessId=17864' | Select-Object ProcessId,Name,CommandLine | Format-List"
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>powershell -ExecutionPolicy Bypass -File scripts\start-v6.ps1
+2026-12-06T20:41:52.859+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=bootstrap-0 host=127.0.0.1:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: connecting to 127.0.0.1:9092 [('127.0.0.1', 9092) IPv4]
+2026-12-06T20:41:52.864+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=bootstrap-0 host=127.0.0.1:9092 <checking_api_versions_recv> [IPv4 ('127.0.0.1', 9092)]>: Broker version identified as 2.6
+2026-12-06T20:41:52.864+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Connection complete.
+2026-12-06T20:41:52.907+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2026-12-06T20:41:52.907+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2026-12-06T20:41:52.908+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Closing connection. 
+2026-12-06T20:41:52.927+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2026-12-06T20:41:53.339+05:30 INFO __main__ START engine pid=39716
+2026-12-06T20:41:53.380+05:30 INFO __main__ START news pid=19172
+2026-12-06T20:41:53.436+05:30 INFO __main__ START stock pid=22932
+2026-12-06T20:41:53.492+05:30 INFO __main__ START dashboard pid=1272
+2026-12-06T20:41:55.968+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: connecting to 127.0.0.1:9092 [('127.0.0.1', 9092) IPv4]
+2026-12-06T20:41:55.977+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <checking_api_versions_recv> [IPv4 ('127.0.0.1', 9092)]>: Broker version identified as 2.6
+2026-12-06T20:41:55.979+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Connection complete.
+2026-12-06T20:41:56.286+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: connecting to 127.0.0.1:9092 [('127.0.0.1', 9092) IPv4]
+2026-12-06T20:41:56.302+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <checking_api_versions_recv> [IPv4 ('127.0.0.1', 9092)]>: Broker version identified as 2.6
+2026-12-06T20:41:56.304+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Connection complete.
+2026-12-06T20:41:56.784+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2026-12-06T20:41:56.784+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2026-12-06T20:41:56.784+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Closing connection. 
+2026-12-06 20:41:58.367 Uvicorn server started on 127.0.0.1:8501
+2026-12-06T20:41:58.538+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796569918518 input=4 output=4 duration=1801.9ms {} ==========
 
+  You can now view your Streamlit app in your browser.
 
-ProcessId   : 17864
-Name        : python.exe
-CommandLine : "C:\Program Files\PostgreSQL\16\pgAdmin 4\python\python.exe" -s "C:\Program Files\PostgreSQL\16\pgAdmin 
-              4\web\pgAdmin4.py"
+  URL: http://127.0.0.1:8501
 
-
-
-
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>dir /a ".fintel-v6\live\bronze\stock"
- Volume in drive C has no label.
- Volume Serial Number is 56F3-EAA1
-
- Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\live\bronze\stock
-
-06-12-2026  19:31    <DIR>          .
-06-12-2026  19:31    <DIR>          ..
-06-12-2026  19:31                16 .part-00000-22022bae-7343-40de-a6d1-97b3e5538872-c000.snappy.parquet.crc
-06-12-2026  19:30                16 .part-00000-d650131c-c1e2-4056-bd25-de9042a51654-c000.snappy.parquet.crc
-06-12-2026  19:31               872 part-00000-22022bae-7343-40de-a6d1-97b3e5538872-c000.snappy.parquet
-06-12-2026  19:30               872 part-00000-d650131c-c1e2-4056-bd25-de9042a51654-c000.snappy.parquet
-06-12-2026  19:29    <DIR>          _delta_log
-               4 File(s)          1,776 bytes
-               3 Dir(s)  221,732,282,368 bytes free
-
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>dir /a ".fintel-v6\live\bronze\news" 
- Volume in drive C has no label.
- Volume Serial Number is 56F3-EAA1
-
- Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\live\bronze\news
-
-06-12-2026  19:31    <DIR>          .
-06-12-2026  19:31    <DIR>          ..
-06-12-2026  19:31                16 .part-00000-bbaaeeed-3ccf-49a1-a9d7-1b5d2ed967f4-c000.snappy.parquet.crc
-06-12-2026  19:31               872 part-00000-bbaaeeed-3ccf-49a1-a9d7-1b5d2ed967f4-c000.snappy.parquet
-06-12-2026  19:31    <DIR>          _delta_log
-               2 File(s)            888 bytes
-               3 Dir(s)  221,732,052,992 bytes free
-
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>
+2026-12-06T20:41:58.729+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796569918712 input=16 output=16 duration=1991.7ms {} ==========
+2026-12-06T20:41:58.921+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796569918907 input=2 output=2 duration=2180.9ms {} ==========
+2026-12-06T20:41:59.110+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796569919095 input=4 output=4 duration=2368.5ms {} ==========
+2026-12-06T20:42:00.687+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796569920670 input=10 output=10 duration=1559.5ms {} ==========
+2026-12-06T20:42:00.907+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796569920904 input=10 output=10 duration=1793.0ms {} ==========
+2026-12-06T20:42:01.003+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=0 input=3 output=3 duration=5010.0ms {'pending': 0} ==========
+2026-12-06T20:42:01.293+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796569921276 input=6 output=6 duration=2165.6ms {} ==========
+2026-12-06T20:42:01.380+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=0 input=0 output=0 duration=5057.8ms {'pending': 0} ==========
+2026-12-06T20:42:01.608+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796569921598 input=1 output=1 duration=2488.9ms {} ==========
+2026-12-06T20:42:02.838+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796569922794 input=10 output=10 duration=1886.8ms {} ==========
+2026-12-06 20:42:03.173 The fragment with id 8f548991554bc62a636187210845bcd6 does not exist anymore - it might have been removed during a preceding full-app rerun.
+2026-12-06T20:42:03.694+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796569923684 input=7 output=7 duration=2775.7ms {} ==========
+2026-12-06T20:42:04.065+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796569924050 input=25 output=25 duration=2437.2ms {} ==========
+2026-12-06T20:42:04.280+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796569924264 input=1 output=1 duration=2652.2ms {} ==========
+2026-12-06T20:42:05.114+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796569925110 input=16 output=16 duration=2270.8ms {} ==========
+2026-12-06T20:42:06.064+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=1 input=4 output=4 duration=5041.9ms {'pending': 0} ==========
+2026-12-06T20:42:06.400+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=1 input=0 output=0 duration=5010.7ms {'pending': 0} ==========
+:: loading settings :: url = jar:file:/C:/Users/2000209446/Downloads/Fintel/.venv-v6/Lib/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: C:\Users\2000209446\.ivy2\cache
+The jars for the packages stored in: C:\Users\2000209446\.ivy2\jars
+io.delta#delta-spark_2.12 added as a dependency
+org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-6578ef87-8ded-4269-952e-40f8c2f412a0;1.0
+        confs: [default]
+        found io.delta#delta-spark_2.12;3.3.2 in central
+        found io.delta#delta-storage;3.3.2 in central
+        found org.antlr#antlr4-runtime;4.9.3 in central
+        found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.9 in central
+        found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.9 in central
+        found org.apache.kafka#kafka-clients;3.4.1 in central
+        found org.lz4#lz4-java;1.8.0 in central
+        found org.xerial.snappy#snappy-java;1.1.10.5 in central
+        found org.slf4j#slf4j-api;2.0.7 in central
+        found org.apache.hadoop#hadoop-client-runtime;3.3.4 in central
+        found org.apache.hadoop#hadoop-client-api;3.3.4 in central
+        found commons-logging#commons-logging;1.1.3 in central
+        found com.google.code.findbugs#jsr305;3.0.0 in central
+        found org.apache.commons#commons-pool2;2.11.1 in central
+2026-12-06T20:42:11.129+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=2 input=0 output=0 duration=5028.3ms {'pending': 0} ==========
+:: resolution report :: resolve 3361ms :: artifacts dl 144ms
+        :: modules in use:
+        com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+        commons-logging#commons-logging;1.1.3 from central in [default]
+        io.delta#delta-spark_2.12;3.3.2 from central in [default]
+        io.delta#delta-storage;3.3.2 from central in [default]
+        org.antlr#antlr4-runtime;4.9.3 from central in [default]
+        org.apache.commons#commons-pool2;2.11.1 from central in [default]
+        org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
+        org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
+        org.apache.kafka#kafka-clients;3.4.1 from central in [default]
+        org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.9 from central in [default]
+        org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.9 from central in [default]
+        org.lz4#lz4-java;1.8.0 from central in [default]
+        org.slf4j#slf4j-api;2.0.7 from central in [default]
+        org.xerial.snappy#snappy-java;1.1.10.5 from central in [default]
+        ---------------------------------------------------------------------
+        |                  |            modules            ||   artifacts   |
+        |       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+        ---------------------------------------------------------------------
+        |      default     |   14  |   0   |   0   |   0   ||   14  |   0   |
+        ---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-6578ef87-8ded-4269-952e-40f8c2f412a0
+        confs: [default]
+        0 artifacts copied, 14 already retrieved (0kB/101ms)
+2026-12-06T20:42:11.490+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=2 input=0 output=0 duration=4999.0ms {'pending': 0} ==========
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+2026-12-06T20:42:16.135+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=3 input=1 output=1 duration=5000.8ms {'pending': 0} ==========
+2026-12-06T20:42:16.559+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=3 input=0 output=0 duration=5020.7ms {'pending': 0} ==========
+2026-12-06T20:42:21.191+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=4 input=0 output=0 duration=5036.7ms {'pending': 0} ==========
+2026-12-06T20:42:21.574+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=4 input=0 output=0 duration=5001.8ms {'pending': 0} ==========
+2026-12-06T20:42:26.229+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=5 input=0 output=0 duration=5030.6ms {'pending': 0} ==========
+2026-12-06T20:42:26.635+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=5 input=0 output=0 duration=5041.8ms {'pending': 0} ==========
+2026-12-06T20:42:31.243+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=6 input=1 output=1 duration=5009.5ms {'pending': 0} ==========
+2026-12-06T20:42:31.662+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=6 input=0 output=0 duration=5020.4ms {'pending': 0} ==========
+2026-12-06T20:42:36.278+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=7 input=0 output=0 duration=5025.4ms {'pending': 0} ==========
+2026-12-06T20:42:36.697+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=7 input=0 output=0 duration=5010.5ms {'pending': 0} ==========
+2026-12-06T20:42:41.324+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=8 input=1 output=1 duration=5038.8ms {'pending': 0} ==========
+2026-12-06T20:42:41.712+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=8 input=0 output=0 duration=5017.5ms {'pending': 0} ==========
+2026-12-06T20:42:43.602+05:30 INFO py4j.java_gateway Callback Server Starting
+2026-12-06T20:42:43.604+05:30 INFO py4j.java_gateway Socket listening on ('127.0.0.1', 49401)
+2026-12-06T20:42:46.383+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=9 input=1 output=1 duration=5053.7ms {'pending': 0} ==========
+2026-12-06T20:42:46.805+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=9 input=0 output=0 duration=5035.7ms {'pending': 0} ==========
+26/12/06 20:42:48 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+2026-12-06T20:42:48.497+05:30 INFO py4j.clientserver Python Server ready to receive messages
+2026-12-06T20:42:48.497+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T20:42:48.505+05:30 INFO fintel_v6.audit.progress QUERY START bronze_stock 3a2b4ea9-6e95-441f-9c50-76d714fcfa38
+26/12/06 20:42:49 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/12/06 20:42:49 WARN OffsetSeqMetadata: Conf 'spark.sql.optimizer.pruneFiltersCanPruneStreamingSubplan' was not found in the offset log, using default value 'true'
+2026-12-06T20:42:50.351+05:30 INFO py4j.clientserver Python Server ready to receive messages
+2026-12-06T20:42:50.351+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T20:42:50.355+05:30 INFO fintel_v6.audit.progress QUERY START bronze_news 5391b688-ffae-440e-b413-a50a07c1c218
+2026-12-06T20:42:51.459+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=10 input=0 output=0 duration=5048.7ms {'pending': 0} ==========
+2026-12-06T20:42:51.662+05:30 INFO py4j.clientserver Python Server ready to receive messages
+2026-12-06T20:42:51.666+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T20:42:51.674+05:30 INFO fintel_v6.audit.progress QUERY END 5391b688-ffae-440e-b413-a50a07c1c218 exception=None
+2026-12-06T20:42:51.868+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=10 input=0 output=0 duration=5047.6ms {'pending': 0} ==========
+2026-12-06T20:42:53.818+05:30 INFO py4j.clientserver Received command c on object id p0
+2026-12-06T20:42:53.823+05:30 INFO fintel_v6.audit.progress QUERY END 3a2b4ea9-6e95-441f-9c50-76d714fcfa38 exception=None
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\2000209446\Downloads\Fintel\fintel_v6\engine.py", line 30, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\fintel_v6\engine.py", line 16, in main
+    queries.extend(stock.start(s))
+                   ^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\fintel_v6\silver\stock.py", line 12, in start
+    d=build(s.readStream.format('delta').load(str(DATA/'bronze'/'stock')))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\sql\streaming\readwriter.py", line 302, in load
+    return self._df(self._jreader.load(path))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\py4j\java_gateway.py", line 1322, in __call__
+    return_value = get_return_value(
+                   ^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\errors\exceptions\captured.py", line 185, in deco
+    raise converted from None
+pyspark.errors.exceptions.captured.AnalysisException: [DELTA_SCHEMA_NOT_SET] Table schema is not set.  Write data into it or use CREATE TABLE to set the schema.
+2026-12-06T20:42:54.181+05:30 INFO py4j.clientserver Closing down clientserver connection
+SUCCESS: The process with PID 26168 (child process of PID 20904) has been terminated.
+SUCCESS: The process with PID 20904 (child process of PID 23156) has been terminated.
+SUCCESS: The process with PID 23156 (child process of PID 45296) has been terminated.
+2026-12-06T20:42:56.517+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=11 input=0 output=0 duration=5050.9ms {'pending': 0} ==========
+2026-12-06T20:42:56.891+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=11 input=0 output=0 duration=5006.5ms {'pending': 0} ==========
+2026-12-06T20:43:00.148+05:30 WARNING __main__ RESTART engine previous exit=1
+2026-12-06T20:43:00.188+05:30 INFO __main__ START engine pid=34060
+2026-12-06T20:43:01.561+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=12 input=1 output=1 duration=5045.0ms {'pending': 0} ==========
+2026-12-06T20:43:01.959+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=12 input=0 output=0 duration=5051.5ms {'pending': 0} ==========
+2026-12-06T20:43:06.589+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=13 input=0 output=0 duration=5020.4ms {'pending': 0} ==========
+2026-12-06T20:43:07.006+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=13 input=0 output=0 duration=5029.4ms {'pending': 0} ==========
+2026-12-06T20:43:11.612+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=14 input=1 output=1 duration=4999.4ms {'pending': 0} ==========
+2026-12-06T20:43:12.032+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=14 input=0 output=0 duration=4997.0ms {'pending': 0} ==========
+:: loading settings :: url = jar:file:/C:/Users/2000209446/Downloads/Fintel/.venv-v6/Lib/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: C:\Users\2000209446\.ivy2\cache
+The jars for the packages stored in: C:\Users\2000209446\.ivy2\jars
+io.delta#delta-spark_2.12 added as a dependency
+org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-0cea9d1c-c616-406c-a0df-8e73a60c1477;1.0
+        confs: [default]
+        found io.delta#delta-spark_2.12;3.3.2 in central
+        found io.delta#delta-storage;3.3.2 in central
+        found org.antlr#antlr4-runtime;4.9.3 in central
+        found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.9 in central
+        found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.9 in central
+        found org.apache.kafka#kafka-clients;3.4.1 in central
+        found org.lz4#lz4-java;1.8.0 in central
+        found org.xerial.snappy#snappy-java;1.1.10.5 in central
+        found org.slf4j#slf4j-api;2.0.7 in central
+        found org.apache.hadoop#hadoop-client-runtime;3.3.4 in central
+        found org.apache.hadoop#hadoop-client-api;3.3.4 in central
+        found commons-logging#commons-logging;1.1.3 in central
+        found com.google.code.findbugs#jsr305;3.0.0 in central
+        found org.apache.commons#commons-pool2;2.11.1 in central
+:: resolution report :: resolve 2033ms :: artifacts dl 97ms
+        :: modules in use:
+        com.google.code.findbugs#jsr305;3.0.0 from central in [default]
+        commons-logging#commons-logging;1.1.3 from central in [default]
+        io.delta#delta-spark_2.12;3.3.2 from central in [default]
+        io.delta#delta-storage;3.3.2 from central in [default]
+        org.antlr#antlr4-runtime;4.9.3 from central in [default]
+        org.apache.commons#commons-pool2;2.11.1 from central in [default]
+        org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
+        org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
+        org.apache.kafka#kafka-clients;3.4.1 from central in [default]
+        org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.9 from central in [default]
+        org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.9 from central in [default]
+        org.lz4#lz4-java;1.8.0 from central in [default]
+        org.slf4j#slf4j-api;2.0.7 from central in [default]
+        org.xerial.snappy#snappy-java;1.1.10.5 from central in [default]
+        ---------------------------------------------------------------------
+        |                  |            modules            ||   artifacts   |
+        |       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+        ---------------------------------------------------------------------
+        |      default     |   14  |   0   |   0   |   0   ||   14  |   0   |
+        ---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-0cea9d1c-c616-406c-a0df-8e73a60c1477
+        confs: [default]
+        0 artifacts copied, 14 already retrieved (0kB/48ms)
+2026-12-06T20:43:16.697+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=15 input=0 output=0 duration=5060.2ms {'pending': 0} ==========
+2026-12-06T20:43:17.046+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=15 input=0 output=0 duration=5002.3ms {'pending': 0} ==========
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+2026-12-06T20:43:21.737+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=16 input=1 output=1 duration=5033.8ms {'pending': 0} ==========
+2026-12-06T20:43:22.089+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=16 input=0 output=0 duration=5017.0ms {'pending': 0} ==========
