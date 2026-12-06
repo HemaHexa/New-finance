@@ -1,66 +1,99 @@
 
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>python check_bronze_delta.py
-:: loading settings :: url = jar:file:/C:/Users/2000209446/Downloads/Fintel/.venv-v6/Lib/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
-Ivy Default Cache set to: C:\Users\2000209446\.ivy2\cache
-The jars for the packages stored in: C:\Users\2000209446\.ivy2\jars
-io.delta#delta-spark_2.12 added as a dependency
-org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
-:: resolving dependencies :: org.apache.spark#spark-submit-parent-dee0924b-8328-4073-8a68-c53ab991ec93;1.0
-        confs: [default]
-        found io.delta#delta-spark_2.12;3.3.2 in central
-        found io.delta#delta-storage;3.3.2 in central
-        found org.antlr#antlr4-runtime;4.9.3 in central
-        found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.9 in central
-        found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.9 in central
-        found org.apache.kafka#kafka-clients;3.4.1 in central
-        found org.lz4#lz4-java;1.8.0 in central
-        found org.xerial.snappy#snappy-java;1.1.10.5 in central
-        found org.slf4j#slf4j-api;2.0.7 in central
-        found org.apache.hadoop#hadoop-client-runtime;3.3.4 in central
-        found org.apache.hadoop#hadoop-client-api;3.3.4 in central
-        found commons-logging#commons-logging;1.1.3 in central
-        found com.google.code.findbugs#jsr305;3.0.0 in central
-        found org.apache.commons#commons-pool2;2.11.1 in central
-:: resolution report :: resolve 1294ms :: artifacts dl 65ms
-        :: modules in use:
-        com.google.code.findbugs#jsr305;3.0.0 from central in [default]
-        commons-logging#commons-logging;1.1.3 from central in [default]
-        io.delta#delta-spark_2.12;3.3.2 from central in [default]
-        io.delta#delta-storage;3.3.2 from central in [default]
-        org.antlr#antlr4-runtime;4.9.3 from central in [default]
-        org.apache.commons#commons-pool2;2.11.1 from central in [default]
-        org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
-        org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
-        org.apache.kafka#kafka-clients;3.4.1 from central in [default]
-        org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.9 from central in [default]
-        org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.9 from central in [default]
-        org.lz4#lz4-java;1.8.0 from central in [default]
-        org.slf4j#slf4j-api;2.0.7 from central in [default]
-        org.xerial.snappy#snappy-java;1.1.10.5 from central in [default]
-        ---------------------------------------------------------------------
-        |                  |            modules            ||   artifacts   |
-        |       conf       | number| search|dwnlded|evicted|| number|dwnlded|
-        ---------------------------------------------------------------------
-        |      default     |   14  |   0   |   0   |   0   ||   14  |   0   |
-        ---------------------------------------------------------------------
-:: retrieving :: org.apache.spark#spark-submit-parent-dee0924b-8328-4073-8a68-c53ab991ec93
-        confs: [default]
-        0 artifacts copied, 14 already retrieved (0kB/73ms)
-Setting default log level to "WARN".
-To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>type fintel_v6\common\settings.py
+import os
+import logging
+from pathlib import Path
+from datetime import datetime, time, timezone
+from zoneinfo import ZoneInfo
+from dotenv import load_dotenv
 
-==================================================
-TESTING STOCK BRONZE
-PATH: .fintel-v6/live/bronze/stock
-DELTA READ: FAILED
-ERROR: [DELTA_TABLE_NOT_FOUND] Delta table `.fintel-v6/live/bronze/stock` doesn't exist.
+ROOT=Path(__file__).resolve().parents[2]
+load_dotenv(ROOT/'.env.v6')
+def flag(key,default=False):
+    return os.getenv(key,str(default)).strip().lower() in ('1','true','yes','on')
+LIVE=flag('LIVE_TICK')
+MODE='live' if LIVE else 'sim'
+IST=ZoneInfo('Asia/Kolkata')
+DATA=Path(os.getenv('FINTEL_V6_DATA',str(ROOT/'.fintel-v6'))).resolve()/MODE
+DATA.mkdir(parents=True,exist_ok=True)
+BROKER=os.getenv('KAFKA_BROKER','127.0.0.1:9092')
+# Exact spec names for live; isolated simulation topics.
+STOCK_TOPIC='market-ticks' if LIVE else 'market-ticks-sim'
+NEWS_TOPIC='raw-news-events' if LIVE else 'raw-news-events-sim'
+SCHEMA='fintel_v6_'+MODE
+DSN=os.getenv('DATABASE_URL','')
+RUN=os.getenv('FINTEL_RUN_ID','manual')
+PARTITIONS=int(os.getenv('KAFKA_PARTITIONS','3'))
+ACTIVE_LIMIT=int(os.getenv('ACTIVE_LIMIT','55'))
+NEWS_INTERVAL=600
+TICK_INTERVAL=.1
+SILVER_LIMIT_MS=2000
+def now():
+    return datetime.now(timezone.utc)
+def parse_time(value):
+    t=datetime.fromisoformat(str(value).replace('Z','+00:00'))
+    if t.tzinfo is None: raise ValueError('timezone required')
+    return t.astimezone(timezone.utc)
+def session_open(t):
+    t=t.astimezone(IST)
+    return t.weekday()<5 and t.date().isoformat() not in os.getenv('NSE_HOLIDAYS','').split(',') and time(9,15)<=t.time()<time(15,30)
+def log_setup():
+    class Formatter(logging.Formatter):
+        def formatTime(self,record,datefmt=None):
+            return datetime.fromtimestamp(record.created,IST).isoformat(timespec='milliseconds')
+    h=logging.StreamHandler()
+    h.setFormatter(Formatter('%(asctime)s %(levelname)s %(name)s %(message)s'))
+    logging.basicConfig(level=logging.INFO,handlers=[h],force=True)
 
-==================================================
-TESTING NEWS BRONZE
-PATH: .fintel-v6/live/bronze/news
-DELTA READ: FAILED
-ERROR: [DELTA_TABLE_NOT_FOUND] Delta table `.fintel-v6/live/bronze/news` doesn't exist.
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>type fintel_v6\common\spark.py   
+import os,uuid
+from pathlib import Path
+from pyspark.sql import SparkSession
+from delta import configure_spark_with_delta_pip
+from .settings import DATA
+def session():
+    os.environ.setdefault('SPARK_LOCAL_IP','127.0.0.1')
+    builder=(SparkSession.builder.appName('FinTel V6').master(os.getenv('SPARK_MASTER','local[3]'))
+        .config('spark.driver.memory',os.getenv('SPARK_DRIVER_MEMORY','3g'))
+        .config('spark.sql.session.timeZone','UTC')
+        .config('spark.sql.shuffle.partitions',os.getenv('SPARK_SHUFFLE_PARTITIONS','4'))
+        .config('spark.sql.extensions','io.delta.sql.DeltaSparkSessionExtension')
+        .config('spark.sql.catalog.spark_catalog','org.apache.spark.sql.delta.catalog.DeltaCatalog')
+        .config('spark.python.worker.reuse','true')
+        .config('spark.sql.execution.arrow.pyspark.enabled','true')
+        .config('spark.ui.enabled','false')
+        .config('spark.scheduler.mode','FAIR'))
+    s=configure_spark_with_delta_pip(builder,extra_packages=['org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.9']).getOrCreate()
+    s.sparkContext.setLogLevel('WARN')
+    return s
+def ensure(s,path,schema):
+    if not (Path(path)/'_delta_log').exists():
+        s.createDataFrame([],schema).write.format('delta').mode('errorifexists').save(str(path))
+def lineage(name):
+    p=DATA/'checkpoints'/name/'fintel-lineage'
+    p.parent.mkdir(parents=True,exist_ok=True)
+    if not p.exists(): p.write_text(uuid.uuid4().hex)
+    return p.read_text().strip()
+def delta_sink(df,name,path,trigger=None):
+    return (df.writeStream.format('delta').queryName(name).outputMode('append')
+        .option('checkpointLocation',str(DATA/'checkpoints'/name))
+        .trigger(processingTime=trigger or os.getenv('TRIGGER_SECONDS','1')+' seconds').start(str(path)))
 
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>SUCCESS: The process with PID 21924 (child process of PID 20056) has been terminated.
-SUCCESS: The process with PID 20056 (child process of PID 38200) has been terminated.
-SUCCESS: The process with PID 38200 (child process of PID 47072) has been terminated.
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>type fintel_v6\bronze\job.py  
+from pyspark.sql import functions as F
+from ..common.settings import BROKER,DATA,STOCK_TOPIC,NEWS_TOPIC
+from ..common.spark import ensure,delta_sink
+import os
+def start(spark,kind):
+    topic=STOCK_TOPIC if kind=='stock' else NEWS_TOPIC
+    cap=os.getenv('STOCK_MAX_OFFSETS','1000') if kind=='stock' else os.getenv('NEWS_MAX_OFFSETS','16')
+    raw=(spark.readStream.format('kafka').option('kafka.bootstrap.servers',BROKER).option('subscribe',topic)
+        .option('startingOffsets','earliest').option('failOnDataLoss','true').option('maxOffsetsPerTrigger',cap).load()
+        .select('topic','partition','offset',F.col('timestamp').alias('kafka_timestamp'),
+                F.col('key').cast('string').alias('kafka_key'),F.col('value').cast('string').alias('raw_payload'),
+                F.current_timestamp().alias('bronze_ingested_at')))
+    path=DATA/'bronze'/kind
+    ensure(spark,path,raw.schema)
+    return delta_sink(raw,'bronze_'+kind,path)
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>
