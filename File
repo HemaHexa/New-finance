@@ -1,92 +1,19 @@
 
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>dir /a /s ".fintel-v6\live\bronze\stock\_delta_log"
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>dir /a ".fintel-v6\delta_test\delta_log"
  Volume in drive C has no label.
  Volume Serial Number is 56F3-EAA1
 
- Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\live\bronze\stock\_delta_log
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\delta_test
 
-06-12-2026  19:29    <DIR>          .
-06-12-2026  19:31    <DIR>          ..
-06-12-2026  19:29    <DIR>          _commits
-               0 File(s)              0 bytes
+File Not Found
 
- Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\live\bronze\stock\_delta_log\_commits
-
-06-12-2026  19:29    <DIR>          .
-06-12-2026  19:29    <DIR>          ..
-               0 File(s)              0 bytes
-
-     Total Files Listed:
-               0 File(s)              0 bytes
-               5 Dir(s)  221,681,676,288 bytes free
-
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>dir /a /s ".fintel-v6\live\bronze\news\_delta_log" 
- Volume in drive C has no label.
- Volume Serial Number is 56F3-EAA1
-
- Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\live\bronze\news\_delta_log
-
-06-12-2026  19:31    <DIR>          .
-06-12-2026  19:31    <DIR>          ..
-06-12-2026  19:31    <DIR>          _commits
-               0 File(s)              0 bytes
-
- Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\live\bronze\news\_delta_log\_commits
-
-06-12-2026  19:31    <DIR>          .
-06-12-2026  19:31    <DIR>          ..
-               0 File(s)              0 bytes
-
-     Total Files Listed:
-               0 File(s)              0 bytes
-               5 Dir(s)  221,681,594,368 bytes free
-
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>dir /a /s ".fintel-v6\live\checkpoints\bronze_stock"               
- Volume in drive C has no label.
- Volume Serial Number is 56F3-EAA1
-
- Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\live\checkpoints\bronze_stock
-
-06-12-2026  19:31    <DIR>          .
-06-12-2026  19:31    <DIR>          ..
-06-12-2026  19:31                12 .metadata.crc
-06-12-2026  19:31    <DIR>          commits
-06-12-2026  19:31                45 metadata
-06-12-2026  19:31    <DIR>          offsets
-06-12-2026  19:31    <DIR>          sources
-               2 File(s)             57 bytes
-
- Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\live\checkpoints\bronze_stock\commits
-
-06-12-2026  19:31    <DIR>          .
-06-12-2026  19:31    <DIR>          ..
-               0 File(s)              0 bytes
-
- Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\live\checkpoints\bronze_stock\offsets
-
-06-12-2026  19:31    <DIR>          .
-06-12-2026  19:31    <DIR>          ..
-06-12-2026  19:31                16 .0.crc
-06-12-2026  19:31               681 0
-               2 File(s)            697 bytes
-
- Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\live\checkpoints\bronze_stock\sources
-
-06-12-2026  19:31    <DIR>          .
-06-12-2026  19:31    <DIR>          ..
-06-12-2026  19:31    <DIR>          0
-               0 File(s)              0 bytes
-
- Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\live\checkpoints\bronze_stock\sources\0
-
-06-12-2026  19:31    <DIR>          .
-06-12-2026  19:31    <DIR>          ..
-06-12-2026  19:31                12 .0.crc
-06-12-2026  19:31                40 0
-               2 File(s)             52 bytes
-
-     Total Files Listed:
-               6 File(s)            806 bytes
-              14 Dir(s)  221,680,726,016 bytes free
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>type ".fintel-v6\live\checkpoints\bronze_stock\metadata"
+{"id":"3a2b4ea9-6e95-441f-9c50-76d714fcfa38"}
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>type ".fintel-v6\live\checkpoints\bronze_stock\offsets\0"
+v1
+{"batchWatermarkMs":0,"batchTimestampMs":1796565675738,"conf":{"spark.sql.streaming.stateStore.providerClass":"org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider","spark.sql.streaming.join.stateFormatVersion":"2","spark.sql.streaming.stateStore.compression.codec":"lz4","spark.sql.streaming.stateStore.rocksdb.formatVersion":"5","spark.sql.streaming.statefulOperator.useStrictDistribution":"true","spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion":"2","spark.sql.streaming.multipleWatermarkPolicy":"min","spark.sql.streaming.aggregation.stateFormatVersion":"2","spark.sql.shuffle.partitions":"4"}}
+{"market-ticks":{"2":153,"1":462,"0":383}}
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>tasklist | findstr /i "java python"
+python.exe                   17864 Console                    9     52,128 K
 
 (.venv-v6) C:\Users\2000209446\Downloads\Fintel>
