@@ -1,51 +1,158 @@
 
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>type fintel_v6\common\spark.py & type fintel_v6\bronze\job.py
-import os,uuid
-from pathlib import Path
-from pyspark.sql import SparkSession
-from delta import configure_spark_with_delta_pip
-from .settings import DATA
-def session():
-    os.environ.setdefault('SPARK_LOCAL_IP','127.0.0.1')
-    builder=(SparkSession.builder.appName('FinTel V6').master(os.getenv('SPARK_MASTER','local[3]'))
-        .config('spark.driver.memory',os.getenv('SPARK_DRIVER_MEMORY','3g'))
-        .config('spark.sql.session.timeZone','UTC')
-        .config('spark.sql.shuffle.partitions',os.getenv('SPARK_SHUFFLE_PARTITIONS','4'))
-        .config('spark.sql.extensions','io.delta.sql.DeltaSparkSessionExtension')
-        .config('spark.sql.catalog.spark_catalog','org.apache.spark.sql.delta.catalog.DeltaCatalog')
-        .config('spark.python.worker.reuse','true')
-        .config('spark.sql.execution.arrow.pyspark.enabled','true')
-        .config('spark.ui.enabled','false')
-        .config('spark.scheduler.mode','FAIR'))
-    s=configure_spark_with_delta_pip(builder,extra_packages=['org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.9']).getOrCreate()
-    s.sparkContext.setLogLevel('WARN')
-    return s
-def ensure(s,path,schema):
-    if not (Path(path)/'_delta_log').exists():
-        s.createDataFrame([],schema).write.format('delta').mode('errorifexists').save(str(path))
-def lineage(name):
-    p=DATA/'checkpoints'/name/'fintel-lineage'
-    p.parent.mkdir(parents=True,exist_ok=True)
-    if not p.exists(): p.write_text(uuid.uuid4().hex)
-    return p.read_text().strip()
-def delta_sink(df,name,path,trigger=None):
-    return (df.writeStream.format('delta').queryName(name).outputMode('append')
-        .option('checkpointLocation',str(DATA/'checkpoints'/name))
-        .trigger(processingTime=trigger or os.getenv('TRIGGER_SECONDS','1')+' seconds').start(str(path)))
-from pyspark.sql import functions as F
-from ..common.settings import BROKER,DATA,STOCK_TOPIC,NEWS_TOPIC
-from ..common.spark import ensure,delta_sink
-import os
-def start(spark,kind):
-    topic=STOCK_TOPIC if kind=='stock' else NEWS_TOPIC
-    cap=os.getenv('STOCK_MAX_OFFSETS','1000') if kind=='stock' else os.getenv('NEWS_MAX_OFFSETS','16')
-    raw=(spark.readStream.format('kafka').option('kafka.bootstrap.servers',BROKER).option('subscribe',topic)
-        .option('startingOffsets','earliest').option('failOnDataLoss','true').option('maxOffsetsPerTrigger',cap).load()
-        .select('topic','partition','offset',F.col('timestamp').alias('kafka_timestamp'),
-                F.col('key').cast('string').alias('kafka_key'),F.col('value').cast('string').alias('raw_payload'),
-                F.current_timestamp().alias('bronze_ingested_at')))
-    path=DATA/'bronze'/kind
-    ensure(spark,path,raw.schema)
-    return delta_sink(raw,'bronze_'+kind,path)
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>dir /a .fintel-v6\live\bronze\stock\_delta_log
+The system cannot find the file specified.
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel> 
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>dir /a .fintel-v6\live\bronze\news\_delta_log
+The system cannot find the file specified.
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>dir /a ".fintel-v6\live\bronze\news\_delta_log"
+The system cannot find the file specified.
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>python -c "from fintel_v6.common.settings import DATA,MODE; print('MODE:',MODE); print('DATA:',DATA); print('BRONZE STOCK:',DATA/'bronze'/'stock'); print('BRONZE NEWS:',DATA/'bronze'/'news')"
+MODE: live
+DATA: C:\Users\2000209446\Downloads\Fintel\.fintel-v6\live
+BRONZE STOCK: C:\Users\2000209446\Downloads\Fintel\.fintel-v6\live\bronze\stock
+BRONZE NEWS: C:\Users\2000209446\Downloads\Fintel\.fintel-v6\live\bronze\news
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>dir /a /s .fintel-v6\repair-backup\bronze_recovery_20261206
+ Volume in drive C has no label.
+ Volume Serial Number is 56F3-EAA1
+
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\repair-backup\bronze_recovery_20261206
+
+06-12-2026  20:57    <DIR>          .
+06-12-2026  20:57    <DIR>          ..
+06-12-2026  20:42    <DIR>          checkpoint_news_old
+06-12-2026  19:31    <DIR>          checkpoint_stock_old
+06-12-2026  19:31    <DIR>          news_old
+06-12-2026  19:31    <DIR>          stock_old
+               0 File(s)              0 bytes
+
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\repair-backup\bronze_recovery_20261206\checkpoint_news_old
+
+06-12-2026  20:42    <DIR>          .
+06-12-2026  20:57    <DIR>          ..
+06-12-2026  20:42                12 .metadata.crc
+06-12-2026  20:42    <DIR>          commits
+06-12-2026  20:42                45 metadata
+06-12-2026  20:42    <DIR>          offsets
+06-12-2026  20:42    <DIR>          sources
+               2 File(s)             57 bytes
+
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\repair-backup\bronze_recovery_20261206\checkpoint_news_old\commits
+
+06-12-2026  20:42    <DIR>          .
+06-12-2026  20:42    <DIR>          ..
+               0 File(s)              0 bytes
+
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\repair-backup\bronze_recovery_20261206\checkpoint_news_old\offsets
+
+06-12-2026  20:42    <DIR>          .
+06-12-2026  20:42    <DIR>          ..
+               0 File(s)              0 bytes
+
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\repair-backup\bronze_recovery_20261206\checkpoint_news_old\sources
+
+06-12-2026  20:42    <DIR>          .
+06-12-2026  20:42    <DIR>          ..
+06-12-2026  20:42    <DIR>          0
+               0 File(s)              0 bytes
+
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\repair-backup\bronze_recovery_20261206\checkpoint_news_old\sources\0
+
+06-12-2026  20:42    <DIR>          .
+06-12-2026  20:42    <DIR>          ..
+               0 File(s)              0 bytes
+
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\repair-backup\bronze_recovery_20261206\checkpoint_stock_old
+
+06-12-2026  19:31    <DIR>          .
+06-12-2026  20:57    <DIR>          ..
+06-12-2026  19:31                12 .metadata.crc
+06-12-2026  19:31    <DIR>          commits
+06-12-2026  19:31                45 metadata
+06-12-2026  19:31    <DIR>          offsets
+06-12-2026  19:31    <DIR>          sources
+               2 File(s)             57 bytes
+
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\repair-backup\bronze_recovery_20261206\checkpoint_stock_old\commits
+
+06-12-2026  19:31    <DIR>          .
+06-12-2026  19:31    <DIR>          ..
+               0 File(s)              0 bytes
+
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\repair-backup\bronze_recovery_20261206\checkpoint_stock_old\offsets
+
+06-12-2026  19:31    <DIR>          .
+06-12-2026  19:31    <DIR>          ..
+06-12-2026  19:31                16 .0.crc
+06-12-2026  19:31               681 0
+               2 File(s)            697 bytes
+
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\repair-backup\bronze_recovery_20261206\checkpoint_stock_old\sources
+
+06-12-2026  19:31    <DIR>          .
+06-12-2026  19:31    <DIR>          ..
+06-12-2026  19:31    <DIR>          0
+               0 File(s)              0 bytes
+
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\repair-backup\bronze_recovery_20261206\checkpoint_stock_old\sources\0
+
+06-12-2026  19:31    <DIR>          .
+06-12-2026  19:31    <DIR>          ..
+06-12-2026  19:31                12 .0.crc
+06-12-2026  19:31                40 0
+               2 File(s)             52 bytes
+
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\repair-backup\bronze_recovery_20261206\news_old
+
+06-12-2026  19:31    <DIR>          .
+06-12-2026  20:57    <DIR>          ..
+06-12-2026  19:31                16 .part-00000-bbaaeeed-3ccf-49a1-a9d7-1b5d2ed967f4-c000.snappy.parquet.crc
+06-12-2026  19:31               872 part-00000-bbaaeeed-3ccf-49a1-a9d7-1b5d2ed967f4-c000.snappy.parquet
+06-12-2026  19:31    <DIR>          _delta_log
+               2 File(s)            888 bytes
+
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\repair-backup\bronze_recovery_20261206\news_old\_delta_log
+
+06-12-2026  19:31    <DIR>          .
+06-12-2026  19:31    <DIR>          ..
+06-12-2026  19:31    <DIR>          _commits
+               0 File(s)              0 bytes
+
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\repair-backup\bronze_recovery_20261206\news_old\_delta_log\_commits
+
+06-12-2026  19:31    <DIR>          .
+06-12-2026  19:31    <DIR>          ..
+               0 File(s)              0 bytes
+
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\repair-backup\bronze_recovery_20261206\stock_old
+
+06-12-2026  19:31    <DIR>          .
+06-12-2026  20:57    <DIR>          ..
+06-12-2026  19:31                16 .part-00000-22022bae-7343-40de-a6d1-97b3e5538872-c000.snappy.parquet.crc
+06-12-2026  19:30                16 .part-00000-d650131c-c1e2-4056-bd25-de9042a51654-c000.snappy.parquet.crc
+06-12-2026  19:31               872 part-00000-22022bae-7343-40de-a6d1-97b3e5538872-c000.snappy.parquet
+06-12-2026  19:30               872 part-00000-d650131c-c1e2-4056-bd25-de9042a51654-c000.snappy.parquet
+06-12-2026  19:29    <DIR>          _delta_log
+               4 File(s)          1,776 bytes
+
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\repair-backup\bronze_recovery_20261206\stock_old\_delta_log
+
+06-12-2026  19:29    <DIR>          .
+06-12-2026  19:31    <DIR>          ..
+06-12-2026  19:29    <DIR>          _commits
+               0 File(s)              0 bytes
+
+ Directory of C:\Users\2000209446\Downloads\Fintel\.fintel-v6\repair-backup\bronze_recovery_20261206\stock_old\_delta_log\_commits
+
+06-12-2026  19:29    <DIR>          .
+06-12-2026  19:29    <DIR>          ..
+               0 File(s)              0 bytes
+
+     Total Files Listed:
+              14 File(s)          3,527 bytes
+              50 Dir(s)  220,202,385,408 bytes free
 
 (.venv-v6) C:\Users\2000209446\Downloads\Fintel>
