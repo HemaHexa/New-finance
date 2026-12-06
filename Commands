@@ -1,126 +1,13 @@
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>set PYSPARK_PYTHON=%CD%\.venv-v6\Scripts\python.exe
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>set PYSPARK_DRIVER_PYTHON=%CD%\.venv-v6\Scripts\python.exe
+
 (.venv-v6) C:\Users\2000209446\Downloads\Fintel>set HADOOP_HOME=C:\hadoop    
 
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>set hadoop.home.dir=C:\hadoop
-
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>set PATH=C:\hadoop\bin;%PATH%
-
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>powershell -ExecutionPolicy Bypass -File scripts\start-v6.ps1
-2026-12-06T19:28:46.206+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=bootstrap-0 host=127.0.0.1:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: connecting to 127.0.0.1:9092 [('127.0.0.1', 9092) IPv4]
-2026-12-06T19:28:46.214+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=bootstrap-0 host=127.0.0.1:9092 <checking_api_versions_recv> [IPv4 ('127.0.0.1', 9092)]>: Broker version identified as 2.6
-2026-12-06T19:28:46.214+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Connection complete.
-2026-12-06T19:28:46.238+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
-2026-12-06T19:28:46.243+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
-2026-12-06T19:28:46.243+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Closing connection. 
-2026-12-06T19:28:46.254+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
-2026-12-06T19:28:46.982+05:30 INFO __main__ START engine pid=42656
-2026-12-06T19:28:47.051+05:30 INFO __main__ START news pid=37700
-2026-12-06T19:28:47.131+05:30 INFO __main__ START stock pid=45252
-2026-12-06T19:28:47.227+05:30 INFO __main__ START dashboard pid=34156
-2026-12-06T19:28:51.185+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: connecting to 127.0.0.1:9092 [('127.0.0.1', 9092) IPv4]
-2026-12-06T19:28:51.196+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <checking_api_versions_recv> [IPv4 ('127.0.0.1', 9092)]>: Broker version identified as 2.6
-2026-12-06T19:28:51.196+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Connection complete.
-2026-12-06T19:28:51.396+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: connecting to 127.0.0.1:9092 [('127.0.0.1', 9092) IPv4]
-2026-12-06T19:28:51.406+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <checking_api_versions_recv> [IPv4 ('127.0.0.1', 9092)]>: Broker version identified as 2.6
-2026-12-06T19:28:51.409+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Connection complete.
-2026-12-06T19:28:51.930+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
-2026-12-06T19:28:51.931+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
-2026-12-06T19:28:51.931+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Closing connection. 
-2026-12-06T19:28:54.286+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796565534257 input=7 output=7 duration=2392.5ms {} ==========
-2026-12-06 19:28:54.332 Uvicorn server started on 127.0.0.1:8501
-
-  You can now view your Streamlit app in your browser.
-
-  URL: http://127.0.0.1:8501
-
-2026-12-06T19:28:55.182+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796565535175 input=17 output=17 duration=3317.9ms {} ==========
-2026-12-06T19:28:55.542+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796565535522 input=2 output=2 duration=3664.3ms {} ==========
-2026-12-06T19:28:56.229+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=0 input=3 output=3 duration=5025.5ms {'pending': 0} ==========
-2026-12-06T19:28:56.449+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=0 input=0 output=0 duration=5034.4ms {'pending': 0} ==========
-2026-12-06T19:28:56.473+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796565536450 input=3 output=3 duration=4593.7ms {} ==========
-2026-12-06T19:28:56.992+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796565536974 input=6 output=6 duration=2688.2ms {} ==========
-2026-12-06T19:28:57.965+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796565537959 input=1 output=1 duration=2416.6ms {} ==========
-2026-12-06T19:28:58.468+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796565538451 input=10 output=10 duration=2907.8ms {} ==========
-2026-12-06T19:28:59.568+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796565539561 input=10 output=10 duration=2569.9ms {} ==========
-2026-12-06T19:28:59.976+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796565539953 input=7 output=7 duration=2960.2ms {} ==========
-2026-12-06T19:29:00.976+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796565540970 input=10 output=10 duration=2498.1ms {} ==========
-2026-12-06T19:29:01.318+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=1 input=1 output=1 duration=5044.7ms {'pending': 0} ==========
-2026-12-06T19:29:01.492+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=1 input=0 output=0 duration=5004.3ms {'pending': 0} ==========
-2026-12-06T19:29:01.701+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796565541674 input=27 output=27 duration=3203.9ms {} ==========
-2026-12-06T19:29:02.829+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796565542822 input=1 output=1 duration=2845.7ms {} ==========
-2026-12-06T19:29:03.220+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796565543196 input=17 output=17 duration=3219.0ms {} ==========
-2026-12-06T19:29:06.372+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=2 input=1 output=1 duration=5043.5ms {'pending': 0} ==========
-2026-12-06T19:29:06.520+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=2 input=0 output=0 duration=5000.9ms {'pending': 0} ==========
-:: loading settings :: url = jar:file:/C:/Users/2000209446/Downloads/Fintel/.venv-v6/Lib/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
-Ivy Default Cache set to: C:\Users\2000209446\.ivy2\cache
-The jars for the packages stored in: C:\Users\2000209446\.ivy2\jars
-io.delta#delta-spark_2.12 added as a dependency
-org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
-:: resolving dependencies :: org.apache.spark#spark-submit-parent-ac6db4d9-7fe1-4b7e-8e20-491c8b950064;1.0
-        confs: [default]
-        found io.delta#delta-spark_2.12;3.3.2 in central
-        found io.delta#delta-storage;3.3.2 in central
-        found org.antlr#antlr4-runtime;4.9.3 in central
-        found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.3 in central
-        found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.3 in central
-        found org.apache.kafka#kafka-clients;3.4.1 in central
-        found org.lz4#lz4-java;1.8.0 in central
-        found org.xerial.snappy#snappy-java;1.1.10.5 in central
-        found org.slf4j#slf4j-api;2.0.7 in central
-        found org.apache.hadoop#hadoop-client-runtime;3.3.4 in central
-        found org.apache.hadoop#hadoop-client-api;3.3.4 in central
-        found commons-logging#commons-logging;1.1.3 in central
-        found com.google.code.findbugs#jsr305;3.0.0 in central
-        found org.apache.commons#commons-pool2;2.11.1 in central
-:: resolution report :: resolve 1704ms :: artifacts dl 88ms
-        :: modules in use:
-        com.google.code.findbugs#jsr305;3.0.0 from central in [default]
-        commons-logging#commons-logging;1.1.3 from central in [default]
-        io.delta#delta-spark_2.12;3.3.2 from central in [default]
-        io.delta#delta-storage;3.3.2 from central in [default]
-        org.antlr#antlr4-runtime;4.9.3 from central in [default]
-        org.apache.commons#commons-pool2;2.11.1 from central in [default]
-        org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
-        org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
-        org.apache.kafka#kafka-clients;3.4.1 from central in [default]
-        org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.3 from central in [default]
-        org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.3 from central in [default]
-        org.lz4#lz4-java;1.8.0 from central in [default]
-        org.slf4j#slf4j-api;2.0.7 from central in [default]
-        org.xerial.snappy#snappy-java;1.1.10.5 from central in [default]
-        ---------------------------------------------------------------------
-        |                  |            modules            ||   artifacts   |
-        |       conf       | number| search|dwnlded|evicted|| number|dwnlded|
-        ---------------------------------------------------------------------
-        |      default     |   14  |   0   |   0   |   0   ||   14  |   0   |
-        ---------------------------------------------------------------------
-:: retrieving :: org.apache.spark#spark-submit-parent-ac6db4d9-7fe1-4b7e-8e20-491c8b950064
-        confs: [default]
-        0 artifacts copied, 14 already retrieved (0kB/46ms)
-2026-12-06T19:29:11.416+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=3 input=0 output=0 duration=5035.5ms {'pending': 0} ==========
-2026-12-06T19:29:11.608+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=3 input=0 output=0 duration=5050.3ms {'pending': 0} ==========
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>python -c "from pyspark.sql import SparkSession; s=SparkSession.builder.master('local[1]').appName('worker-test').getOrCreate(); print('WORKER RESULT:',s.sparkContext.parallelize([1,2,3],1).map(lambda x:x+1).collect()); s.stop()"
 Setting default log level to "WARN".
 To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
-2026-12-06T19:29:16.445+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=4 input=1 output=1 duration=5021.6ms {'pending': 0} ==========
-2026-12-06T19:29:16.669+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=4 input=0 output=0 duration=5034.0ms {'pending': 0} ==========
-2026-12-06T19:29:21.466+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=5 input=0 output=0 duration=4998.7ms {'pending': 0} ==========
-2026-12-06T19:29:21.728+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=5 input=0 output=0 duration=5028.9ms {'pending': 0} ==========
-2026-12-06T19:29:26.492+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=6 input=1 output=1 duration=5022.8ms {'pending': 0} ==========
-2026-12-06T19:29:26.822+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=6 input=0 output=0 duration=5070.8ms {'pending': 0} ==========
-2026-12-06T19:29:31.548+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=7 input=0 output=0 duration=5045.8ms {'pending': 0} ==========
-2026-12-06T19:29:31.895+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=7 input=0 output=0 duration=5050.5ms {'pending': 0} ==========
-2026-12-06T19:29:36.560+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=8 input=1 output=1 duration=5006.9ms {'pending': 0} ==========
-2026-12-06T19:29:36.970+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=8 input=0 output=0 duration=5058.5ms {'pending': 0} ==========
-2026-12-06T19:29:41.608+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=9 input=0 output=0 duration=5041.7ms {'pending': 0} ==========
-2026-12-06T19:29:42.006+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=9 input=0 output=0 duration=5014.4ms {'pending': 0} ==========
-2026-12-06T19:29:46.420+05:30 INFO py4j.java_gateway Callback Server Starting
-2026-12-06T19:29:46.420+05:30 INFO py4j.java_gateway Socket listening on ('127.0.0.1', 62002)
-2026-12-06T19:29:46.665+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=10 input=1 output=1 duration=4991.1ms {'pending': 0} ==========
-2026-12-06T19:29:47.074+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=10 input=0 output=0 duration=5058.2ms {'pending': 0} ==========
-2026-12-06T19:29:51.742+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=11 input=0 output=0 duration=5053.7ms {'pending': 0} ==========
-2026-12-06T19:29:52.133+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=11 input=0 output=0 duration=5035.9ms {'pending': 0} ==========
-2026-12-06T19:29:56.800+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=12 input=1 output=1 duration=5054.2ms {'pending': 0} ==========
-2026-12-06T19:29:57.182+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=12 input=0 output=0 duration=5025.8ms {'pending': 0} ==========
-26/12/06 19:30:00 ERROR Utils: Aborting task
+26/12/06 19:38:12 ERROR Executor: Exception in task 0.0 in stage 0.0 (TID 0)/ 1]
 org.apache.spark.SparkException: Python worker exited unexpectedly (crashed)
         at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:612)
         at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:594)
@@ -129,17 +16,24 @@ org.apache.spark.SparkException: Python worker exited unexpectedly (crashed)
         at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:766)
         at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:525)
         at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
-        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:491)
-        at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
-        at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
-        at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
-        at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
-        at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
-        at org.apache.spark.sql.execution.datasources.FileFormatDataWriter.writeWithIterator(FileFormatDataWriter.scala:91)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeTask$1(DeltaFileFormatWriter.scala:450)
-        at org.apache.spark.util.Utils$.tryWithSafeFinallyAndFailureCallbacks(Utils.scala:1397)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:457)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeWrite$3(DeltaFileFormatWriter.scala:279)
+        at scala.collection.Iterator.foreach(Iterator.scala:943)
+        at scala.collection.Iterator.foreach$(Iterator.scala:943)
+        at org.apache.spark.InterruptibleIterator.foreach(InterruptibleIterator.scala:28)
+        at scala.collection.generic.Growable.$plus$plus$eq(Growable.scala:62)
+        at scala.collection.generic.Growable.$plus$plus$eq$(Growable.scala:53)
+        at scala.collection.mutable.ArrayBuffer.$plus$plus$eq(ArrayBuffer.scala:105)
+        at scala.collection.mutable.ArrayBuffer.$plus$plus$eq(ArrayBuffer.scala:49)
+        at scala.collection.TraversableOnce.to(TraversableOnce.scala:366)
+        at scala.collection.TraversableOnce.to$(TraversableOnce.scala:364)
+        at org.apache.spark.InterruptibleIterator.to(InterruptibleIterator.scala:28)
+        at scala.collection.TraversableOnce.toBuffer(TraversableOnce.scala:358)
+        at scala.collection.TraversableOnce.toBuffer$(TraversableOnce.scala:358)
+        at org.apache.spark.InterruptibleIterator.toBuffer(InterruptibleIterator.scala:28)
+        at scala.collection.TraversableOnce.toArray(TraversableOnce.scala:345)
+        at scala.collection.TraversableOnce.toArray$(TraversableOnce.scala:339)
+        at org.apache.spark.InterruptibleIterator.toArray(InterruptibleIterator.scala:28)
+        at org.apache.spark.rdd.RDD.$anonfun$collect$2(RDD.scala:1049)
+        at org.apache.spark.SparkContext.$anonfun$runJob$5(SparkContext.scala:2433)
         at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
         at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
         at org.apache.spark.scheduler.Task.run(Task.scala:141)
@@ -154,25 +48,8 @@ org.apache.spark.SparkException: Python worker exited unexpectedly (crashed)
 Caused by: java.io.EOFException
         at java.base/java.io.DataInputStream.readInt(DataInputStream.java:386)
         at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:774)
-        ... 25 more
-26/12/06 19:30:00 ERROR DeltaFileFormatWriter: Job job_202612061929531320505850660494357_0000 aborted.
-26/12/06 19:30:01 ERROR Executor: Exception in task 0.0 in stage 0.0 (TID 0)
-org.apache.spark.SparkException: [TASK_WRITE_FAILED] Task failed while writing rows to file:/C:/Users/2000209446/Downloads/Fintel/.fintel-v6/live/bronze/stock.
-        at org.apache.spark.sql.errors.QueryExecutionErrors$.taskFailedWhileWritingRowsError(QueryExecutionErrors.scala:775)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:467)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeWrite$3(DeltaFileFormatWriter.scala:279)
-        at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
-        at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
-        at org.apache.spark.scheduler.Task.run(Task.scala:141)
-        at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
-        at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
-        at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
-        at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
-        at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed)
+        ... 32 more
+26/12/06 19:38:13 WARN TaskSetManager: Lost task 0.0 in stage 0.0 (TID 0) (LTCH-5CD141CTBV executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed)
         at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:612)
         at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:594)
         at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:38)
@@ -180,25 +57,24 @@ Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (c
         at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:766)
         at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:525)
         at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
-        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:491)
-        at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
-        at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
-        at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
-        at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
-        at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
-        at org.apache.spark.sql.execution.datasources.FileFormatDataWriter.writeWithIterator(FileFormatDataWriter.scala:91)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeTask$1(DeltaFileFormatWriter.scala:450)
-        at org.apache.spark.util.Utils$.tryWithSafeFinallyAndFailureCallbacks(Utils.scala:1397)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:457)
-        ... 12 more
-Caused by: java.io.EOFException
-        at java.base/java.io.DataInputStream.readInt(DataInputStream.java:386)
-        at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:774)
-        ... 25 more
-26/12/06 19:30:01 WARN TaskSetManager: Lost task 0.0 in stage 0.0 (TID 0) (127.0.0.1 executor driver): org.apache.spark.SparkException: [TASK_WRITE_FAILED] Task failed while writing rows to file:/C:/Users/2000209446/Downloads/Fintel/.fintel-v6/live/bronze/stock.
-        at org.apache.spark.sql.errors.QueryExecutionErrors$.taskFailedWhileWritingRowsError(QueryExecutionErrors.scala:775)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:467)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeWrite$3(DeltaFileFormatWriter.scala:279)
+        at scala.collection.Iterator.foreach(Iterator.scala:943)
+        at scala.collection.Iterator.foreach$(Iterator.scala:943)
+        at org.apache.spark.InterruptibleIterator.foreach(InterruptibleIterator.scala:28)
+        at scala.collection.generic.Growable.$plus$plus$eq(Growable.scala:62)
+        at scala.collection.generic.Growable.$plus$plus$eq$(Growable.scala:53)
+        at scala.collection.mutable.ArrayBuffer.$plus$plus$eq(ArrayBuffer.scala:105)
+        at scala.collection.mutable.ArrayBuffer.$plus$plus$eq(ArrayBuffer.scala:49)
+        at scala.collection.TraversableOnce.to(TraversableOnce.scala:366)
+        at scala.collection.TraversableOnce.to$(TraversableOnce.scala:364)
+        at org.apache.spark.InterruptibleIterator.to(InterruptibleIterator.scala:28)
+        at scala.collection.TraversableOnce.toBuffer(TraversableOnce.scala:358)
+        at scala.collection.TraversableOnce.toBuffer$(TraversableOnce.scala:358)
+        at org.apache.spark.InterruptibleIterator.toBuffer(InterruptibleIterator.scala:28)
+        at scala.collection.TraversableOnce.toArray(TraversableOnce.scala:345)
+        at scala.collection.TraversableOnce.toArray$(TraversableOnce.scala:339)
+        at org.apache.spark.InterruptibleIterator.toArray(InterruptibleIterator.scala:28)
+        at org.apache.spark.rdd.RDD.$anonfun$collect$2(RDD.scala:1049)
+        at org.apache.spark.SparkContext.$anonfun$runJob$5(SparkContext.scala:2433)
         at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
         at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
         at org.apache.spark.scheduler.Task.run(Task.scala:141)
@@ -210,238 +86,17 @@ Caused by: java.io.EOFException
         at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
         at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
         at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed)
-        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:612)
-        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:594)
-        at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:38)
-        at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:789)
-        at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:766)
-        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:525)
-        at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
-        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:491)
-        at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
-        at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
-        at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
-        at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
-        at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
-        at org.apache.spark.sql.execution.datasources.FileFormatDataWriter.writeWithIterator(FileFormatDataWriter.scala:91)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeTask$1(DeltaFileFormatWriter.scala:450)
-        at org.apache.spark.util.Utils$.tryWithSafeFinallyAndFailureCallbacks(Utils.scala:1397)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:457)
-        ... 12 more
 Caused by: java.io.EOFException
         at java.base/java.io.DataInputStream.readInt(DataInputStream.java:386)
         at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:774)
-        ... 25 more
+        ... 32 more
 
-26/12/06 19:30:01 ERROR TaskSetManager: Task 0 in stage 0.0 failed 1 times; aborting job
-26/12/06 19:30:01 ERROR DeltaFileFormatWriter: Aborting job d68343e8-e54d-4c98-8a84-7727d20a133c
-org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 0.0 failed 1 times, most recent failure: Lost task 0.0 in stage 0.0 (TID 0) (127.0.0.1 executor driver): org.apache.spark.SparkException: [TASK_WRITE_FAILED] Task failed while writing rows to file:/C:/Users/2000209446/Downloads/Fintel/.fintel-v6/live/bronze/stock.
-        at org.apache.spark.sql.errors.QueryExecutionErrors$.taskFailedWhileWritingRowsError(QueryExecutionErrors.scala:775)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:467)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeWrite$3(DeltaFileFormatWriter.scala:279)
-        at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
-        at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
-        at org.apache.spark.scheduler.Task.run(Task.scala:141)
-        at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
-        at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
-        at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
-        at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
-        at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed)
-        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:612)
-        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:594)
-        at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:38)
-        at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:789)
-        at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:766)
-        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:525)
-        at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
-        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:491)
-        at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
-        at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
-        at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
-        at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
-        at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
-        at org.apache.spark.sql.execution.datasources.FileFormatDataWriter.writeWithIterator(FileFormatDataWriter.scala:91)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeTask$1(DeltaFileFormatWriter.scala:450)
-        at org.apache.spark.util.Utils$.tryWithSafeFinallyAndFailureCallbacks(Utils.scala:1397)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:457)
-        ... 12 more
-Caused by: java.io.EOFException
-        at java.base/java.io.DataInputStream.readInt(DataInputStream.java:386)
-        at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:774)
-        ... 25 more
-
-Driver stacktrace:
-        at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2856)
-        at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2792)
-        at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2791)
-        at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62)
-        at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55)
-        at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49)
-        at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2791)
-        at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1247)
-        at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1247)
-        at scala.Option.foreach(Option.scala:407)
-        at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1247)
-        at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3060)
-        at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2994)
-        at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2983)
-        at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:49)
-        at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:989)
-        at org.apache.spark.SparkContext.runJob(SparkContext.scala:2393)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeWrite$1(DeltaFileFormatWriter.scala:267)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.writeAndCommit(DeltaFileFormatWriter.scala:300)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeWrite(DeltaFileFormatWriter.scala:236)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.write(DeltaFileFormatWriter.scala:216)
-        at org.apache.spark.sql.delta.files.TransactionalWrite.$anonfun$writeFiles$2(TransactionalWrite.scala:456)
-        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-        at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
-        at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
-        at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
-        at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
-        at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
-        at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:414)
-        at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:372)
-        at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:165)
-        at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:247)
-        at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:243)
-        at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:165)
-        at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:236)
-        at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:233)
-        at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:165)
-        at org.apache.spark.sql.delta.commands.WriteIntoDelta.writeFiles(WriteIntoDelta.scala:377)
-        at org.apache.spark.sql.delta.commands.WriteIntoDelta.writeAndReturnCommitData(WriteIntoDelta.scala:340)
-        at org.apache.spark.sql.delta.commands.WriteIntoDelta.$anonfun$run$1(WriteIntoDelta.scala:108)
-        at org.apache.spark.sql.delta.DeltaLog.withNewTransaction(DeltaLog.scala:241)
-        at org.apache.spark.sql.delta.commands.WriteIntoDelta.run(WriteIntoDelta.scala:103)
-        at org.apache.spark.sql.delta.sources.DeltaDataSource.createRelation(DeltaDataSource.scala:206)
-        at org.apache.spark.sql.execution.datasources.SaveIntoDataSourceCommand.run(SaveIntoDataSourceCommand.scala:48)
-        at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult$lzycompute(commands.scala:75)
-        at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult(commands.scala:73)
-        at org.apache.spark.sql.execution.command.ExecutedCommandExec.executeCollect(commands.scala:84)
-        at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.$anonfun$applyOrElse$1(QueryExecution.scala:107)
-        at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
-        at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
-        at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
-        at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
-        at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
-        at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.applyOrElse(QueryExecution.scala:107)
-        at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.applyOrElse(QueryExecution.scala:98)
-        at org.apache.spark.sql.catalyst.trees.TreeNode.$anonfun$transformDownWithPruning$1(TreeNode.scala:461)
-        at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:76)
-        at org.apache.spark.sql.catalyst.trees.TreeNode.transformDownWithPruning(TreeNode.scala:461)
-        at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.org$apache$spark$sql$catalyst$plans$logical$AnalysisHelper$$super$transformDownWithPruning(LogicalPlan.scala:32)
-        at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning(AnalysisHelper.scala:267)
-        at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning$(AnalysisHelper.scala:263)
-        at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:32)
-        at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:32)
-        at org.apache.spark.sql.catalyst.trees.TreeNode.transformDown(TreeNode.scala:437)
-        at org.apache.spark.sql.execution.QueryExecution.eagerlyExecuteCommands(QueryExecution.scala:98)
-        at org.apache.spark.sql.execution.QueryExecution.commandExecuted$lzycompute(QueryExecution.scala:85)
-        at org.apache.spark.sql.execution.QueryExecution.commandExecuted(QueryExecution.scala:83)
-        at org.apache.spark.sql.execution.QueryExecution.assertCommandExecuted(QueryExecution.scala:142)
-        at org.apache.spark.sql.DataFrameWriter.runCommand(DataFrameWriter.scala:869)
-        at org.apache.spark.sql.DataFrameWriter.saveToV1Source(DataFrameWriter.scala:391)
-        at org.apache.spark.sql.DataFrameWriter.saveInternal(DataFrameWriter.scala:358)
-        at org.apache.spark.sql.DataFrameWriter.save(DataFrameWriter.scala:243)
-        at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-        at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
-        at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-        at java.base/java.lang.reflect.Method.invoke(Method.java:569)
-        at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
-        at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
-        at py4j.Gateway.invoke(Gateway.java:282)
-        at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
-        at py4j.commands.CallCommand.execute(CallCommand.java:79)
-        at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
-        at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: org.apache.spark.SparkException: [TASK_WRITE_FAILED] Task failed while writing rows to file:/C:/Users/2000209446/Downloads/Fintel/.fintel-v6/live/bronze/stock.
-        at org.apache.spark.sql.errors.QueryExecutionErrors$.taskFailedWhileWritingRowsError(QueryExecutionErrors.scala:775)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:467)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeWrite$3(DeltaFileFormatWriter.scala:279)
-        at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
-        at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
-        at org.apache.spark.scheduler.Task.run(Task.scala:141)
-        at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
-        at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
-        at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
-        at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
-        at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        ... 1 more
-Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed)
-        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:612)
-        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:594)
-        at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:38)
-        at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:789)
-        at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:766)
-        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:525)
-        at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
-        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:491)
-        at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
-        at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
-        at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
-        at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
-        at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
-        at org.apache.spark.sql.execution.datasources.FileFormatDataWriter.writeWithIterator(FileFormatDataWriter.scala:91)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeTask$1(DeltaFileFormatWriter.scala:450)
-        at org.apache.spark.util.Utils$.tryWithSafeFinallyAndFailureCallbacks(Utils.scala:1397)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:457)
-        ... 12 more
-Caused by: java.io.EOFException
-        at java.base/java.io.DataInputStream.readInt(DataInputStream.java:386)
-        at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:774)
-        ... 25 more
-26/12/06 19:30:01 WARN SparkEnv: Exception while deleting Spark temp dir: C:\Users\2000209446\AppData\Local\Temp\spark-20e03743-ae5d-47ee-9cff-a59021ff3c6b\userFiles-45f13c16-4276-489a-9907-0472154e7d69
-java.io.IOException: Failed to delete: C:\Users\2000209446\AppData\Local\Temp\spark-20e03743-ae5d-47ee-9cff-a59021ff3c6b\userFiles-45f13c16-4276-489a-9907-0472154e7d69\org.xerial.snappy_snappy-java-1.1.10.5.jar
-        at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:147)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:130)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:90)
-        at org.apache.spark.util.SparkFileUtils.deleteRecursively(SparkFileUtils.scala:121)
-        at org.apache.spark.util.SparkFileUtils.deleteRecursively$(SparkFileUtils.scala:120)
-        at org.apache.spark.util.Utils$.deleteRecursively(Utils.scala:1126)
-        at org.apache.spark.SparkEnv.stop(SparkEnv.scala:108)
-        at org.apache.spark.SparkContext.$anonfun$stop$25(SparkContext.scala:2305)
-        at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
-        at org.apache.spark.SparkContext.stop(SparkContext.scala:2305)
-        at org.apache.spark.SparkContext.stop(SparkContext.scala:2211)
-        at org.apache.spark.api.java.JavaSparkContext.stop(JavaSparkContext.scala:550)
-        at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-        at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
-        at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-        at java.base/java.lang.reflect.Method.invoke(Method.java:569)
-        at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
-        at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
-        at py4j.Gateway.invoke(Gateway.java:282)
-        at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
-        at py4j.commands.CallCommand.execute(CallCommand.java:79)
-        at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
-        at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-2026-12-06T19:30:01.814+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=13 input=0 output=0 duration=5005.9ms {'pending': 0} ==========
+26/12/06 19:38:13 ERROR TaskSetManager: Task 0 in stage 0.0 failed 1 times; aborting job
 Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "C:\Users\2000209446\Downloads\Fintel\fintel_v6\engine.py", line 30, in <module>
-    if __name__=='__main__': main()
-                             ^^^^^^
-  File "C:\Users\2000209446\Downloads\Fintel\fintel_v6\engine.py", line 15, in main
-    queries.extend([bronze.start(s,'stock'),bronze.start(s,'news')])
-                    ^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Downloads\Fintel\fintel_v6\bronze\job.py", line 14, in start
-    ensure(spark,path,raw.schema)
-  File "C:\Users\2000209446\Downloads\Fintel\fintel_v6\common\spark.py", line 23, in ensure
-    s.createDataFrame([],schema).write.format('delta').mode('errorifexists').save(str(path))
-  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\sql\readwriter.py", line 1463, in save
-    self._jwrite.save(path)
+  File "<string>", line 1, in <module>
+  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\rdd.py", line 1833, in collect
+    sock_info = self.ctx._jvm.PythonRDD.collectAndServe(self._jrdd.rdd())
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\py4j\java_gateway.py", line 1322, in __call__
     return_value = get_return_value(
                    ^^^^^^^^^^^^^^^^^
@@ -450,11 +105,33 @@ Traceback (most recent call last):
            ^^^^^^^^^^^
   File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\py4j\protocol.py", line 326, in get_return_value
     raise Py4JJavaError(
-py4j.protocol.Py4JJavaError: An error occurred while calling o94.save.
-: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 0.0 failed 1 times, most recent failure: Lost task 0.0 in stage 0.0 (TID 0) (127.0.0.1 executor driver): org.apache.spark.SparkException: [TASK_WRITE_FAILED] Task failed while writing rows to file:/C:/Users/2000209446/Downloads/Fintel/.fintel-v6/live/bronze/stock.
-        at org.apache.spark.sql.errors.QueryExecutionErrors$.taskFailedWhileWritingRowsError(QueryExecutionErrors.scala:775)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:467)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeWrite$3(DeltaFileFormatWriter.scala:279)
+py4j.protocol.Py4JJavaError: An error occurred while calling z:org.apache.spark.api.python.PythonRDD.collectAndServe.
+: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 0.0 failed 1 times, most recent failure: Lost task 0.0 in stage 0.0 (TID 0) (LTCH-5CD141CTBV executor driver): org.apache.spark.SparkException: Python worker exited unexpectedly (crashed)
+        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:612)
+        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:594)
+        at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:38)
+        at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:789)
+        at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:766)
+        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:525)
+        at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+        at scala.collection.Iterator.foreach(Iterator.scala:943)
+        at scala.collection.Iterator.foreach$(Iterator.scala:943)
+        at org.apache.spark.InterruptibleIterator.foreach(InterruptibleIterator.scala:28)
+        at scala.collection.generic.Growable.$plus$plus$eq(Growable.scala:62)
+        at scala.collection.generic.Growable.$plus$plus$eq$(Growable.scala:53)
+        at scala.collection.mutable.ArrayBuffer.$plus$plus$eq(ArrayBuffer.scala:105)
+        at scala.collection.mutable.ArrayBuffer.$plus$plus$eq(ArrayBuffer.scala:49)
+        at scala.collection.TraversableOnce.to(TraversableOnce.scala:366)
+        at scala.collection.TraversableOnce.to$(TraversableOnce.scala:364)
+        at org.apache.spark.InterruptibleIterator.to(InterruptibleIterator.scala:28)
+        at scala.collection.TraversableOnce.toBuffer(TraversableOnce.scala:358)
+        at scala.collection.TraversableOnce.toBuffer$(TraversableOnce.scala:358)
+        at org.apache.spark.InterruptibleIterator.toBuffer(InterruptibleIterator.scala:28)
+        at scala.collection.TraversableOnce.toArray(TraversableOnce.scala:345)
+        at scala.collection.TraversableOnce.toArray$(TraversableOnce.scala:339)
+        at org.apache.spark.InterruptibleIterator.toArray(InterruptibleIterator.scala:28)
+        at org.apache.spark.rdd.RDD.$anonfun$collect$2(RDD.scala:1049)
+        at org.apache.spark.SparkContext.$anonfun$runJob$5(SparkContext.scala:2433)
         at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
         at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
         at org.apache.spark.scheduler.Task.run(Task.scala:141)
@@ -466,29 +143,10 @@ py4j.protocol.Py4JJavaError: An error occurred while calling o94.save.
         at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
         at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
         at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed)
-        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:612)
-        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:594)
-        at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:38)
-        at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:789)
-        at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:766)
-        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:525)
-        at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
-        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:491)
-        at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
-        at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
-        at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
-        at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
-        at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
-        at org.apache.spark.sql.execution.datasources.FileFormatDataWriter.writeWithIterator(FileFormatDataWriter.scala:91)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeTask$1(DeltaFileFormatWriter.scala:450)
-        at org.apache.spark.util.Utils$.tryWithSafeFinallyAndFailureCallbacks(Utils.scala:1397)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:457)
-        ... 12 more
 Caused by: java.io.EOFException
         at java.base/java.io.DataInputStream.readInt(DataInputStream.java:386)
         at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:774)
-        ... 25 more
+        ... 32 more
 
 Driver stacktrace:
         at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2856)
@@ -508,61 +166,16 @@ Driver stacktrace:
         at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:49)
         at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:989)
         at org.apache.spark.SparkContext.runJob(SparkContext.scala:2393)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeWrite$1(DeltaFileFormatWriter.scala:267)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.writeAndCommit(DeltaFileFormatWriter.scala:300)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeWrite(DeltaFileFormatWriter.scala:236)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.write(DeltaFileFormatWriter.scala:216)
-        at org.apache.spark.sql.delta.files.TransactionalWrite.$anonfun$writeFiles$2(TransactionalWrite.scala:456)
-        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-        at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
-        at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
-        at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
-        at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
-        at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
-        at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:414)
-        at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:372)
-        at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:165)
-        at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:247)
-        at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:243)
-        at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:165)
-        at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:236)
-        at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:233)
-        at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:165)
-        at org.apache.spark.sql.delta.commands.WriteIntoDelta.writeFiles(WriteIntoDelta.scala:377)
-        at org.apache.spark.sql.delta.commands.WriteIntoDelta.writeAndReturnCommitData(WriteIntoDelta.scala:340)
-        at org.apache.spark.sql.delta.commands.WriteIntoDelta.$anonfun$run$1(WriteIntoDelta.scala:108)
-        at org.apache.spark.sql.delta.DeltaLog.withNewTransaction(DeltaLog.scala:241)
-        at org.apache.spark.sql.delta.commands.WriteIntoDelta.run(WriteIntoDelta.scala:103)
-        at org.apache.spark.sql.delta.sources.DeltaDataSource.createRelation(DeltaDataSource.scala:206)
-        at org.apache.spark.sql.execution.datasources.SaveIntoDataSourceCommand.run(SaveIntoDataSourceCommand.scala:48)
-        at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult$lzycompute(commands.scala:75)
-        at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult(commands.scala:73)
-        at org.apache.spark.sql.execution.command.ExecutedCommandExec.executeCollect(commands.scala:84)
-        at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.$anonfun$applyOrElse$1(QueryExecution.scala:107)
-        at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
-        at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
-        at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
-        at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
-        at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
-        at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.applyOrElse(QueryExecution.scala:107)
-        at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.applyOrElse(QueryExecution.scala:98)
-        at org.apache.spark.sql.catalyst.trees.TreeNode.$anonfun$transformDownWithPruning$1(TreeNode.scala:461)
-        at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:76)
-        at org.apache.spark.sql.catalyst.trees.TreeNode.transformDownWithPruning(TreeNode.scala:461)
-        at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.org$apache$spark$sql$catalyst$plans$logical$AnalysisHelper$$super$transformDownWithPruning(LogicalPlan.scala:32)
-        at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning(AnalysisHelper.scala:267)
-        at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning$(AnalysisHelper.scala:263)
-        at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:32)
-        at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:32)
-        at org.apache.spark.sql.catalyst.trees.TreeNode.transformDown(TreeNode.scala:437)
-        at org.apache.spark.sql.execution.QueryExecution.eagerlyExecuteCommands(QueryExecution.scala:98)
-        at org.apache.spark.sql.execution.QueryExecution.commandExecuted$lzycompute(QueryExecution.scala:85)
-        at org.apache.spark.sql.execution.QueryExecution.commandExecuted(QueryExecution.scala:83)
-        at org.apache.spark.sql.execution.QueryExecution.assertCommandExecuted(QueryExecution.scala:142)
-        at org.apache.spark.sql.DataFrameWriter.runCommand(DataFrameWriter.scala:869)
-        at org.apache.spark.sql.DataFrameWriter.saveToV1Source(DataFrameWriter.scala:391)
-        at org.apache.spark.sql.DataFrameWriter.saveInternal(DataFrameWriter.scala:358)
-        at org.apache.spark.sql.DataFrameWriter.save(DataFrameWriter.scala:243)
+        at org.apache.spark.SparkContext.runJob(SparkContext.scala:2414)
+        at org.apache.spark.SparkContext.runJob(SparkContext.scala:2433)
+        at org.apache.spark.SparkContext.runJob(SparkContext.scala:2458)
+        at org.apache.spark.rdd.RDD.$anonfun$collect$1(RDD.scala:1049)
+        at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+        at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
+        at org.apache.spark.rdd.RDD.withScope(RDD.scala:410)
+        at org.apache.spark.rdd.RDD.collect(RDD.scala:1048)
+        at org.apache.spark.api.python.PythonRDD$.collectAndServe(PythonRDD.scala:195)
+        at org.apache.spark.api.python.PythonRDD.collectAndServe(PythonRDD.scala)
         at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
         at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
         at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
@@ -575,10 +188,32 @@ Driver stacktrace:
         at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
         at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
         at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: org.apache.spark.SparkException: [TASK_WRITE_FAILED] Task failed while writing rows to file:/C:/Users/2000209446/Downloads/Fintel/.fintel-v6/live/bronze/stock.
-        at org.apache.spark.sql.errors.QueryExecutionErrors$.taskFailedWhileWritingRowsError(QueryExecutionErrors.scala:775)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:467)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeWrite$3(DeltaFileFormatWriter.scala:279)
+Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed)
+        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:612)
+        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:594)
+        at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:38)
+        at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:789)
+        at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:766)
+        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:525)
+        at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
+        at scala.collection.Iterator.foreach(Iterator.scala:943)
+        at scala.collection.Iterator.foreach$(Iterator.scala:943)
+        at org.apache.spark.InterruptibleIterator.foreach(InterruptibleIterator.scala:28)
+        at scala.collection.generic.Growable.$plus$plus$eq(Growable.scala:62)
+        at scala.collection.generic.Growable.$plus$plus$eq$(Growable.scala:53)
+        at scala.collection.mutable.ArrayBuffer.$plus$plus$eq(ArrayBuffer.scala:105)
+        at scala.collection.mutable.ArrayBuffer.$plus$plus$eq(ArrayBuffer.scala:49)
+        at scala.collection.TraversableOnce.to(TraversableOnce.scala:366)
+        at scala.collection.TraversableOnce.to$(TraversableOnce.scala:364)
+        at org.apache.spark.InterruptibleIterator.to(InterruptibleIterator.scala:28)
+        at scala.collection.TraversableOnce.toBuffer(TraversableOnce.scala:358)
+        at scala.collection.TraversableOnce.toBuffer$(TraversableOnce.scala:358)
+        at org.apache.spark.InterruptibleIterator.toBuffer(InterruptibleIterator.scala:28)
+        at scala.collection.TraversableOnce.toArray(TraversableOnce.scala:345)
+        at scala.collection.TraversableOnce.toArray$(TraversableOnce.scala:339)
+        at org.apache.spark.InterruptibleIterator.toArray(InterruptibleIterator.scala:28)
+        at org.apache.spark.rdd.RDD.$anonfun$collect$2(RDD.scala:1049)
+        at org.apache.spark.SparkContext.$anonfun$runJob$5(SparkContext.scala:2433)
         at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
         at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
         at org.apache.spark.scheduler.Task.run(Task.scala:141)
@@ -590,175 +225,12 @@ Caused by: org.apache.spark.SparkException: [TASK_WRITE_FAILED] Task failed whil
         at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
         at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
         ... 1 more
-Caused by: org.apache.spark.SparkException: Python worker exited unexpectedly (crashed)
-        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:612)
-        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator$$anonfun$1.applyOrElse(PythonRunner.scala:594)
-        at scala.runtime.AbstractPartialFunction.apply(AbstractPartialFunction.scala:38)
-        at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:789)
-        at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:766)
-        at org.apache.spark.api.python.BasePythonRunner$ReaderIterator.hasNext(PythonRunner.scala:525)
-        at org.apache.spark.InterruptibleIterator.hasNext(InterruptibleIterator.scala:37)
-        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:491)
-        at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
-        at scala.collection.Iterator$$anon$10.hasNext(Iterator.scala:460)
-        at org.apache.spark.sql.catalyst.expressions.GeneratedClass$GeneratedIteratorForCodegenStage1.processNext(Unknown Source)
-        at org.apache.spark.sql.execution.BufferedRowIterator.hasNext(BufferedRowIterator.java:43)
-        at org.apache.spark.sql.execution.WholeStageCodegenEvaluatorFactory$WholeStageCodegenPartitionEvaluator$$anon$1.hasNext(WholeStageCodegenEvaluatorFactory.scala:43)
-        at org.apache.spark.sql.execution.datasources.FileFormatDataWriter.writeWithIterator(FileFormatDataWriter.scala:91)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeTask$1(DeltaFileFormatWriter.scala:450)
-        at org.apache.spark.util.Utils$.tryWithSafeFinallyAndFailureCallbacks(Utils.scala:1397)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:457)
-        ... 12 more
 Caused by: java.io.EOFException
         at java.base/java.io.DataInputStream.readInt(DataInputStream.java:386)
         at org.apache.spark.api.python.PythonRunner$$anon$3.read(PythonRunner.scala:774)
-        ... 25 more
+        ... 32 more
 
-2026-12-06T19:30:02.039+05:30 INFO py4j.clientserver Closing down clientserver connection
-2026-12-06T19:30:02.189+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=13 input=0 output=0 duration=4998.9ms {'pending': 0} ==========
-26/12/06 19:30:02 ERROR ShutdownHookManager: Exception while deleting Spark temp dir: C:\Users\2000209446\AppData\Local\Temp\spark-20e03743-ae5d-47ee-9cff-a59021ff3c6b
-java.io.IOException: Failed to delete: C:\Users\2000209446\AppData\Local\Temp\spark-20e03743-ae5d-47ee-9cff-a59021ff3c6b\userFiles-45f13c16-4276-489a-9907-0472154e7d69\org.xerial.snappy_snappy-java-1.1.10.5.jar
-        at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:147)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:130)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:130)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:90)
-        at org.apache.spark.util.SparkFileUtils.deleteRecursively(SparkFileUtils.scala:121)
-        at org.apache.spark.util.SparkFileUtils.deleteRecursively$(SparkFileUtils.scala:120)
-        at org.apache.spark.util.Utils$.deleteRecursively(Utils.scala:1126)
-        at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4(ShutdownHookManager.scala:65)
-        at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4$adapted(ShutdownHookManager.scala:62)
-        at scala.collection.IndexedSeqOptimized.foreach(IndexedSeqOptimized.scala:36)
-        at scala.collection.IndexedSeqOptimized.foreach$(IndexedSeqOptimized.scala:33)
-        at scala.collection.mutable.ArrayOps$ofRef.foreach(ArrayOps.scala:198)
-        at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$2(ShutdownHookManager.scala:62)
-        at org.apache.spark.util.SparkShutdownHook.run(ShutdownHookManager.scala:214)
-        at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$2(ShutdownHookManager.scala:188)
-        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-        at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1928)
-        at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$1(ShutdownHookManager.scala:188)
-        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-        at scala.util.Try$.apply(Try.scala:213)
-        at org.apache.spark.util.SparkShutdownHookManager.runAll(ShutdownHookManager.scala:188)
-        at org.apache.spark.util.SparkShutdownHookManager$$anon$2.run(ShutdownHookManager.scala:178)
-        at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
-        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-26/12/06 19:30:02 ERROR ShutdownHookManager: Exception while deleting Spark temp dir: C:\Users\2000209446\AppData\Local\Temp\spark-20e03743-ae5d-47ee-9cff-a59021ff3c6b\userFiles-45f13c16-4276-489a-9907-0472154e7d69
-java.io.IOException: Failed to delete: C:\Users\2000209446\AppData\Local\Temp\spark-20e03743-ae5d-47ee-9cff-a59021ff3c6b\userFiles-45f13c16-4276-489a-9907-0472154e7d69\org.xerial.snappy_snappy-java-1.1.10.5.jar
-        at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:147)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:130)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:90)
-        at org.apache.spark.util.SparkFileUtils.deleteRecursively(SparkFileUtils.scala:121)
-        at org.apache.spark.util.SparkFileUtils.deleteRecursively$(SparkFileUtils.scala:120)
-        at org.apache.spark.util.Utils$.deleteRecursively(Utils.scala:1126)
-        at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4(ShutdownHookManager.scala:65)
-        at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4$adapted(ShutdownHookManager.scala:62)
-        at scala.collection.IndexedSeqOptimized.foreach(IndexedSeqOptimized.scala:36)
-        at scala.collection.IndexedSeqOptimized.foreach$(IndexedSeqOptimized.scala:33)
-        at scala.collection.mutable.ArrayOps$ofRef.foreach(ArrayOps.scala:198)
-        at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$2(ShutdownHookManager.scala:62)
-        at org.apache.spark.util.SparkShutdownHook.run(ShutdownHookManager.scala:214)
-        at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$2(ShutdownHookManager.scala:188)
-        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-        at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1928)
-        at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$1(ShutdownHookManager.scala:188)
-        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-        at scala.util.Try$.apply(Try.scala:213)
-        at org.apache.spark.util.SparkShutdownHookManager.runAll(ShutdownHookManager.scala:188)
-        at org.apache.spark.util.SparkShutdownHookManager$$anon$2.run(ShutdownHookManager.scala:178)
-        at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
-        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-26/12/06 19:30:02 ERROR Utils: Uncaught exception in thread Executor task launch worker for task 1.0 in stage 0.0 (TID 1)
-java.lang.NullPointerException: Cannot invoke "org.apache.spark.SparkEnv.blockManager()" because the return value of "org.apache.spark.SparkEnv$.get()" is null
-        at org.apache.spark.scheduler.Task.$anonfun$run$3(Task.scala:146)
-        at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
-        at org.apache.spark.scheduler.Task.run(Task.scala:144)
-        at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
-        at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
-        at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
-        at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
-        at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-SUCCESS: The process with PID 12148 (child process of PID 13360) has been terminated.
-SUCCESS: The process with PID 37620 (child process of PID 13360) has been terminated.
-SUCCESS: The process with PID 13360 (child process of PID 8508) has been terminated.
-ERROR: The process with PID 8508 (child process of PID 8516) could not be terminated.
-Reason: There is no running instance of the task.
-ERROR: The process with PID 8516 (child process of PID 22636) could not be terminated.
-Reason: The operation attempted is not supported.
-ERROR: The process with PID 22636 (child process of PID 18416) could not be terminated.
-Reason: The operation attempted is not supported.
-2026-12-06T19:30:06.864+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=14 input=1 output=1 duration=5043.5ms {'pending': 0} ==========
-2026-12-06T19:30:07.241+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=14 input=0 output=0 duration=5033.7ms {'pending': 0} ==========
-2026-12-06T19:30:07.981+05:30 WARNING __main__ RESTART engine previous exit=1
-2026-12-06T19:30:08.063+05:30 INFO __main__ START engine pid=52588
-2026-12-06T19:30:11.899+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=15 input=0 output=0 duration=5027.2ms {'pending': 0} ==========
-2026-12-06T19:30:12.326+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=15 input=0 output=0 duration=5035.5ms {'pending': 0} ==========
-2026-12-06T19:30:16.970+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=16 input=1 output=1 duration=5062.8ms {'pending': 0} ==========
-2026-12-06T19:30:17.340+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=16 input=0 output=0 duration=5009.0ms {'pending': 0} ==========
-2026-12-06T19:30:21.965+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=17 input=0 output=0 duration=4999.5ms {'pending': 0} ==========
-2026-12-06T19:30:22.411+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=17 input=0 output=0 duration=5039.6ms {'pending': 0} ==========
-:: loading settings :: url = jar:file:/C:/Users/2000209446/Downloads/Fintel/.venv-v6/Lib/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
-Ivy Default Cache set to: C:\Users\2000209446\.ivy2\cache
-The jars for the packages stored in: C:\Users\2000209446\.ivy2\jars
-io.delta#delta-spark_2.12 added as a dependency
-org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
-:: resolving dependencies :: org.apache.spark#spark-submit-parent-c6279f89-a411-4d86-b9d9-541db7688cdf;1.0
-        confs: [default]
-        found io.delta#delta-spark_2.12;3.3.2 in central
-        found io.delta#delta-storage;3.3.2 in central
-        found org.antlr#antlr4-runtime;4.9.3 in central
-        found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.3 in central
-        found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.3 in central
-        found org.apache.kafka#kafka-clients;3.4.1 in central
-        found org.lz4#lz4-java;1.8.0 in central
-        found org.xerial.snappy#snappy-java;1.1.10.5 in central
-        found org.slf4j#slf4j-api;2.0.7 in central
-        found org.apache.hadoop#hadoop-client-runtime;3.3.4 in central
-        found org.apache.hadoop#hadoop-client-api;3.3.4 in central
-        found commons-logging#commons-logging;1.1.3 in central
-        found com.google.code.findbugs#jsr305;3.0.0 in central
-        found org.apache.commons#commons-pool2;2.11.1 in central
-:: resolution report :: resolve 2075ms :: artifacts dl 113ms
-        :: modules in use:
-        com.google.code.findbugs#jsr305;3.0.0 from central in [default]
-        commons-logging#commons-logging;1.1.3 from central in [default]
-        io.delta#delta-spark_2.12;3.3.2 from central in [default]
-        io.delta#delta-storage;3.3.2 from central in [default]
-        org.antlr#antlr4-runtime;4.9.3 from central in [default]
-        org.apache.commons#commons-pool2;2.11.1 from central in [default]
-        org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
-        org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
-        org.apache.kafka#kafka-clients;3.4.1 from central in [default]
-        org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.3 from central in [default]
-        org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.3 from central in [default]
-        org.lz4#lz4-java;1.8.0 from central in [default]
-        org.slf4j#slf4j-api;2.0.7 from central in [default]
-        org.xerial.snappy#snappy-java;1.1.10.5 from central in [default]
-        ---------------------------------------------------------------------
-        |                  |            modules            ||   artifacts   |
-        |       conf       | number| search|dwnlded|evicted|| number|dwnlded|
-        ---------------------------------------------------------------------
-        |      default     |   14  |   0   |   0   |   0   ||   14  |   0   |
-        ---------------------------------------------------------------------
-:: retrieving :: org.apache.spark#spark-submit-parent-c6279f89-a411-4d86-b9d9-541db7688cdf
-        confs: [default]
-        0 artifacts copied, 14 already retrieved (0kB/50ms)
-2026-12-06T19:30:27.014+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=18 input=1 output=1 duration=5033.7ms {'pending': 0} ==========
-Setting default log level to "WARN".
-To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
-2026-12-06T19:30:27.452+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=18 input=0 output=0 duration=5038.5ms {'pending': 0} ==========
-2026-12-06T19:30:32.042+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=19 input=0 output=0 duration=5011.1ms {'pending': 0} ==========
-2026-12-06T19:30:32.524+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=19 input=0 output=0 duration=5042.9ms {'pending': 0} ==========
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>SUCCESS: The process with PID 31368 (child process of PID 30912) has been terminated.
+SUCCESS: The process with PID 30912 (child process of PID 11016) has been terminated.
+SUCCESS: The process with PID 11016 (child process of PID 37848) has been terminated.
