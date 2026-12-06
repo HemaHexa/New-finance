@@ -1,435 +1,152 @@
-(.venv-v6) C:\Users\2000209446\Downloads\Fintel>powershell -ExecutionPolicy Bypass -File scripts\start-v6.ps1
-2026-12-06T21:59:56.727+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=bootstrap-0 host=127.0.0.1:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: connecting to 127.0.0.1:9092 [('127.0.0.1', 9092) IPv4]
-2026-12-06T21:59:56.742+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=bootstrap-0 host=127.0.0.1:9092 <checking_api_versions_recv> [IPv4 ('127.0.0.1', 9092)]>: Broker version identified as 2.6
-2026-12-06T21:59:56.745+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Connection complete.
-2026-12-06T21:59:56.806+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
-2026-12-06T21:59:56.808+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
-2026-12-06T21:59:56.808+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Closing connection. 
-2026-12-06T21:59:56.830+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-2.3.3, node_id=1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
-2026-12-06T21:59:58.015+05:30 INFO __main__ START engine pid=24652
-2026-12-06T21:59:58.085+05:30 INFO __main__ START news pid=51604
-2026-12-06T21:59:58.187+05:30 INFO __main__ START stock pid=44512
-2026-12-06T21:59:58.319+05:30 INFO __main__ START dashboard pid=51420
-2026-12-06T22:00:02.275+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: connecting to 127.0.0.1:9092 [('127.0.0.1', 9092) IPv4]
-2026-12-06T22:00:02.284+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <checking_api_versions_recv> [IPv4 ('127.0.0.1', 9092)]>: Broker version identified as 2.6
-2026-12-06T22:00:02.285+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Connection complete.
-2026-12-06T22:00:02.359+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: connecting to 127.0.0.1:9092 [('127.0.0.1', 9092) IPv4]
-2026-12-06T22:00:02.371+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <checking_api_versions_recv> [IPv4 ('127.0.0.1', 9092)]>: Broker version identified as 2.6
-2026-12-06T22:00:02.375+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Connection complete.
-2026-12-06T22:00:03.113+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
-2026-12-06T22:00:03.116+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
-2026-12-06T22:00:03.116+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Closing connection. 
-2026-12-06T22:00:05.321+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796574605293 input=2 output=2 duration=2284.6ms {} ==========
-2026-12-06T22:00:05.653+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796574605629 input=5 output=5 duration=2619.5ms {} ==========
-2026-12-06 22:00:05.717 Uvicorn server started on 127.0.0.1:8501
 
-  You can now view your Streamlit app in your browser.
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>findstr /s /n /i "HADOOP_HOME hadoop.home.dir winutils" fintel_v6\*.py scripts\*.ps1
 
-  URL: http://127.0.0.1:8501
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>findstr /s /n /i "def live_quote def indian def yahoo_quote def economic class Simulator GBM Brownian" fintel_v6\*.py
+fintel_v6\audit\log.py:9:def db():
+fintel_v6\audit\log.py:14:def record(stage,query_id,batch_id,start,started_perf,status='SUCCESS',input_count=None,output_count=None,**details):
+fintel_v6\audit\log.py:23:        c.execute('INSERT INTO pending VALUES(?,?)',(attempt,json.dumps(payload,default=str)))
+fintel_v6\audit\log.py:26:def drain():
+fintel_v6\audit\log.py:41:def loop(stop):
+fintel_v6\audit\progress.py:7:class Progress(StreamingQueryListener):
+fintel_v6\audit\progress.py:8:    def onQueryStarted(self,event):
+fintel_v6\audit\progress.py:10:    def onQueryIdle(self,event): pass
+fintel_v6\audit\progress.py:11:    def onQueryTerminated(self,event):
+fintel_v6\audit\progress.py:13:    def onQueryProgress(self,event):
+fintel_v6\bronze\job.py:5:def start(spark,kind):
+fintel_v6\common\db.py:8:def connect():
+fintel_v6\common\db.py:13:def migrate():
+fintel_v6\common\db.py:19:def query(statement,args=()):
+fintel_v6\common\db.py:21:def execute(statement,args=()):
+fintel_v6\common\infra.py:6:def main():
+fintel_v6\common\news.py:8:TRUSTED=('reuters.com','bloomberg.com','moneycontrol.com','economictimes.indiatimes.com','business-standard.com','cnbctv18.com','livemint.com','thehindubusinessline.com','nseindia.com','sebi.gov.in','financialexpress.com','ndtvprofit.com')
+fintel_v6\common\news.py:9:def matches_domain(host,domains):
+fintel_v6\common\news.py:11:def host(url):
+fintel_v6\common\news.py:13:def source_policy(source_url,article_url,publisher):
+fintel_v6\common\news.py:19:def clean(text):
+fintel_v6\common\news.py:21:def fetch(row):
+fintel_v6\common\nse.py:10:def download(url):
+fintel_v6\common\nse.py:14:def rows(text):
+fintel_v6\common\nse.py:16:def refresh(force=False):
+fintel_v6\common\nse.py:39:def active():
+fintel_v6\common\nse.py:40:    # Recent user requests outrank the default NIFTY 50 prefetch; existing
+fintel_v6\common\nse.py:47:def subscribe(symbol):
+fintel_v6\common\nse.py:53:def renew(symbol):
+fintel_v6\common\nse.py:62:def activate_mentions(symbols):
+fintel_v6\common\outbox.py:7:class Outbox:
+fintel_v6\common\outbox.py:8:    def __init__(self,kind): self.path=DATA/(kind+'-outbox.sqlite'); self.kind=kind
+fintel_v6\common\outbox.py:9:    def db(self):
+fintel_v6\common\outbox.py:15:    def put(self,topic,events):
+fintel_v6\common\outbox.py:24:                c.execute('INSERT OR IGNORE INTO pending VALUES(?,?,?,?)',(ident,topic,e['symbol'],json.dumps(e,default=str)))
+fintel_v6\common\outbox.py:26:    def send_loop(self,stop):
+fintel_v6\common\producer.py:5:from .providers import Simulator,reference,live_quote,stable
+fintel_v6\common\producer.py:11:def status(symbol,kind,state,detail=''):
+fintel_v6\common\producer.py:15:def fetch_stock(row):
+fintel_v6\common\producer.py:17:        return live_quote(row)
+fintel_v6\common\producer.py:19:def run(kind,stop):
+fintel_v6\common\producer.py:30:    def ticker():
+fintel_v6\common\producer.py:96:                        status(symbol,kind,'LIVE_QUOTE',result['source'])
+fintel_v6\common\producer.py:100:                            if symbol in active_symbols: cache[symbol]=Simulator(result,int(stable(run_id,symbol)[:12],16))
+fintel_v6\common\producer.py:127:def main():
+fintel_v6\common\providers.py:13:def stable(*parts):
+fintel_v6\common\providers.py:14:    return hashlib.sha256(json.dumps(parts,sort_keys=True,default=str).encode()).hexdigest()
+fintel_v6\common\providers.py:15:def yahoo(symbol,interval='1m',range_='1d'):
+fintel_v6\common\providers.py:20:def reference(symbol):
+fintel_v6\common\providers.py:33:def valid_price(p):
+fintel_v6\common\providers.py:37:def observation(symbol,p,source,event_time=None,volume=None,volume_kind='unknown'):
+fintel_v6\common\providers.py:47:def indian(row):
+fintel_v6\common\providers.py:48:    key=os.getenv('INDIANAPI_KEY','')
+fintel_v6\common\providers.py:49:    if not key: raise ValueError('IndianAPI key absent')
+fintel_v6\common\providers.py:50:    r=requests.get(os.getenv('INDIANAPI_URL','https://stock.indianapi.in/stock'),
+fintel_v6\common\providers.py:54:    return observation(row['symbol'],j['currentPrice']['NSE'],'IndianAPI')
+fintel_v6\common\providers.py:55:def yahoo_quote(row):
+fintel_v6\common\providers.py:60:def economic(row):
+fintel_v6\common\providers.py:73:    return observation(row['symbol'],d['current'],'Economic Times',t)
+fintel_v6\common\providers.py:74:def live_quote(row):
+fintel_v6\common\providers.py:76:    for fn in (indian,yahoo_quote,economic):
+fintel_v6\common\providers.py:80:class Simulator:
+fintel_v6\common\providers.py:81:    def __init__(self,ref,seed):
+fintel_v6\common\providers.py:86:    def next(self,symbol,run,seq,t):
+fintel_v6\common\providers.py:92:            source='GBM simulated',timestamp_quality='simulated',mode='sim',control=False)
+fintel_v6\common\settings.py:10:def flag(key,default=False):
+fintel_v6\common\settings.py:11:    return os.getenv(key,str(default)).strip().lower() in ('1','true','yes','on')
+fintel_v6\common\settings.py:29:def now():
+fintel_v6\common\settings.py:31:def parse_time(value):
+fintel_v6\common\settings.py:35:def session_open(t):
+fintel_v6\common\settings.py:38:def log_setup():
+fintel_v6\common\settings.py:39:    class Formatter(logging.Formatter):
+fintel_v6\common\settings.py:40:        def formatTime(self,record,datefmt=None):
+fintel_v6\common\spark.py:7:def session():
+fintel_v6\common\spark.py:8:    os.environ.setdefault('SPARK_LOCAL_IP','127.0.0.1')
+fintel_v6\common\spark.py:22:def ensure(s, path, schema):
+fintel_v6\common\spark.py:50:def lineage(name):
+fintel_v6\common\spark.py:55:def delta_sink(df,name,path,trigger=None):
+fintel_v6\dashboard.py:18:def registry(q):
+fintel_v6\dashboard.py:23:def cached(sql,args=()): return query(sql,args)
+fintel_v6\dashboard.py:24:def frame(rows): return pd.DataFrame(rows)
+fintel_v6\dashboard.py:25:def display_time(v):
+fintel_v6\dashboard.py:46:def keepalive():
+fintel_v6\dashboard.py:51:def overview():
+fintel_v6\dashboard.py:72:    if not news: st.info('No classified trusted articles yet. Discovery and NLP run independently.')
+fintel_v6\dashboard.py:78:def analytics(period):
+fintel_v6\dashboard.py:104:def audit():
+fintel_v6\engine.py:9:def main():
+fintel_v6\gold\job.py:7:def market_windows(stream):
+fintel_v6\gold\job.py:16:def news_windows(stream):
+fintel_v6\gold\job.py:25:def joined(stock,news):
+fintel_v6\gold\job.py:34:def start(s):
+fintel_v6\gold\serving.py:13:def timestamp(t):
+fintel_v6\gold\serving.py:15:def tup(row,cols):
+fintel_v6\gold\serving.py:18:def bulk(c,table,cols,rows,keys):
+fintel_v6\gold\serving.py:23:def start(s,name,source,handler):
+fintel_v6\gold\serving.py:25:    def process(batch,bid):
+fintel_v6\gold\serving.py:39:def stock(c,batch):
+fintel_v6\gold\serving.py:71:def news(c,batch):
+fintel_v6\gold\serving.py:88:def gold(c,batch,joined):
+fintel_v6\gold\serving.py:92:def all_queries(s):
+fintel_v6\silver\index.py:3:from collections import defaultdict
+fintel_v6\silver\index.py:8:def financial_signature(text):
+fintel_v6\silver\index.py:12:class SemanticIndex:
+fintel_v6\silver\index.py:13:    def __init__(self):
+fintel_v6\silver\index.py:16:        self.rows=defaultdict(list); self.indices={}; self.model=None
+fintel_v6\silver\index.py:21:    def disable(self,reason):
+fintel_v6\silver\index.py:26:    def warm(self):
+fintel_v6\silver\index.py:37:    def embed(self,texts):
+fintel_v6\silver\index.py:40:    def rebuild(self,symbol):
+fintel_v6\silver\index.py:51:    def add(self,row):
+fintel_v6\silver\index.py:61:    def prune(self):
+fintel_v6\silver\index.py:70:            remove=defaultdict(set)
+fintel_v6\silver\index.py:74:    def match(self,symbol,vec,text,published):
+fintel_v6\silver\models.py:6:def finbert(texts):
+fintel_v6\silver\models.py:9:    from transformers import AutoTokenizer,AutoModelForSequenceClassification
+fintel_v6\silver\models.py:14:        model = AutoModelForSequenceClassification.from_pretrained(path,local_files_only=True).eval()
+fintel_v6\silver\models.py:17:            raise ValueError('FinBERT checkpoint must have positive/negative/neutral classification labels')
+fintel_v6\silver\models.py:30:def classify(texts: pd.Series) -> pd.DataFrame:
+fintel_v6\silver\news.py:12:from .models import classify,finbert
+fintel_v6\silver\news.py:20:def relevant(text,aliases):
+fintel_v6\silver\news.py:28:def mentioned_symbols(text, aliases, exclude_symbol=None):
+fintel_v6\silver\news.py:43:def aware(t):
+fintel_v6\silver\news.py:45:def start(s):
+fintel_v6\silver\news.py:49:    def remember(r):
+fintel_v6\silver\news.py:60:        s.createDataFrame([('Financial market warmup',)],['text']).select(classify('text')).collect()
+fintel_v6\silver\news.py:62:    def process(batch,bid):
+fintel_v6\silver\news.py:148:                    scores=s.createDataFrame(list(enumerate(texts)),['i','text']).coalesce(1).select('i',classify('text').alias('p')).collect()
+fintel_v6\silver\stock.py:5:def build(raw):
+fintel_v6\silver\stock.py:11:def start(s):
+fintel_v6\supervisor.py:7:def main():
+fintel_v6\supervisor.py:10:    os.environ.setdefault('FINTEL_RUN_ID',uuid.uuid4().hex)
+fintel_v6\supervisor.py:20:    def launch(name):
+fintel_v6\supervisor.py:25:    def terminate(p):
+fintel_v6\supervisor.py:36:                    retry=retries.setdefault(name,time.monotonic()+5)
 
-2026-12-06T22:00:06.681+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796574606657 input=4 output=4 duration=3654.9ms {} ==========
-2026-12-06T22:00:07.351+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=0 input=2 output=2 duration=5071.2ms {'pending': 0} ==========
-2026-12-06T22:00:07.421+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=0 input=0 output=0 duration=5056.7ms {'pending': 0} ==========
-2026-12-06T22:00:07.811+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796574607806 input=7 output=7 duration=2153.4ms {} ==========
-2026-12-06T22:00:08.303+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796574608282 input=1 output=1 duration=2628.4ms {} ==========
-2026-12-06T22:00:09.420+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796574609415 input=16 output=16 duration=6411.6ms {} ==========
-2026-12-06T22:00:09.942+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796574609919 input=10 output=10 duration=3237.9ms {} ==========
-2026-12-06T22:00:11.272+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796574611248 input=10 output=10 duration=2942.1ms {} ==========
-2026-12-06T22:00:11.776+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796574611753 input=7 output=7 duration=3447.2ms {} ==========
-2026-12-06T22:00:12.224+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796574612219 input=22 output=22 duration=2275.8ms {} ==========
-2026-12-06T22:00:12.410+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=1 input=2 output=2 duration=5011.7ms {'pending': 0} ==========
-2026-12-06T22:00:12.521+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=1 input=0 output=0 duration=5054.3ms {'pending': 0} ==========
-2026-12-06T22:00:14.166+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796574614162 input=10 output=10 duration=4217.1ms {} ==========
-2026-12-06T22:00:15.279+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796574615255 input=0 output=0 duration=3004.3ms {} ==========
-2026-12-06T22:00:15.724+05:30 INFO fintel_v6.audit.log ========== PROVIDER_NEWS | SUCCESS | batch=1796574615702 input=18 output=18 duration=3451.6ms {} ==========
-2026-12-06T22:00:17.455+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=2 input=2 output=2 duration=4990.0ms {'pending': 0} ==========
-2026-12-06T22:00:17.570+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=2 input=0 output=0 duration=5017.7ms {'pending': 0} ==========
-:: loading settings :: url = jar:file:/C:/Users/2000209446/Downloads/Fintel/.venv-v6/Lib/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
-Ivy Default Cache set to: C:\Users\2000209446\.ivy2\cache
-The jars for the packages stored in: C:\Users\2000209446\.ivy2\jars
-io.delta#delta-spark_2.12 added as a dependency
-org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
-:: resolving dependencies :: org.apache.spark#spark-submit-parent-39a7ca14-5749-4eda-8ef5-1b7601b25dac;1.0
-        confs: [default]
-        found io.delta#delta-spark_2.12;3.3.2 in central
-        found io.delta#delta-storage;3.3.2 in central
-        found org.antlr#antlr4-runtime;4.9.3 in central
-        found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.9 in central
-        found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.9 in central
-        found org.apache.kafka#kafka-clients;3.4.1 in central
-        found org.lz4#lz4-java;1.8.0 in central
-        found org.xerial.snappy#snappy-java;1.1.10.5 in central
-        found org.slf4j#slf4j-api;2.0.7 in central
-        found org.apache.hadoop#hadoop-client-runtime;3.3.4 in central
-        found org.apache.hadoop#hadoop-client-api;3.3.4 in central
-        found commons-logging#commons-logging;1.1.3 in central
-        found com.google.code.findbugs#jsr305;3.0.0 in central
-        found org.apache.commons#commons-pool2;2.11.1 in central
-:: resolution report :: resolve 2202ms :: artifacts dl 90ms
-        :: modules in use:
-        com.google.code.findbugs#jsr305;3.0.0 from central in [default]
-        commons-logging#commons-logging;1.1.3 from central in [default]
-        io.delta#delta-spark_2.12;3.3.2 from central in [default]
-        io.delta#delta-storage;3.3.2 from central in [default]
-        org.antlr#antlr4-runtime;4.9.3 from central in [default]
-        org.apache.commons#commons-pool2;2.11.1 from central in [default]
-        org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
-        org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
-        org.apache.kafka#kafka-clients;3.4.1 from central in [default]
-        org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.9 from central in [default]
-        org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.9 from central in [default]
-        org.lz4#lz4-java;1.8.0 from central in [default]
-        org.slf4j#slf4j-api;2.0.7 from central in [default]
-        org.xerial.snappy#snappy-java;1.1.10.5 from central in [default]
-        ---------------------------------------------------------------------
-        |                  |            modules            ||   artifacts   |
-        |       conf       | number| search|dwnlded|evicted|| number|dwnlded|
-        ---------------------------------------------------------------------
-        |      default     |   14  |   0   |   0   |   0   ||   14  |   0   |
-        ---------------------------------------------------------------------
-:: retrieving :: org.apache.spark#spark-submit-parent-39a7ca14-5749-4eda-8ef5-1b7601b25dac
-        confs: [default]
-        0 artifacts copied, 14 already retrieved (0kB/63ms)
-2026-12-06T22:00:22.499+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=3 input=0 output=0 duration=5036.9ms {'pending': 0} ==========
-Setting default log level to "WARN".
-To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
-2026-12-06T22:00:22.654+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=3 input=0 output=0 duration=5055.1ms {'pending': 0} ==========
-2026-12-06T22:00:27.544+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=4 input=1 output=1 duration=5020.2ms {'pending': 0} ==========
-2026-12-06T22:00:27.678+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=4 input=0 output=0 duration=5006.0ms {'pending': 0} ==========
-2026-12-06T22:00:32.565+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=5 input=0 output=0 duration=5014.6ms {'pending': 0} ==========
-2026-12-06T22:00:32.735+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=5 input=0 output=0 duration=5028.6ms {'pending': 0} ==========
-2026-12-06T22:00:37.592+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=6 input=1 output=1 duration=5011.9ms {'pending': 0} ==========
-2026-12-06T22:00:37.786+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=6 input=0 output=0 duration=5026.6ms {'pending': 0} ==========
-2026-12-06T22:00:42.625+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=7 input=0 output=0 duration=5029.3ms {'pending': 0} ==========
-2026-12-06T22:00:42.826+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=7 input=0 output=0 duration=5033.2ms {'pending': 0} ==========
-26/12/06 22:00:46 ERROR Inbox: Ignoring error
-java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
-        at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:677)
-        at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
-        at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
-        at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
-        at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
-        at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
-        at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-26/12/06 22:00:46 WARN Executor: Issue communicating with driver in heartbeater
-org.apache.spark.SparkException: Exception thrown in awaitResult: 
-        at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:56)
-        at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:310)
-        at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75)
-        at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:101)
-        at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:85)
-        at org.apache.spark.storage.BlockManagerMaster.registerBlockManager(BlockManagerMaster.scala:80)
-        at org.apache.spark.storage.BlockManager.reregister(BlockManager.scala:642)
-        at org.apache.spark.executor.Executor.reportHeartBeat(Executor.scala:1240)
-        at org.apache.spark.executor.Executor.$anonfun$heartbeater$1(Executor.scala:296)
-        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-        at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1928)
-        at org.apache.spark.Heartbeater$$anon$1.run(Heartbeater.scala:46)
-        at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
-        at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305)
-        at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
-        at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:677)
-        at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
-        at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
-        at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
-        at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
-        at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
-        at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
-        ... 3 more
-2026-12-06T22:00:47.674+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=8 input=1 output=1 duration=5043.4ms {'pending': 0} ==========
-2026-12-06T22:00:47.898+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=8 input=0 output=0 duration=5043.9ms {'pending': 0} ==========
-2026-12-06T22:00:52.710+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=9 input=0 output=0 duration=5030.2ms {'pending': 0} ==========
-2026-12-06T22:00:52.917+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=9 input=0 output=0 duration=4996.6ms {'pending': 0} ==========
-2026-12-06T22:00:55.068+05:30 INFO py4j.java_gateway Callback Server Starting
-2026-12-06T22:00:55.071+05:30 INFO py4j.java_gateway Socket listening on ('127.0.0.1', 62587)
-2026-12-06T22:00:57.737+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=10 input=1 output=1 duration=5019.8ms {'pending': 0} ==========
-2026-12-06T22:00:57.928+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=10 input=0 output=0 duration=4991.1ms {'pending': 0} ==========
-26/12/06 22:01:02 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-2026-12-06T22:01:02.502+05:30 INFO py4j.clientserver Python Server ready to receive messages
-2026-12-06T22:01:02.503+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:01:02.507+05:30 INFO fintel_v6.audit.progress QUERY START bronze_stock b4abc671-6f4c-4c62-98f6-a2d2859f0349
-2026-12-06T22:01:02.744+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=11 input=0 output=0 duration=4999.6ms {'pending': 0} ==========
-2026-12-06T22:01:02.988+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=11 input=0 output=0 duration=5025.0ms {'pending': 0} ==========
-26/12/06 22:01:03 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
-2026-12-06T22:01:07.796+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=12 input=1 output=1 duration=5042.6ms {'pending': 0} ==========
-2026-12-06T22:01:08.078+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=12 input=0 output=0 duration=5035.3ms {'pending': 0} ==========
-26/12/06 22:01:12 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
-2026-12-06T22:01:12.865+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=13 input=0 output=0 duration=5059.7ms {'pending': 0} ==========
-2026-12-06T22:01:13.186+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=13 input=0 output=0 duration=5017.2ms {'pending': 0} ==========
-26/12/06 22:01:14 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-2026-12-06T22:01:14.402+05:30 INFO py4j.clientserver Python Server ready to receive messages
-2026-12-06T22:01:14.405+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:01:14.412+05:30 INFO fintel_v6.audit.progress QUERY START bronze_news 145708e7-0be1-474f-bf7e-35b9674864db
-26/12/06 22:01:16 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-2026-12-06T22:01:16.612+05:30 INFO py4j.clientserver Python Server ready to receive messages
-2026-12-06T22:01:16.619+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:01:16.624+05:30 INFO fintel_v6.audit.progress QUERY START silver_stock fe145120-0dd6-47b4-96b5-fdfffab91e39
-26/12/06 22:01:16 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-2026-12-06T22:01:16.832+05:30 INFO py4j.clientserver Python Server ready to receive messages
-2026-12-06T22:01:16.905+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:01:16.931+05:30 INFO fintel_v6.audit.progress QUERY START silver_stock_rejected f526985b-b7e0-4d94-a459-a60b3dd4f9a1
-2026-12-06T22:01:17.985+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=14 input=1 output=1 duration=5037.3ms {'pending': 0} ==========
-2026-12-06T22:01:18.293+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=14 input=0 output=0 duration=5072.5ms {'pending': 0} ==========
-2026-12-06T22:01:23.253+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=15 input=0 output=0 duration=5074.1ms {'pending': 0} ==========
-2026-12-06T22:01:23.783+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=15 input=0 output=0 duration=5087.5ms {'pending': 0} ==========
-2026-12-06T22:01:28.454+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=16 input=1 output=1 duration=5026.9ms {'pending': 0} ==========
-2026-12-06T22:01:29.097+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=16 input=0 output=0 duration=5046.7ms {'pending': 0} ==========
-2026-12-06T22:01:33.526+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=17 input=0 output=0 duration=5047.7ms {'pending': 0} ==========
-2026-12-06T22:01:34.254+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=17 input=0 output=0 duration=5065.5ms {'pending': 0} ==========
-2026-12-06T22:01:38.545+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=18 input=1 output=1 duration=4998.2ms {'pending': 0} ==========
-2026-12-06T22:01:39.332+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=18 input=0 output=0 duration=5056.7ms {'pending': 0} ==========
-26/12/06 22:01:40 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 25808 milliseconds
-2026-12-06T22:01:40.236+05:30 INFO py4j.clientserver Python Server ready to receive messages
-2026-12-06T22:01:40.238+05:30 INFO py4j.clientserver Received command c on object id p0
-26/12/06 22:01:40 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
-2026-12-06T22:01:43.592+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=19 input=0 output=0 duration=5032.6ms {'pending': 0} ==========
-2026-12-06T22:01:44.359+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=19 input=0 output=0 duration=4992.9ms {'pending': 0} ==========
-2026-12-06T22:01:48.610+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=20 input=1 output=1 duration=5012.0ms {'pending': 0} ==========
-2026-12-06T22:01:49.460+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=20 input=0 output=0 duration=5073.4ms {'pending': 0} ==========
-26/12/06 22:01:51 WARN HDFSBackedStateStoreProvider: The state for version 30 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
-2026-12-06T22:01:53.616+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=21 input=0 output=0 duration=4995.5ms {'pending': 0} ==========
-26/12/06 22:01:53 WARN HDFSBackedStateStoreProvider: The state for version 30 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
-2026-12-06T22:01:54.512+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=21 input=0 output=0 duration=5025.1ms {'pending': 0} ==========
-26/12/06 22:01:55 WARN HDFSBackedStateStoreProvider: The state for version 30 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
-26/12/06 22:01:57 WARN HDFSBackedStateStoreProvider: The state for version 30 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
-2026-12-06T22:01:58.621+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=22 input=1 output=1 duration=5001.4ms {'pending': 0} ==========
-2026-12-06T22:01:59.563+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=22 input=0 output=0 duration=5005.6ms {'pending': 0} ==========
-2026-12-06T22:02:03.700+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=23 input=0 output=0 duration=5065.0ms {'pending': 0} ==========
-2026-12-06T22:02:04.689+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=23 input=0 output=0 duration=5048.7ms {'pending': 0} ==========
-2026-12-06T22:02:08.794+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=24 input=0 output=0 duration=5061.8ms {'pending': 0} ==========
-2026-12-06T22:02:09.769+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=24 input=0 output=0 duration=5037.2ms {'pending': 0} ==========
-26/12/06 22:02:13 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 33395 milliseconds
-2026-12-06T22:02:13.631+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:02:13.943+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=25 input=1 output=1 duration=5059.3ms {'pending': 0} ==========
-2026-12-06T22:02:14.132+05:30 INFO fintel_v6.audit.log ========== BRONZE_NEWS | SUCCESS | batch=40 input=14 output=None duration=33389.0ms {'watermark': None, 'input_rate': 0.5424464334147002, 'process_rate': 0.4192997693851268, 'state_rows': 0, 'spark_duration_ms': 33389, 'within_spec': None} ==========
-2026-12-06T22:02:14.847+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=25 input=0 output=0 duration=5061.4ms {'pending': 0} ==========
-2026-12-06T22:02:18.948+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=26 input=1 output=1 duration=4995.2ms {'pending': 0} ==========
-26/12/06 22:02:19 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 62060 milliseconds
-2026-12-06T22:02:19.442+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:02:19.907+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=26 input=0 output=0 duration=5027.7ms {'pending': 0} ==========
-2026-12-06T22:02:19.926+05:30 INFO fintel_v6.audit.log ========== SILVER_STOCK | SUCCESS | batch=30 input=2994 output=None duration=62038.0ms {'watermark': '2026-12-06T08:31:41.581Z', 'input_rate': 0.0, 'process_rate': 48.24985496035583, 'state_rows': 33, 'spark_duration_ms': 62038, 'within_spec': False} ==========
-26/12/06 22:02:23 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 65685 milliseconds
-2026-12-06T22:02:23.474+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:02:23.849+05:30 INFO fintel_v6.audit.log ========== SILVER_STOCK_REJECTED | SUCCESS | batch=35 input=998 output=None duration=65683.0ms {'watermark': None, 'input_rate': 0.0, 'process_rate': 15.194190277545177, 'state_rows': 0, 'spark_duration_ms': 65683, 'within_spec': False} ==========
-2026-12-06T22:02:23.977+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=27 input=0 output=0 duration=5004.3ms {'pending': 0} ==========
-2026-12-06T22:02:24.928+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=27 input=0 output=0 duration=4993.4ms {'pending': 0} ==========
-26/12/06 22:02:25 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 82774 milliseconds
-2026-12-06T22:02:25.400+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:02:25.786+05:30 INFO fintel_v6.audit.log ========== BRONZE_STOCK | SUCCESS | batch=44 input=998 output=None duration=82766.0ms {'watermark': None, 'input_rate': 0.0, 'process_rate': 12.057945799654453, 'state_rows': 0, 'spark_duration_ms': 82766, 'within_spec': None} ==========
-2026-12-06T22:02:29.047+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=28 input=0 output=0 duration=5027.0ms {'pending': 0} ==========
-2026-12-06T22:02:30.001+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=28 input=0 output=0 duration=5040.1ms {'pending': 0} ==========
-2026-12-06T22:02:34.104+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=29 input=1 output=1 duration=5012.4ms {'pending': 0} ==========
-2026-12-06T22:02:35.078+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=29 input=0 output=0 duration=5058.8ms {'pending': 0} ==========
-2026-12-06T22:02:39.219+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=30 input=0 output=0 duration=5052.7ms {'pending': 0} ==========
-2026-12-06T22:02:40.290+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=30 input=0 output=0 duration=5102.1ms {'pending': 0} ==========
-2026-12-06T22:02:41.550+05:30 INFO py4j.clientserver Received command c on object id p0
-26/12/06 22:02:41 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 27871 milliseconds
-2026-12-06T22:02:41.986+05:30 INFO fintel_v6.audit.log ========== BRONZE_NEWS | SUCCESS | batch=41 input=14 output=None duration=27871.0ms {'watermark': None, 'input_rate': 0.4186477677102957, 'process_rate': 0.5023142334326002, 'state_rows': 0, 'spark_duration_ms': 27871, 'within_spec': None} ==========
-2026-12-06T22:02:44.247+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=31 input=1 output=1 duration=5002.1ms {'pending': 0} ==========
-2026-12-06T22:02:45.347+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=31 input=0 output=0 duration=5036.8ms {'pending': 0} ==========
-2026-12-06T22:02:49.427+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=32 input=1 output=1 duration=5174.3ms {'pending': 0} ==========
-2026-12-06T22:02:50.566+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=32 input=0 output=0 duration=5022.8ms {'pending': 0} ==========
-2026-12-06T22:02:54.494+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=33 input=0 output=0 duration=5004.3ms {'pending': 0} ==========
-2026-12-06T22:02:55.692+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=33 input=0 output=0 duration=5044.3ms {'pending': 0} ==========
-2026-12-06T22:02:59.509+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=34 input=1 output=1 duration=4998.4ms {'pending': 0} ==========
-26/12/06 22:03:00 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 34974 milliseconds
-2026-12-06T22:03:00.377+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:03:00.751+05:30 INFO fintel_v6.audit.log ========== BRONZE_STOCK | SUCCESS | batch=45 input=998 output=None duration=34973.0ms {'watermark': None, 'input_rate': 12.057363086105036, 'process_rate': 28.536299430989622, 'state_rows': 0, 'spark_duration_ms': 34973, 'within_spec': None} ==========
-2026-12-06T22:03:00.756+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=34 input=0 output=0 duration=5038.0ms {'pending': 0} ==========
-26/12/06 22:03:02 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 43419 milliseconds
-2026-12-06T22:03:02.873+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:03:03.317+05:30 INFO fintel_v6.audit.log ========== SILVER_STOCK | SUCCESS | batch=31 input=998 output=None duration=43418.0ms {'watermark': '2026-12-06T08:32:14.886Z', 'input_rate': 16.077843829040003, 'process_rate': 22.985858399742042, 'state_rows': 33, 'spark_duration_ms': 43418, 'within_spec': False} ==========
-2026-12-06T22:03:04.521+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=35 input=0 output=0 duration=4995.6ms {'pending': 0} ==========
-2026-12-06T22:03:05.818+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=35 input=0 output=0 duration=5015.4ms {'pending': 0} ==========
-26/12/06 22:03:06 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 43141 milliseconds
-2026-12-06T22:03:06.620+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:03:06.985+05:30 INFO fintel_v6.audit.log ========== SILVER_STOCK_REJECTED | SUCCESS | batch=36 input=1996 output=None duration=43140.0ms {'watermark': None, 'input_rate': 30.38514233521084, 'process_rate': 46.26796476587853, 'state_rows': 0, 'spark_duration_ms': 43140, 'within_spec': False} ==========
-2026-12-06T22:03:09.597+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=36 input=0 output=0 duration=5030.6ms {'pending': 0} ==========
-26/12/06 22:03:09 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 28258 milliseconds
-2026-12-06T22:03:09.835+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:03:10.228+05:30 INFO fintel_v6.audit.log ========== BRONZE_NEWS | SUCCESS | batch=42 input=15 output=None duration=28257.0ms {'watermark': None, 'input_rate': 0.5376344086021506, 'process_rate': 0.5308419152776302, 'state_rows': 0, 'spark_duration_ms': 28257, 'within_spec': None} ==========
-2026-12-06T22:03:10.881+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=36 input=0 output=0 duration=5037.8ms {'pending': 0} ==========
-2026-12-06T22:03:14.630+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=37 input=1 output=1 duration=5024.3ms {'pending': 0} ==========
-2026-12-06T22:03:15.947+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=37 input=0 output=0 duration=5052.9ms {'pending': 0} ==========
-26/12/06 22:03:19 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-2026-12-06T22:03:19.698+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=38 input=0 output=0 duration=5039.4ms {'pending': 0} ==========
-2026-12-06T22:03:20.981+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=38 input=0 output=0 duration=5007.6ms {'pending': 0} ==========
-2026-12-06T22:03:23.236+05:30 INFO py4j.clientserver Python Server ready to receive messages
-2026-12-06T22:03:23.241+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:03:23.251+05:30 INFO fintel_v6.audit.progress QUERY START silver_news 3f604f52-34cd-4911-98f1-3dee46239c8b
-2026-12-06T22:03:24.788+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=39 input=1 output=1 duration=5069.4ms {'pending': 0} ==========
-2026-12-06T22:03:26.057+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=39 input=0 output=0 duration=5043.8ms {'pending': 0} ==========
-2026-12-06T22:03:27.145+05:30 INFO py4j.clientserver Received command c on object id p0
-26/12/06 22:03:27 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 26763 milliseconds
-2026-12-06T22:03:27.524+05:30 INFO fintel_v6.audit.log ========== BRONZE_STOCK | SUCCESS | batch=46 input=998 output=None duration=26763.0ms {'watermark': None, 'input_rate': 28.533035995082486, 'process_rate': 37.29028883159586, 'state_rows': 0, 'spark_duration_ms': 26763, 'within_spec': None} ==========
-2026-12-06T22:03:29.958+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=40 input=0 output=0 duration=5074.6ms {'pending': 0} ==========
-2026-12-06T22:03:31.088+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=40 input=0 output=0 duration=5021.8ms {'pending': 0} ==========
-2026-12-06T22:03:35.030+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=41 input=1 output=1 duration=5058.5ms {'pending': 0} ==========
-2026-12-06T22:03:36.163+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=41 input=0 output=0 duration=5041.3ms {'pending': 0} ==========
-2026-12-06T22:03:40.125+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=42 input=0 output=0 duration=5063.8ms {'pending': 0} ==========
-2026-12-06T22:03:41.185+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=42 input=0 output=0 duration=4995.2ms {'pending': 0} ==========
-2026-12-06T22:03:45.209+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=43 input=1 output=1 duration=5055.0ms {'pending': 0} ==========
-2026-12-06T22:03:46.217+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=43 input=0 output=0 duration=5010.3ms {'pending': 0} ==========
-2026-12-06T22:03:47.513+05:30 INFO py4j.clientserver Received command c on object id p1
-2026-12-06T22:03:50.277+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=44 input=0 output=0 duration=5000.2ms {'pending': 0} ==========
-2026-12-06T22:03:51.117+05:30 INFO py4j.clientserver Received command c on object id p0
-26/12/06 22:03:51 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 44485 milliseconds
-2026-12-06T22:03:51.338+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=44 input=0 output=0 duration=5003.2ms {'pending': 0} ==========
-2026-12-06T22:03:51.543+05:30 INFO fintel_v6.audit.log ========== SILVER_STOCK_REJECTED | SUCCESS | batch=37 input=998 output=None duration=44484.0ms {'watermark': None, 'input_rate': 23.127549128661474, 'process_rate': 22.4350328207895, 'state_rows': 0, 'spark_duration_ms': 44484, 'within_spec': False} ==========
-26/12/06 22:03:51 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 42033 milliseconds
-2026-12-06T22:03:51.872+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:03:52.289+05:30 INFO fintel_v6.audit.log ========== BRONZE_NEWS | SUCCESS | batch=43 input=15 output=None duration=42033.0ms {'watermark': None, 'input_rate': 0.5307667810763951, 'process_rate': 0.35686246520590964, 'state_rows': 0, 'spark_duration_ms': 42033, 'within_spec': None} ==========
-2026-12-06T22:03:55.379+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=45 input=1 output=1 duration=5034.9ms {'pending': 0} ==========
-2026-12-06T22:03:56.423+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=45 input=0 output=0 duration=5009.1ms {'pending': 0} ==========
-26/12/06 22:03:57 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 55109 milliseconds
-2026-12-06T22:03:57.985+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:03:58.473+05:30 INFO fintel_v6.audit.log ========== SILVER_STOCK | SUCCESS | batch=32 input=998 output=None duration=55107.0ms {'watermark': '2026-12-06T08:32:14.886Z', 'input_rate': 22.98374096080328, 'process_rate': 18.110221931877984, 'state_rows': 34, 'spark_duration_ms': 55107, 'within_spec': False} ==========
-2026-12-06T22:04:00.449+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=46 input=0 output=0 duration=4996.1ms {'pending': 0} ==========
-26/12/06 22:04:01 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 33946 milliseconds
-2026-12-06T22:04:01.104+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:04:01.475+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=46 input=0 output=0 duration=5014.7ms {'pending': 0} ==========
-2026-12-06T22:04:01.521+05:30 INFO fintel_v6.audit.log ========== BRONZE_STOCK | SUCCESS | batch=47 input=998 output=None duration=33946.0ms {'watermark': None, 'input_rate': 37.2694002539398, 'process_rate': 29.399634713957465, 'state_rows': 0, 'spark_duration_ms': 33946, 'within_spec': None} ==========
-2026-12-06T22:04:05.488+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=47 input=1 output=1 duration=5026.4ms {'pending': 0} ==========
-2026-12-06T22:04:06.478+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=47 input=0 output=0 duration=4996.9ms {'pending': 0} ==========
-2026-12-06T22:04:10.576+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=48 input=0 output=0 duration=5071.1ms {'pending': 0} ==========
-2026-12-06T22:04:11.573+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=48 input=0 output=0 duration=5046.5ms {'pending': 0} ==========
-2026-12-06T22:04:15.633+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=49 input=1 output=1 duration=5045.8ms {'pending': 0} ==========
-2026-12-06T22:04:16.599+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=49 input=0 output=0 duration=5020.7ms {'pending': 0} ==========
-2026-12-06T22:04:20.663+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=50 input=0 output=0 duration=5006.0ms {'pending': 0} ==========
-2026-12-06T22:04:21.715+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=50 input=0 output=0 duration=5095.2ms {'pending': 0} ==========
-2026-12-06T22:04:25.691+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=51 input=1 output=1 duration=5015.3ms {'pending': 0} ==========
-26/12/06 22:04:25 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-2026-12-06T22:04:26.919+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=51 input=0 output=0 duration=5110.0ms {'pending': 0} ==========
-2026-12-06T22:04:27.665+05:30 INFO fintel_v6.audit.log ========== SILVER_NEWS | SUCCESS | batch=0 input=3 output=3 duration=40113.1ms {'canonical': 0, 'minilm_ms': 0.0, 'cosine_ms': 0.0, 'finbert_ms': 0.0, 'semantic_enabled': False, 'spec_limit_ms': 2000, 'within_spec': False, 'news_mentioned_symbols': 0, 'stock_subscriptions_activated': 0} ==========
-2026-12-06T22:04:29.685+05:30 INFO py4j.clientserver Python Server ready to receive messages
-2026-12-06T22:04:29.687+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:04:29.691+05:30 INFO fintel_v6.audit.progress QUERY START gold_stock 43589d9f-7d5f-4e31-b35e-d714c0eb6e6a
-26/12/06 22:04:29 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-26/12/06 22:04:30 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 38739 milliseconds
-2026-12-06T22:04:30.620+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:04:30.748+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=52 input=0 output=0 duration=5043.3ms {'pending': 0} ==========
-2026-12-06T22:04:31.039+05:30 INFO fintel_v6.audit.log ========== BRONZE_NEWS | SUCCESS | batch=44 input=15 output=None duration=38739.0ms {'watermark': None, 'input_rate': 0.3567775848536023, 'process_rate': 0.3872066909316193, 'state_rows': 0, 'spark_duration_ms': 38739, 'within_spec': None} ==========
-26/12/06 22:04:31 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 67764 milliseconds
-2026-12-06T22:04:31.181+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:04:31.565+05:30 INFO fintel_v6.audit.log ========== SILVER_NEWS_TRIGGER | SUCCESS | batch=0 input=3 output=None duration=67762.0ms {'watermark': None, 'input_rate': 0.0, 'process_rate': 0.04427260116289366, 'state_rows': 0, 'spark_duration_ms': 67762, 'within_spec': False} ==========
-2026-12-06T22:04:31.962+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=52 input=0 output=0 duration=5023.3ms {'pending': 0} ==========
-2026-12-06T22:04:33.338+05:30 INFO py4j.clientserver Python Server ready to receive messages
-2026-12-06T22:04:33.344+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:04:33.356+05:30 INFO fintel_v6.audit.progress QUERY START gold_news 638fb2df-9927-4fd9-924f-1b42d5f94c67
-2026-12-06T22:04:35.724+05:30 INFO py4j.clientserver Received command c on object id p1
-2026-12-06T22:04:35.813+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=53 input=1 output=1 duration=5034.2ms {'pending': 0} ==========
-26/12/06 22:04:36 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 35728 milliseconds
-2026-12-06T22:04:36.833+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:04:36.975+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=53 input=0 output=0 duration=5003.2ms {'pending': 0} ==========
-2026-12-06T22:04:37.237+05:30 INFO fintel_v6.audit.log ========== BRONZE_STOCK | SUCCESS | batch=48 input=998 output=None duration=35728.0ms {'watermark': None, 'input_rate': 29.399634713957465, 'process_rate': 27.933273622928795, 'state_rows': 0, 'spark_duration_ms': 35728, 'within_spec': None} ==========
-2026-12-06T22:04:40.849+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=54 input=0 output=0 duration=4998.3ms {'pending': 0} ==========
-26/12/06 22:04:40 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 42995 milliseconds
-2026-12-06T22:04:40.985+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:04:41.440+05:30 INFO fintel_v6.audit.log ========== SILVER_STOCK | SUCCESS | batch=33 input=1996 output=None duration=42994.0ms {'watermark': '2026-12-06T08:32:25.657Z', 'input_rate': 36.21650064413115, 'process_rate': 46.42508256966088, 'state_rows': 35, 'spark_duration_ms': 42994, 'within_spec': False} ==========
-2026-12-06T22:04:42.019+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=54 input=0 output=0 duration=5017.2ms {'pending': 0} ==========
-26/12/06 22:04:44 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 53215 milliseconds
-2026-12-06T22:04:44.352+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:04:44.739+05:30 INFO fintel_v6.audit.log ========== SILVER_STOCK_REJECTED | SUCCESS | batch=38 input=998 output=None duration=53215.0ms {'watermark': None, 'input_rate': 22.423942839167754, 'process_rate': 18.75411068307808, 'state_rows': 0, 'spark_duration_ms': 53215, 'within_spec': False} ==========
-2026-12-06T22:04:45.906+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=55 input=1 output=1 duration=5019.0ms {'pending': 0} ==========
-2026-12-06T22:04:47.074+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=55 input=0 output=0 duration=5032.1ms {'pending': 0} ==========
-2026-12-06T22:04:50.959+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=56 input=0 output=0 duration=5026.2ms {'pending': 0} ==========
-2026-12-06T22:04:52.141+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=56 input=0 output=0 duration=5043.9ms {'pending': 0} ==========
-26/12/06 22:04:54 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-2026-12-06T22:04:55.994+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=57 input=1 output=1 duration=5013.0ms {'pending': 0} ==========
-2026-12-06T22:04:57.235+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=57 input=0 output=0 duration=5043.8ms {'pending': 0} ==========
-2026-12-06T22:04:57.237+05:30 INFO py4j.clientserver Python Server ready to receive messages
-2026-12-06T22:04:57.238+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:04:57.245+05:30 INFO fintel_v6.audit.progress QUERY START gold_join cfbcc894-d961-4713-ad4b-5a23981fd827
-26/12/06 22:04:57 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-2026-12-06T22:04:59.052+05:30 INFO py4j.clientserver Python Server ready to receive messages
-2026-12-06T22:04:59.055+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:04:59.059+05:30 INFO fintel_v6.audit.progress QUERY START serving_stock 61edba0b-5dd9-4e14-867e-3177a01c3e4b
-26/12/06 22:04:59 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-2026-12-06T22:05:00.805+05:30 INFO py4j.clientserver Python Server ready to receive messages
-2026-12-06T22:05:00.810+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:05:00.823+05:30 INFO fintel_v6.audit.progress QUERY START serving_news 3e4c3cc4-3e52-468c-b9b0-c5d5a84d634f
-26/12/06 22:05:00 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-2026-12-06T22:05:01.033+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=58 input=0 output=0 duration=5009.3ms {'pending': 0} ==========
-2026-12-06T22:05:02.270+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=58 input=0 output=0 duration=5003.8ms {'pending': 0} ==========
-2026-12-06T22:05:02.421+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
-2026-12-06T22:05:02.429+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
-2026-12-06T22:05:02.444+05:30 INFO kafka.conn <BrokerConnection client_id=kafka-python-producer-1, node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Closing connection. 
-2026-12-06T22:05:04.961+05:30 INFO py4j.clientserver Python Server ready to receive messages
-2026-12-06T22:05:04.965+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:05:04.975+05:30 INFO fintel_v6.audit.progress QUERY START serving_gold_stock 6c6579ce-5214-4b39-a866-6d682879dbd3
-26/12/06 22:05:05 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-2026-12-06T22:05:06.062+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=59 input=1 output=1 duration=5002.0ms {'pending': 0} ==========
-2026-12-06T22:05:07.272+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=59 input=0 output=0 duration=4992.2ms {'pending': 0} ==========
-2026-12-06T22:05:10.334+05:30 INFO py4j.clientserver Python Server ready to receive messages
-2026-12-06T22:05:10.339+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:05:10.343+05:30 INFO fintel_v6.audit.progress QUERY START serving_gold_join 6593deaa-cb57-4267-8b09-141fde24c1d2
-2026-12-06T22:05:10.346+05:30 INFO __main__ =========== ALL 12 STREAMING QUERIES STARTED ===========
-2026-12-06T22:05:11.096+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=60 input=0 output=0 duration=5022.7ms {'pending': 0} ==========
-2026-12-06T22:05:12.383+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=60 input=0 output=0 duration=5033.5ms {'pending': 0} ==========
-26/12/06 22:05:14 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 43557 milliseconds
-2026-12-06T22:05:14.179+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:05:14.594+05:30 INFO fintel_v6.audit.log ========== BRONZE_NEWS | SUCCESS | batch=45 input=15 output=None duration=43557.0ms {'watermark': None, 'input_rate': 0.38718670142742834, 'process_rate': 0.344376334458296, 'state_rows': 0, 'spark_duration_ms': 43557, 'within_spec': None} ==========
-2026-12-06T22:05:16.136+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=61 input=1 output=1 duration=5012.7ms {'pending': 0} ==========
-2026-12-06T22:05:17.410+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=61 input=0 output=0 duration=4995.1ms {'pending': 0} ==========
-2026-12-06T22:05:21.216+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=62 input=0 output=0 duration=5061.5ms {'pending': 0} ==========
-2026-12-06T22:05:22.539+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=62 input=0 output=0 duration=5062.4ms {'pending': 0} ==========
-2026-12-06T22:05:26.283+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=63 input=1 output=1 duration=5028.2ms {'pending': 0} ==========
-2026-12-06T22:05:27.580+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=63 input=0 output=0 duration=5011.1ms {'pending': 0} ==========
-2026-12-06T22:05:31.302+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=64 input=0 output=0 duration=5006.8ms {'pending': 0} ==========
-2026-12-06T22:05:31.888+05:30 INFO py4j.clientserver Received command c on object id p4
-2026-12-06T22:05:32.010+05:30 INFO py4j.clientserver Received command c on object id p3
-2026-12-06T22:05:32.839+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=64 input=0 output=0 duration=5194.9ms {'pending': 0} ==========
-2026-12-06T22:05:32.991+05:30 INFO fintel_v6.audit.log ========== SERVING_GOLD_STOCK | SUCCESS | batch=0 input=None output=0 duration=1073.5ms {} ==========
-26/12/06 22:05:35 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 30637 milliseconds
-2026-12-06T22:05:35.636+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:05:36.347+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=65 input=1 output=1 duration=5035.5ms {'pending': 0} ==========
-2026-12-06T22:05:38.038+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=65 input=0 output=0 duration=5062.2ms {'pending': 0} ==========
-2026-12-06T22:05:41.391+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=66 input=0 output=0 duration=5027.6ms {'pending': 0} ==========
-2026-12-06T22:05:42.583+05:30 INFO fintel_v6.audit.log ========== SERVING_NEWS | SUCCESS | batch=0 input=None output=0 duration=10539.3ms {} ==========
-2026-12-06T22:05:43.092+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=66 input=0 output=0 duration=5021.5ms {'pending': 0} ==========
-2026-12-06T22:05:46.036+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:05:46.464+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=67 input=1 output=1 duration=5045.9ms {'pending': 0} ==========
-2026-12-06T22:05:48.264+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=67 input=0 output=0 duration=5013.8ms {'pending': 0} ==========
-2026-12-06T22:05:51.506+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=68 input=0 output=0 duration=5030.5ms {'pending': 0} ==========
-2026-12-06T22:05:52.188+05:30 INFO py4j.clientserver Received command c on object id p5
-2026-12-06T22:05:52.662+05:30 INFO fintel_v6.audit.log ========== SERVING_GOLD_JOIN | SUCCESS | batch=0 input=None output=0 duration=446.5ms {} ==========
-2026-12-06T22:05:53.334+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=68 input=0 output=0 duration=5041.1ms {'pending': 0} ==========
-2026-12-06T22:05:54.222+05:30 INFO py4j.clientserver Received command c on object id p0
-26/12/06 22:05:54 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 53375 milliseconds
-26/12/06 22:05:56 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 75154 milliseconds
-2026-12-06T22:05:56.141+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:05:56.580+05:30 INFO fintel_v6.audit.log ========== SILVER_STOCK | SUCCESS | batch=34 input=998 output=None duration=75152.0ms {'watermark': '2026-12-06T08:32:36.083Z', 'input_rate': 23.210381878226897, 'process_rate': 13.279753033851394, 'state_rows': 36, 'spark_duration_ms': 75152, 'within_spec': False} ==========
-2026-12-06T22:05:56.585+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=69 input=1 output=1 duration=5059.6ms {'pending': 0} ==========
-2026-12-06T22:05:58.014+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:05:58.455+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=69 input=0 output=0 duration=5043.8ms {'pending': 0} ==========
-26/12/06 22:06:00 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 2000 milliseconds, but spent 49677 milliseconds
-2026-12-06T22:06:00.037+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:06:00.936+05:30 INFO fintel_v6.audit.log ========== SILVER_NEWS | SUCCESS | batch=1 input=2 output=2 duration=85157.8ms {'canonical': 0, 'minilm_ms': 0.0, 'cosine_ms': 0.0, 'finbert_ms': 0.0, 'semantic_enabled': False, 'spec_limit_ms': 2000, 'within_spec': False, 'news_mentioned_symbols': 0, 'stock_subscriptions_activated': 0} ==========
-26/12/06 22:06:01 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 84268 milliseconds
-2026-12-06T22:06:01.105+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:06:01.483+05:30 INFO fintel_v6.audit.log ========== BRONZE_STOCK | SUCCESS | batch=49 input=998 output=None duration=84268.0ms {'watermark': None, 'input_rate': 27.93014664726296, 'process_rate': 11.843167038496226, 'state_rows': 0, 'spark_duration_ms': 84268, 'within_spec': None} ==========
-2026-12-06T22:06:01.684+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=70 input=0 output=0 duration=5032.4ms {'pending': 0} ==========
-2026-12-06T22:06:02.077+05:30 INFO py4j.clientserver Received command c on object id p0
-26/12/06 22:06:02 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 5000 milliseconds, but spent 88700 milliseconds
-2026-12-06T22:06:02.528+05:30 INFO fintel_v6.audit.log ========== GOLD_NEWS | SUCCESS | batch=0 input=0 output=None duration=88697.0ms {'watermark': '1970-01-01T00:00:00.000Z', 'input_rate': 0.0, 'process_rate': 0.0, 'state_rows': 0, 'spark_duration_ms': 88697, 'within_spec': None} ==========
-2026-12-06T22:06:02.962+05:30 INFO py4j.clientserver Received command c on object id p3
-2026-12-06T22:06:03.514+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=70 input=0 output=0 duration=5036.0ms {'pending': 0} ==========
-26/12/06 22:06:05 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 94471 milliseconds
-2026-12-06T22:06:05.655+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:06:06.110+05:30 INFO fintel_v6.audit.log ========== SILVER_NEWS_TRIGGER | SUCCESS | batch=1 input=2 output=None duration=94470.0ms {'watermark': None, 'input_rate': 0.02951332526635776, 'process_rate': 0.02117074203450831, 'state_rows': 0, 'spark_duration_ms': 94470, 'within_spec': False} ==========
-26/12/06 22:06:06 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 52480 milliseconds
-2026-12-06T22:06:06.663+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:06:06.725+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=71 input=1 output=1 duration=5031.4ms {'pending': 0} ==========
-2026-12-06T22:06:07.127+05:30 INFO fintel_v6.audit.log ========== BRONZE_NEWS | SUCCESS | batch=46 input=15 output=None duration=52479.0ms {'watermark': None, 'input_rate': 0.3443526170798898, 'process_rate': 0.28582861716115016, 'state_rows': 0, 'spark_duration_ms': 52479, 'within_spec': None} ==========
-2026-12-06T22:06:08.570+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=71 input=0 output=0 duration=5023.3ms {'pending': 0} ==========
-2026-12-06T22:06:10.008+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:06:11.787+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=72 input=0 output=0 duration=5057.6ms {'pending': 0} ==========
-2026-12-06T22:06:12.010+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:06:13.641+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=72 input=0 output=0 duration=
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>findstr /s /n /i "semantic_enabled minilm_ms finbert_ms news_mentioned_symbols stock_subscriptions_activated" fintel_v6\*.py
+fintel_v6\silver\index.py:15:        self.enabled=flag('SEMANTIC_ENABLED',True) and not self.disabled.exists()
+fintel_v6\silver\news.py:65:        result=[]; candidates=[]; pending_hash={}; minilm_ms=0.; search_ms=0.; finbert_ms=0.
+fintel_v6\silver\news.py:108:                    t=time.perf_counter(); vectors=ix.embed([r['text'] for r in candidates]); minilm_ms=(time.perf_counter()-t)*1000
+fintel_v6\silver\news.py:109:                    if minilm_ms>ix.budget:
+fintel_v6\silver\news.py:110:                        ix.disable('MiniLM exceeded semantic budget %.1fms'%minilm_ms)
+fintel_v6\silver\news.py:130:                    if minilm_ms+search_ms>ix.budget:
+fintel_v6\silver\news.py:152:                finbert_ms=(time.perf_counter()-t)*1000
+fintel_v6\silver\news.py:171:                minilm_ms=round(minilm_ms,1),cosine_ms=round(search_ms,1),finbert_ms=round(finbert_ms,1),
+fintel_v6\silver\news.py:172:                semantic_enabled=ix.enabled,spec_limit_ms=SILVER_LIMIT_MS,within_spec=elapsed<SILVER_LIMIT_MS,news_mentioned_symbols=len(mentioned),stock_subscriptions_activated=activated,**counts)
+
+(.venv-v6) C:\Users\2000209446\Downloads\Fintel>
