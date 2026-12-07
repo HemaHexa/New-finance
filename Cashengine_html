@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bond Trader | Cashflow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">BT</div>
+      <div>
+        <strong>Bond Trader</strong>
+        <span>Desk formulas</span>
+      </div>
+    </div>
+
+    <nav>
+      <a class="nav-item active" href="index.html">
+        <span class="nav-icon">▦</span>
+        Cashflow Engine
+      </a>
+      <a class="nav-item" href="waterfall.html">
+        <span class="nav-icon">≜</span>
+        Waterfall
+      </a>
+      <a class="nav-item" href="prepayment.html">
+        <span class="nav-icon">⌁</span>
+        Prepayment
+      </a>
+    </nav>
+
+
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Cashflow</p>
+        <h1>Cashflow formulas</h1>
+      </div>
+      <button class="icon-button" aria-label="Notifications">♢</button>
+    </header>
+
+    <div class="content content-solo">
+      <section class="workspace">
+        <section class="control-card" id="dealSelectCard">
+          <div class="card-heading">
+            <div>
+              <p class="section-label">Deal selection</p>
+              <h2>Choose a deal to auto-fill</h2>
+            </div>
+            <span class="badge">Cashflow</span>
+          </div>
+          <div class="form-grid form-grid-3">
+            <label>
+              <span>Deal</span>
+              <select id="deal" name="deal">
+                <option value="">Loading deals…</option>
+              </select>
+            </label>
+            <label>
+              <span>Group</span>
+              <select id="group" name="group">
+                <option value="">—</option>
+              </select>
+            </label>
+            <label>
+              <span>Class</span>
+              <select id="tranche" name="tranche">
+                <option value="">—</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="control-card formula-card">
+          <div class="card-heading">
+            <div>
+              <p class="section-label">Quick calculators</p>
+              <h2>Cashflow formulas</h2>
+            </div>
+          </div>
+          <div class="tabs" id="cfFormulaTabs" role="tablist"></div>
+          <div id="cfFormulaPanel" class="formula-panel"></div>
+          <div class="readable-box" id="cfFormulaOutput">
+            <p class="empty-note">Select a deal to auto-fill inputs, then calculate (you can still edit values).</p>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="api.js"></script>
+  <script src="cashflow.js"></script>
+</body>
+</html>
