@@ -1,1011 +1,303 @@
-2026-12-06 22:57:04.607 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06 22:57:05.469 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-26/12/06 22:57:06 ERROR Inbox: Ignoring error
-java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
-        at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:677)
-        at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
-        at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
-        at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
-        at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
-        at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
-        at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-26/12/06 22:57:06 WARN Executor: Issue communicating with driver in heartbeater
-org.apache.spark.SparkException: Exception thrown in awaitResult: 
-        at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:56)
-        at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:310)
-        at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75)
-        at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:101)
-        at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:85)
-        at org.apache.spark.storage.BlockManagerMaster.registerBlockManager(BlockManagerMaster.scala:80)
-        at org.apache.spark.storage.BlockManager.reregister(BlockManager.scala:642)
-        at org.apache.spark.executor.Executor.reportHeartBeat(Executor.scala:1240)
-        at org.apache.spark.executor.Executor.$anonfun$heartbeater$1(Executor.scala:296)
-        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-        at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1928)
-        at org.apache.spark.Heartbeater$$anon$1.run(Heartbeater.scala:46)
-        at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
-        at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305)
-        at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
-        at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:677)
-        at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
-        at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
-        at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
-        at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
-        at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
-        at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
-        ... 3 more
-2026-12-06T22:57:07.537+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=10 input=1 output=1 duration=5026.1ms {'pending': 0} ==========
-2026-12-06T22:57:07.667+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=10 input=0 output=0 duration=5058.2ms {'pending': 0} ==========
-2026-12-06 22:57:08.853 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06 22:57:09.585 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06T22:57:12.596+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=11 input=0 output=0 duration=5051.1ms {'pending': 0} ==========
-2026-12-06 22:57:12.613 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06T22:57:12.798+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=11 input=0 output=0 duration=5089.2ms {'pending': 0} ==========
-2026-12-06 22:57:13.523 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06 22:57:15.728 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-26/12/06 22:57:16 ERROR Inbox: Ignoring error
-java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
-        at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:677)
-        at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
-        at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
-        at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
-        at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
-        at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
-        at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-26/12/06 22:57:16 WARN Executor: Issue communicating with driver in heartbeater
-org.apache.spark.SparkException: Exception thrown in awaitResult: 
-        at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:56)
-        at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:310)
-        at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75)
-        at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:101)
-        at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:85)
-        at org.apache.spark.storage.BlockManagerMaster.registerBlockManager(BlockManagerMaster.scala:80)
-        at org.apache.spark.storage.BlockManager.reregister(BlockManager.scala:642)
-        at org.apache.spark.executor.Executor.reportHeartBeat(Executor.scala:1240)
-        at org.apache.spark.executor.Executor.$anonfun$heartbeater$1(Executor.scala:296)
-        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-        at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1928)
-        at org.apache.spark.Heartbeater$$anon$1.run(Heartbeater.scala:46)
-        at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
-        at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305)
-        at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
-        at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:677)
-        at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
-        at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
-        at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
-        at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
-        at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
-        at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
-        ... 3 more
-2026-12-06 22:57:16.361 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06T22:57:17.673+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=12 input=1 output=1 duration=5060.6ms {'pending': 0} ==========
-2026-12-06T22:57:17.917+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=12 input=0 output=0 duration=5033.0ms {'pending': 0} ==========
-2026-12-06 22:57:18.195 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06 22:57:18.210 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06 22:57:19.777 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06 22:57:20.179 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06T22:57:22.715+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=13 input=0 output=0 duration=5036.4ms {'pending': 0} ==========
-2026-12-06 22:57:22.793 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06T22:57:22.946+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=13 input=0 output=0 duration=5008.5ms {'pending': 0} ==========
-2026-12-06 22:57:23.339 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06T22:57:24.243+05:30 INFO py4j.java_gateway Callback Server Starting
-2026-12-06T22:57:24.243+05:30 INFO py4j.java_gateway Socket listening on ('127.0.0.1', 56397)
-2026-12-06 22:57:25.753 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06 22:57:26.181 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06T22:57:27.756+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=14 input=1 output=1 duration=5033.7ms {'pending': 0} ==========
-2026-12-06T22:57:28.018+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=14 input=0 output=0 duration=5025.2ms {'pending': 0} ==========
-2026-12-06 22:57:28.653 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06 22:57:29.029 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06 22:57:31.691 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06 22:57:32.003 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06T22:57:32.763+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=15 input=0 output=0 duration=5000.2ms {'pending': 0} ==========
-2026-12-06T22:57:33.091+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=15 input=0 output=0 duration=5048.8ms {'pending': 0} ==========
-26/12/06 22:57:34 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-2026-12-06 22:57:34.765 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06 22:57:34.965 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06 22:57:35.162 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06T22:57:35.164+05:30 INFO py4j.clientserver Python Server ready to receive messages
-2026-12-06T22:57:35.166+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:57:35.172+05:30 INFO fintel_v6.audit.progress QUERY START bronze_stock b4abc671-6f4c-4c62-98f6-a2d2859f0349
-26/12/06 22:57:35 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-2026-12-06T22:57:35.920+05:30 INFO py4j.clientserver Python Server ready to receive messages
-2026-12-06T22:57:35.920+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:57:35.924+05:30 INFO fintel_v6.audit.progress QUERY START bronze_news 145708e7-0be1-474f-bf7e-35b9674864db
-26/12/06 22:57:36 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
-26/12/06 22:57:36 WARN AdminClientConfig: These configurations '[key.deserializer, value.deserializer, enable.auto.commit, max.poll.records, auto.offset.reset]' were supplied but are not used yet.
-2026-12-06T22:57:37.765+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=16 input=1 output=1 duration=4992.6ms {'pending': 0} ==========
-2026-12-06T22:57:38.167+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=16 input=0 output=0 duration=5035.8ms {'pending': 0} ==========
-26/12/06 22:57:39 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-2026-12-06T22:57:39.506+05:30 INFO py4j.clientserver Python Server ready to receive messages
-2026-12-06T22:57:39.514+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:57:39.520+05:30 INFO fintel_v6.audit.progress QUERY START silver_stock fe145120-0dd6-47b4-96b5-fdfffab91e39
-26/12/06 22:57:39 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
-2026-12-06T22:57:39.691+05:30 INFO py4j.clientserver Python Server ready to receive messages
-2026-12-06T22:57:39.697+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:57:39.703+05:30 INFO fintel_v6.audit.progress QUERY START silver_stock_rejected f526985b-b7e0-4d94-a459-a60b3dd4f9a1
-2026-12-06 22:57:40.114 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06 22:57:41.184 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06T22:57:42.817+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=17 input=0 output=0 duration=5036.4ms {'pending': 0} ==========
-2026-12-06T22:57:43.307+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=17 input=0 output=0 duration=5088.2ms {'pending': 0} ==========
-2026-12-06 22:57:44.993 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06 22:57:45.932 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06T22:57:47.919+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=18 input=1 output=1 duration=5067.6ms {'pending': 0} ==========
-2026-12-06T22:57:48.391+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=18 input=0 output=0 duration=5048.8ms {'pending': 0} ==========
-2026-12-06T22:57:53.010+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=19 input=0 output=0 duration=5051.1ms {'pending': 0} ==========
-26/12/06 22:57:53 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
-2026-12-06T22:57:53.494+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=19 input=0 output=0 duration=5030.3ms {'pending': 0} ==========
-2026-12-06 22:57:53.831 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06 22:57:56.063 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06T22:57:58.058+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=20 input=1 output=1 duration=5022.5ms {'pending': 0} ==========
-2026-12-06T22:57:58.774+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=20 input=0 output=0 duration=5067.1ms {'pending': 0} ==========
-2026-12-06 22:58:01.025 Please replace `use_container_width` with `width`.) / 3]
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06T22:58:03.081+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=21 input=0 output=0 duration=5012.8ms {'pending': 0} ==========
-2026-12-06 22:58:03.810 Please replace `use_container_width` with `width`./ 2]
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06T22:58:03.906+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=21 input=0 output=0 duration=5087.8ms {'pending': 0} ==========
-2026-12-06 22:58:07.633 Please replace `use_container_width` with `width`./ 1]
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06T22:58:08.164+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=22 input=1 output=1 duration=5071.8ms {'pending': 0} ==========
-2026-12-06T22:58:09.070+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=22 input=0 output=0 duration=5046.2ms {'pending': 0} ==========
-2026-12-06 22:58:09.719 Please replace `use_container_width` with `width`. 50]
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06T22:58:13.182+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=23 input=0 output=0 duration=4999.8ms {'pending': 0} ==========
-2026-12-06 22:58:13.514 Please replace `use_container_width` with `width`. 50]
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06T22:58:14.160+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=23 input=0 output=0 duration=5055.4ms {'pending': 0} ==========
-2026-12-06 22:58:15.493 Please replace `use_container_width` with `width`. 50]
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06 22:58:17.891 Please replace `use_container_width` with `width`. 50]
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06T22:58:18.287+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=24 input=1 output=1 duration=5075.6ms {'pending': 0} ==========
-2026-12-06T22:58:19.341+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=24 input=0 output=0 duration=5090.1ms {'pending': 0} ==========
-2026-12-06 22:58:19.765 Please replace `use_container_width` with `width`. 50]
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06 22:58:22.702 Please replace `use_container_width` with `width`. 50]  
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06T22:58:23.447+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=25 input=0 output=0 duration=5028.2ms {'pending': 0} ==========
-2026-12-06 22:58:24.283 Please replace `use_container_width` with `width`. 50]
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06T22:58:24.429+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=25 input=0 output=0 duration=5006.4ms {'pending': 0} ==========
-2026-12-06T22:58:28.616+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=26 input=0 output=0 duration=5032.8ms {'pending': 0} ==========
-2026-12-06T22:58:29.691+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=26 input=0 output=0 duration=5082.9ms {'pending': 0} ==========
-26/12/06 22:58:32 ERROR Executor: Exception in task 0.0 in stage 15.0 (TID 133) 
-org.apache.spark.SparkException: Python worker failed to connect back.
-        at org.apache.spark.api.python.PythonWorkerFactory.createSimpleWorker(PythonWorkerFactory.scala:203)
-        at org.apache.spark.api.python.PythonWorkerFactory.create(PythonWorkerFactory.scala:109)
-        at org.apache.spark.SparkEnv.createPythonWorker(SparkEnv.scala:124)
-        at org.apache.spark.api.python.BasePythonRunner.compute(PythonRunner.scala:174)
-        at org.apache.spark.api.python.PythonRDD.compute(PythonRDD.scala:67)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
-        at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
-        at org.apache.spark.scheduler.Task.run(Task.scala:141)
-        at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:621)
-        at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
-        at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
-        at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
-        at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:624)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: java.net.SocketTimeoutException: Accept timed out
-        at java.base/sun.nio.ch.NioSocketImpl.timedAccept(NioSocketImpl.java:713)
-        at java.base/sun.nio.ch.NioSocketImpl.accept(NioSocketImpl.java:757)
-        at java.base/java.net.ServerSocket.implAccept(ServerSocket.java:675)
-        at java.base/java.net.ServerSocket.platformImplAccept(ServerSocket.java:641)
-        at java.base/java.net.ServerSocket.implAccept(ServerSocket.java:617)
-        at java.base/java.net.ServerSocket.implAccept(ServerSocket.java:574)
-        at java.base/java.net.ServerSocket.accept(ServerSocket.java:532)
-        at org.apache.spark.api.python.PythonWorkerFactory.createSimpleWorker(PythonWorkerFactory.scala:190)
-        ... 41 more
-26/12/06 22:58:32 WARN TaskSetManager: Lost task 0.0 in stage 15.0 (TID 133) (127.0.0.1 executor driver): org.apache.spark.SparkException: Python worker failed to connect back.
-        at org.apache.spark.api.python.PythonWorkerFactory.createSimpleWorker(PythonWorkerFactory.scala:203)
-        at org.apache.spark.api.python.PythonWorkerFactory.create(PythonWorkerFactory.scala:109)
-        at org.apache.spark.SparkEnv.createPythonWorker(SparkEnv.scala:124)
-        at org.apache.spark.api.python.BasePythonRunner.compute(PythonRunner.scala:174)
-        at org.apache.spark.api.python.PythonRDD.compute(PythonRDD.scala:67)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
-        at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
-        at org.apache.spark.scheduler.Task.run(Task.scala:141)
-        at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:621)
-        at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
-        at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
-        at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
-        at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:624)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: java.net.SocketTimeoutException: Accept timed out
-        at java.base/sun.nio.ch.NioSocketImpl.timedAccept(NioSocketImpl.java:713)
-        at java.base/sun.nio.ch.NioSocketImpl.accept(NioSocketImpl.java:757)
-        at java.base/java.net.ServerSocket.implAccept(ServerSocket.java:675)
-        at java.base/java.net.ServerSocket.platformImplAccept(ServerSocket.java:641)
-        at java.base/java.net.ServerSocket.implAccept(ServerSocket.java:617)
-        at java.base/java.net.ServerSocket.implAccept(ServerSocket.java:574)
-        at java.base/java.net.ServerSocket.accept(ServerSocket.java:532)
-        at org.apache.spark.api.python.PythonWorkerFactory.createSimpleWorker(PythonWorkerFactory.scala:190)
-        ... 41 more
-
-26/12/06 22:58:32 ERROR TaskSetManager: Task 0 in stage 15.0 failed 1 times; aborting job
-2026-12-06T22:58:33.752+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=27 input=1 output=1 duration=5074.3ms {'pending': 0} ==========
-2026-12-06T22:58:34.764+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=27 input=0 output=0 duration=5045.8ms {'pending': 0} ==========
-Traceback (most recent call last)::>   (9 + 1) / 50][Stage 15:>   (0 + 1) / 3]
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\worker.py", line 1303, in <module>
-  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\java_gateway.py", line 220, in local_connect_and_auth
-pyspark.errors.exceptions.base.PySparkRuntimeError: [CANNOT_OPEN_SOCKET] Can not open socket: ["tried to connect to ('127.0.0.1', 56338), but an error occurred: [WinError 10061] No connection could be made because the target machine actively refused it"].
-2026-12-06T22:58:38.856+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=28 input=0 output=0 duration=5024.7ms {'pending': 0} ==========
-2026-12-06T22:58:39.815+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=28 input=0 output=0 duration=5028.4ms {'pending': 0} ==========
-26/12/06 22:58:43 WARN TaskSetManager: Lost task 1.0 in stage 15.0 (TID 185) (127.0.0.1 executor driver): TaskKilled (Stage cancelled: Job aborted due to stage failure: Task 0 in stage 15.0 failed 1 times, most recent failure: Lost task 0.0 in stage 15.0 (TID 133) (127.0.0.1 executor driver): org.apache.spark.SparkException: Python worker failed to connect back.
-        at org.apache.spark.api.python.PythonWorkerFactory.createSimpleWorker(PythonWorkerFactory.scala:203)
-        at org.apache.spark.api.python.PythonWorkerFactory.create(PythonWorkerFactory.scala:109)
-        at org.apache.spark.SparkEnv.createPythonWorker(SparkEnv.scala:124)
-        at org.apache.spark.api.python.BasePythonRunner.compute(PythonRunner.scala:174)
-        at org.apache.spark.api.python.PythonRDD.compute(PythonRDD.scala:67)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
-        at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
-        at org.apache.spark.scheduler.Task.run(Task.scala:141)
-        at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:621)
-        at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
-        at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
-        at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
-        at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:624)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: java.net.SocketTimeoutException: Accept timed out
-        at java.base/sun.nio.ch.NioSocketImpl.timedAccept(NioSocketImpl.java:713)
-        at java.base/sun.nio.ch.NioSocketImpl.accept(NioSocketImpl.java:757)
-        at java.base/java.net.ServerSocket.implAccept(ServerSocket.java:675)
-        at java.base/java.net.ServerSocket.platformImplAccept(ServerSocket.java:641)
-        at java.base/java.net.ServerSocket.implAccept(ServerSocket.java:617)
-        at java.base/java.net.ServerSocket.implAccept(ServerSocket.java:574)
-        at java.base/java.net.ServerSocket.accept(ServerSocket.java:532)
-        at org.apache.spark.api.python.PythonWorkerFactory.createSimpleWorker(PythonWorkerFactory.scala:190)
-        ... 41 more
-
-Driver stacktrace:)
-2026-12-06T22:58:43.965+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=29 input=1 output=1 duration=5041.5ms {'pending': 0} ==========
-2026-12-06T22:58:45.067+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=29 input=0 output=0 duration=5057.0ms {'pending': 0} ==========
-Traceback (most recent call last):                                  (0 + 3) / 3]
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\worker.py", line 1303, in <module>
-  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\python\lib\pyspark.zip\pyspark\java_gateway.py", line 220, in local_connect_and_auth
-pyspark.errors.exceptions.base.PySparkRuntimeError: [CANNOT_OPEN_SOCKET] Can not open socket: ["tried to connect to ('127.0.0.1', 56352), but an error occurred: [WinError 10061] No connection could be made because the target machine actively refused it"].
-2026-12-06T22:58:49.014+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=30 input=0 output=0 duration=5004.1ms {'pending': 0} ==========
-26/12/06 22:58:49 WARN HDFSBackedStateStoreProvider: The state for version 50 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
-26/12/06 22:58:49 WARN HDFSBackedStateStoreProvider: The state for version 50 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
-26/12/06 22:58:49 WARN HDFSBackedStateStoreProvider: The state for version 50 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
-2026-12-06T22:58:50.236+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=30 input=0 output=0 duration=5013.6ms {'pending': 0} ==========
-2026-12-06T22:58:54.066+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=31 input=1 output=1 duration=5025.0ms {'pending': 0} ==========
-26/12/06 22:58:54 WARN HDFSBackedStateStoreProvider: The state for version 50 doesn't exist in loadedMaps. Reading snapshot file and delta files if needed...Note that this is normal for the first batch of starting query.
-2026-12-06 22:58:54.912 Please replace `use_container_width` with `width`.) / 4]
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-26/12/06 22:58:55 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 79948 milliseconds
-2026-12-06T22:58:55.256+05:30 INFO py4j.clientserver Python Server ready to receive messages
-2026-12-06T22:58:55.260+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:58:55.314+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=31 input=0 output=0 duration=5025.3ms {'pending': 0} ==========
-2026-12-06 22:58:55.583 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06T22:58:55.732+05:30 INFO fintel_v6.audit.log ========== BRONZE_STOCK | SUCCESS | batch=74 input=998 output=None duration=79890.0ms {'watermark': None, 'input_rate': 0.0, 'process_rate': 12.492020377764703, 'state_rows': 0, 'spark_duration_ms': 79890, 'within_spec': None} ==========
-26/12/06 22:58:56 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 75792 milliseconds
-2026-12-06T22:58:56.609+05:30 INFO py4j.clientserver Received command c on object id p0
-26/12/06 22:58:56 ERROR DeltaFileFormatWriter: Aborting job a84b9123-b55c-4823-a01d-52f2fc88fdd4
-java.lang.InterruptedException
-        at java.base/java.util.concurrent.locks.AbstractQueuedSynchronizer.acquireSharedInterruptibly(AbstractQueuedSynchronizer.java:1048)
-        at scala.concurrent.impl.Promise$DefaultPromise.tryAwait(Promise.scala:242)
-        at scala.concurrent.impl.Promise$DefaultPromise.ready(Promise.scala:258)
-        at scala.concurrent.impl.Promise$DefaultPromise.ready(Promise.scala:187)
-        at org.apache.spark.util.ThreadUtils$.awaitReady(ThreadUtils.scala:342)
-        at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:986)
-        at org.apache.spark.SparkContext.runJob(SparkContext.scala:2393)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeWrite$1(DeltaFileFormatWriter.scala:267)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.writeAndCommit(DeltaFileFormatWriter.scala:300)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeWrite(DeltaFileFormatWriter.scala:236)
-        at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.write(DeltaFileFormatWriter.scala:216)
-        at org.apache.spark.sql.delta.files.TransactionalWrite.$anonfun$writeFiles$2(TransactionalWrite.scala:456)
-        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-        at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
-        at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
-        at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
-        at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
-        at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
-        at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:414)
-        at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:372)
-        at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:165)
-        at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:247)
-        at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:243)
-        at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:165)
-        at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:236)
-        at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:233)
-        at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:165)
-        at org.apache.spark.sql.delta.sources.DeltaSink.$anonfun$addBatchWithStatusImpl$4(DeltaSink.scala:151)
-        at org.apache.spark.util.Utils$.timeTakenMs(Utils.scala:552)
-        at org.apache.spark.sql.delta.sources.DeltaSink.addBatchWithStatusImpl(DeltaSink.scala:151)
-        at org.apache.spark.sql.delta.sources.DeltaSink.addBatch(DeltaSink.scala:104)
-        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$17(MicroBatchExecution.scala:732)
-        at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
-        at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
-        at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
-        at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
-        at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
-        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$16(MicroBatchExecution.scala:729)
-        at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427)
-        at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425)
-        at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67)
-        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runBatch(MicroBatchExecution.scala:729)
-        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$2(MicroBatchExecution.scala:286)
-        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-        at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427)
-        at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425)
-        at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67)
-        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:249)
-        at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.execute(TriggerExecutor.scala:67)
-        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:239)
-        at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:311)
-        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-        at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
-        at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:289)
-        at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.$anonfun$run$1(StreamExecution.scala:211)
-        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-        at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
-        at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:211)
-2026-12-06T22:58:57.010+05:30 INFO fintel_v6.audit.log ========== SILVER_STOCK_REJECTED | SUCCESS | batch=60 input=1996 output=None duration=75786.0ms {'watermark': None, 'input_rate': 0.0, 'process_rate': 26.337318238197028, 'state_rows': 0, 'spark_duration_ms': 75786, 'within_spec': False} ==========
-2026-12-06T22:58:57.013+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:58:57.018+05:30 INFO fintel_v6.audit.progress QUERY END f526985b-b7e0-4d94-a459-a60b3dd4f9a1 exception=None
-2026-12-06T22:58:57.030+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:58:57.044+05:30 INFO fintel_v6.audit.progress QUERY END fe145120-0dd6-47b4-96b5-fdfffab91e39 exception=None
-26/12/06 22:58:58 WARN TaskSetManager: Lost task 3.0 in stage 22.0 (TID 333) (127.0.0.1 executor driver): TaskKilled (Stage cancelled: Job 11 cancelled part of cancelled job group ed7e15fd-1930-4bba-9d85-34b83fa59139)
-26/12/06 22:58:58 WARN ProcessingTimeExecutor: Current batch is falling behind. The trigger interval is 1000 milliseconds, but spent 82691 milliseconds
-2026-12-06T22:58:58.619+05:30 INFO py4j.clientserver Received command c on object id p0
-26/12/06 22:58:58 ERROR TorrentBroadcast: Store broadcast broadcast_41 fail, remove all pieces of the broadcast
-2026-12-06T22:58:58.928+05:30 INFO fintel_v6.audit.log ========== BRONZE_NEWS | SUCCESS | batch=71 input=14 output=None duration=82690.0ms {'watermark': None, 'input_rate': 0.0, 'process_rate': 0.16930705042931432, 'state_rows': 0, 'spark_duration_ms': 82690, 'within_spec': None} ==========
-2026-12-06T22:58:58.941+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:58:58.945+05:30 INFO fintel_v6.audit.progress QUERY END 145708e7-0be1-474f-bf7e-35b9674864db exception=None
-2026-12-06T22:58:58.945+05:30 INFO py4j.clientserver Received command c on object id p0
-2026-12-06T22:58:58.948+05:30 INFO fintel_v6.audit.progress QUERY END b4abc671-6f4c-4c62-98f6-a2d2859f0349 exception=None
-2026-12-06T22:58:59.090+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=32 input=0 output=0 duration=4994.1ms {'pending': 0} ==========
-26/12/06 22:58:59 WARN SparkEnv: Exception while deleting Spark temp dir: C:\Users\2000209446\AppData\Local\Temp\spark-73c98361-4066-453c-9843-5aaabfd8cdd4\userFiles-5e2a25c1-6986-4d93-a19f-8f5441049c3c
-java.io.IOException: Failed to delete: C:\Users\2000209446\AppData\Local\Temp\spark-73c98361-4066-453c-9843-5aaabfd8cdd4\userFiles-5e2a25c1-6986-4d93-a19f-8f5441049c3c\org.xerial.snappy_snappy-java-1.1.10.5.jar
-        at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:147)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:130)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:90)
-        at org.apache.spark.util.SparkFileUtils.deleteRecursively(SparkFileUtils.scala:121)
-        at org.apache.spark.util.SparkFileUtils.deleteRecursively$(SparkFileUtils.scala:120)
-        at org.apache.spark.util.Utils$.deleteRecursively(Utils.scala:1126)
-        at org.apache.spark.SparkEnv.stop(SparkEnv.scala:108)
-        at org.apache.spark.SparkContext.$anonfun$stop$25(SparkContext.scala:2305)
-        at org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1375)
-        at org.apache.spark.SparkContext.stop(SparkContext.scala:2305)
-        at org.apache.spark.SparkContext.stop(SparkContext.scala:2211)
-        at org.apache.spark.api.java.JavaSparkContext.stop(JavaSparkContext.scala:550)
-        at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-        at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
-        at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-        at java.base/java.lang.reflect.Method.invoke(Method.java:569)
-        at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
-        at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
-        at py4j.Gateway.invoke(Gateway.java:282)
-        at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
-        at py4j.commands.CallCommand.execute(CallCommand.java:79)
-        at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
-        at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
-        at java.base/java.lang.Thread.run(Thread.java:840)
+================================================================
+ FinTel V6 local setup - no admin, no Docker, no PowerShell
+ Everything is installed inside: C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel
+================================================================
+[1/5] Python: C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\tools\python\tools\python.exe
+[3/5] Installing Python packages - first run downloads about 1 GB ...
+WARNING: The following features are always enabled: truststore.
+Requirement already satisfied: pip in .\.venv-v6\Lib\site-packages (26.3)
+ERROR: Exception:
 Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "C:\Users\2000209446\Downloads\Fintel\fintel_v6\engine.py", line 30, in <module>
-    if __name__=='__main__': main()
-                             ^^^^^^
-  File "C:\Users\2000209446\Downloads\Fintel\fintel_v6\engine.py", line 17, in main
-    queries.append(news.start(s))
-                   ^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Downloads\Fintel\fintel_v6\silver\news.py", line 60, in start
-    s.createDataFrame([('Financial market warmup',)],['text']).select(classify('text')).collect()
-  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\sql\dataframe.py", line 1262, in collect
-    sock_info = self._jdf.collectToPython()
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\py4j\java_gateway.py", line 1322, in __call__
-    return_value = get_return_value(
-                   ^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\pyspark\errors\exceptions\captured.py", line 179, in deco
-    return f(*a, **kw)
-           ^^^^^^^^^^^
-  File "C:\Users\2000209446\Downloads\Fintel\.venv-v6\Lib\site-packages\py4j\protocol.py", line 326, in get_return_value
-    raise Py4JJavaError(
-py4j.protocol.Py4JJavaError: An error occurred while calling o266.collectToPython.
-: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 15.0 failed 1 times, most recent failure: Lost task 0.0 in stage 15.0 (TID 133) (127.0.0.1 executor driver): org.apache.spark.SparkException: Python worker failed to connect back.
-        at org.apache.spark.api.python.PythonWorkerFactory.createSimpleWorker(PythonWorkerFactory.scala:203)
-        at org.apache.spark.api.python.PythonWorkerFactory.create(PythonWorkerFactory.scala:109)
-        at org.apache.spark.SparkEnv.createPythonWorker(SparkEnv.scala:124)
-        at org.apache.spark.api.python.BasePythonRunner.compute(PythonRunner.scala:174)
-        at org.apache.spark.api.python.PythonRDD.compute(PythonRDD.scala:67)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
-        at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
-        at org.apache.spark.scheduler.Task.run(Task.scala:141)
-        at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:621)
-        at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
-        at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
-        at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
-        at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:624)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: java.net.SocketTimeoutException: Accept timed out
-        at java.base/sun.nio.ch.NioSocketImpl.timedAccept(NioSocketImpl.java:713)
-        at java.base/sun.nio.ch.NioSocketImpl.accept(NioSocketImpl.java:757)
-        at java.base/java.net.ServerSocket.implAccept(ServerSocket.java:675)
-        at java.base/java.net.ServerSocket.platformImplAccept(ServerSocket.java:641)
-        at java.base/java.net.ServerSocket.implAccept(ServerSocket.java:617)
-        at java.base/java.net.ServerSocket.implAccept(ServerSocket.java:574)
-        at java.base/java.net.ServerSocket.accept(ServerSocket.java:532)
-        at org.apache.spark.api.python.PythonWorkerFactory.createSimpleWorker(PythonWorkerFactory.scala:190)
-        ... 41 more
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\cli\base_command.py", line 110, in _run_wrapper
+    status = _inner_run()
+             ^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\cli\base_command.py", line 103, in _inner_run
+    return self.run(options, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\cli\req_command.py", line 162, in wrapper
+    return func(self, options, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\commands\install.py", line 655, in run
+    requirement_set = resolver.resolve(
+                      ^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\resolution\resolvelib\resolver.py", line 103, in resolve
+    result = self._result = resolver.resolve(
+                            ^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\resolvelib\resolvers\resolution.py", line 601, in resolve
+    state = resolution.resolve(requirements, max_rounds=max_rounds)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\resolvelib\resolvers\resolution.py", line 434, in resolve
+    self._add_to_criteria(self.state.criteria, r, parent=None)
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\resolvelib\resolvers\resolution.py", line 150, in _add_to_criteria
+    if not criterion.candidates:
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\resolvelib\structs.py", line 194, in __bool__
+    return bool(self._sequence)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\resolution\resolvelib\found_candidates.py", line 165, in __bool__
+    self._bool = any(self)
+                 ^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\resolution\resolvelib\found_candidates.py", line 149, in <genexpr>
+    return (c for c in iterator if id(c) not in self._incompatible_ids)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\resolution\resolvelib\found_candidates.py", line 95, in _iter_built_with_inserted
+    for version, func in infos:
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\resolution\resolvelib\factory.py", line 312, in iter_index_candidate_infos
+    result = self._finder.find_best_candidate(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\package_finder.py", line 988, in find_best_candidate
+    candidates = self.find_all_candidates(project_name)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\package_finder.py", line 925, in find_all_candidates
+    page_candidates = list(page_candidates_it)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\sources.py", line 195, in page_candidates
+    yield from self._candidates_from_page(self._link)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\package_finder.py", line 863, in process_project_url
+    index_response = self._link_collector.fetch_response(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\collector.py", line 460, in fetch_response
+    return _get_index_content(
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\collector.py", line 353, in _get_index_content
+    resp = _get_simple_response(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\collector.py", line 153, in _get_simple_response
+    resp = session.get(url, headers=headers)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\requests\sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\network\session.py", line 545, in request
+    return super().request(method, url, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\cachecontrol\adapter.py", line 76, in send
+    resp = super().send(request, stream, timeout, verify, cert, proxies)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\urllib3\connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\urllib3\connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\urllib3\connection.py", line 878, in connect
+    wrapped_socket, is_verified = _ssl_wrap_socket_and_match_hostname(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\urllib3\connection.py", line 1042, in _ssl_wrap_socket_and_match_hostname
+    context.verify_mode = resolve_cert_reqs(cert_reqs)
+    ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\truststore\_api.py", line 333, in verify_mode
+    _original_super_SSLContext.verify_mode.__set__(  # type: ignore[attr-defined]
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\tools\python\tools\Lib\ssl.py", line 742, in verify_mode
+    super(SSLContext, SSLContext).verify_mode.__set__(self, value)
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\tools\python\tools\Lib\ssl.py", line 742, in verify_mode
+    super(SSLContext, SSLContext).verify_mode.__set__(self, value)
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\tools\python\tools\Lib\ssl.py", line 742, in verify_mode
+    super(SSLContext, SSLContext).verify_mode.__set__(self, value)
+  [Previous line repeated 475 more times]
+RecursionError: maximum recursion depth exceeded
+Requirement already satisfied: pip in .\.venv-v6\Lib\site-packages (26.3)
+ERROR: Exception:
+Traceback (most recent call last):
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\cli\base_command.py", line 110, in _run_wrapper
+    status = _inner_run()
+             ^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\cli\base_command.py", line 103, in _inner_run
+    return self.run(options, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\cli\req_command.py", line 162, in wrapper
+    return func(self, options, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\commands\install.py", line 655, in run
+    requirement_set = resolver.resolve(
+                      ^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\resolution\resolvelib\resolver.py", line 103, in resolve
+    result = self._result = resolver.resolve(
+                            ^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\resolvelib\resolvers\resolution.py", line 601, in resolve
+    state = resolution.resolve(requirements, max_rounds=max_rounds)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\resolvelib\resolvers\resolution.py", line 434, in resolve
+    self._add_to_criteria(self.state.criteria, r, parent=None)
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\resolvelib\resolvers\resolution.py", line 150, in _add_to_criteria
+    if not criterion.candidates:
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\resolvelib\structs.py", line 194, in __bool__
+    return bool(self._sequence)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\resolution\resolvelib\found_candidates.py", line 165, in __bool__
+    self._bool = any(self)
+                 ^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\resolution\resolvelib\found_candidates.py", line 149, in <genexpr>
+    return (c for c in iterator if id(c) not in self._incompatible_ids)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\resolution\resolvelib\found_candidates.py", line 95, in _iter_built_with_inserted
+    for version, func in infos:
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\resolution\resolvelib\factory.py", line 312, in iter_index_candidate_infos
+    result = self._finder.find_best_candidate(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\package_finder.py", line 988, in find_best_candidate
+    candidates = self.find_all_candidates(project_name)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\package_finder.py", line 925, in find_all_candidates
+    page_candidates = list(page_candidates_it)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\sources.py", line 195, in page_candidates
+    yield from self._candidates_from_page(self._link)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\package_finder.py", line 863, in process_project_url
+    index_response = self._link_collector.fetch_response(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\collector.py", line 460, in fetch_response
+    return _get_index_content(
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\collector.py", line 353, in _get_index_content
+    resp = _get_simple_response(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\collector.py", line 153, in _get_simple_response
+    resp = session.get(url, headers=headers)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\requests\sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\network\session.py", line 545, in request
+    return super().request(method, url, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\cachecontrol\adapter.py", line 76, in send
+    resp = super().send(request, stream, timeout, verify, cert, proxies)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\urllib3\connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\urllib3\connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\urllib3\connection.py", line 878, in connect
+    wrapped_socket, is_verified = _ssl_wrap_socket_and_match_hostname(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\urllib3\connection.py", line 1042, in _ssl_wrap_socket_and_match_hostname
+    context.verify_mode = resolve_cert_reqs(cert_reqs)
+    ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\truststore\_api.py", line 333, in verify_mode
+    _original_super_SSLContext.verify_mode.__set__(  # type: ignore[attr-defined]
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\tools\python\tools\Lib\ssl.py", line 742, in verify_mode
+    super(SSLContext, SSLContext).verify_mode.__set__(self, value)
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\tools\python\tools\Lib\ssl.py", line 742, in verify_mode
+    super(SSLContext, SSLContext).verify_mode.__set__(self, value)
+  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\tools\python\tools\Lib\ssl.py", line 742, in verify_mode
+    super(SSLContext, SSLContext).verify_mode.__set__(self, value)
+  [Previous line repeated 475 more times]
+RecursionError: maximum recursion depth exceeded
+Requirement already satisfied: truststore in .\.venv-v6\Lib\site-packages (0.10.5)
+Requirement already satisfied: pyspark==3.5.3 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 1)) (3.5.3)
+Requirement already satisfied: delta-spark==3.3.2 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 2)) (3.3.2)
+Requirement already satisfied: deltalake==1.5.0 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 3)) (1.5.0)
+Requirement already satisfied: kafka-python<3,>=2.3.3 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 4)) (2.3.3)
+Requirement already satisfied: psycopg<4,>=3.2 in .\.venv-v6\Lib\site-packages (from psycopg[binary]<4,>=3.2->-r fintel_v6\requirements.txt (line 5)) (3.3.9)
+Requirement already satisfied: psycopg-pool<4,>=3.2 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 6)) (3.3.3)
+Requirement already satisfied: requests<3,>=2.32 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 7)) (2.34.2)
+Requirement already satisfied: feedparser<7,>=6 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 8)) (6.0.14)
+Requirement already satisfied: python-dotenv<2,>=1 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 9)) (1.2.4)
+Requirement already satisfied: numpy<2,>=1.26 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 10)) (1.26.4)
+Requirement already satisfied: pandas<3,>=2.2 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 11)) (2.3.3)
+Requirement already satisfied: pyarrow<21,>=18 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 12)) (20.0.0)
+Requirement already satisfied: transformers<5,>=4.45 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 13)) (4.57.6)
+Requirement already satisfied: sentence-transformers<4,>=3.3 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 14)) (3.4.1)
+Requirement already satisfied: faiss-cpu<2,>=1.8 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 15)) (1.16.1)
+Requirement already satisfied: streamlit<2,>=1.68 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 16)) (1.68.0)
+Requirement already satisfied: plotly<7,>=5.24 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 17)) (6.9.0)
+Requirement already satisfied: pytest<9,>=8 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 18)) (8.4.2)
+Requirement already satisfied: psutil<8,>=6 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 19)) (7.2.2)
+Requirement already satisfied: tzdata in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 20)) (2026.6)
+Requirement already satisfied: py4j==0.10.9.7 in .\.venv-v6\Lib\site-packages (from pyspark==3.5.3->-r fintel_v6\requirements.txt (line 1)) (0.10.9.7)
+Requirement already satisfied: importlib_metadata>=1.0.0 in .\.venv-v6\Lib\site-packages (from delta-spark==3.3.2->-r fintel_v6\requirements.txt (line 2)) (10.2.0)
+Requirement already satisfied: arro3-core>=0.5.0 in .\.venv-v6\Lib\site-packages (from deltalake==1.5.0->-r fintel_v6\requirements.txt (line 3)) (0.9.1)
+Requirement already satisfied: deprecated>=1.2.18 in .\.venv-v6\Lib\site-packages (from deltalake==1.5.0->-r fintel_v6\requirements.txt (line 3)) (1.3.1)
+Requirement already satisfied: typing-extensions>=4.6 in .\.venv-v6\Lib\site-packages (from psycopg<4,>=3.2->psycopg[binary]<4,>=3.2->-r fintel_v6\requirements.txt (line 5)) (4.16.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in .\.venv-v6\Lib\site-packages (from requests<3,>=2.32->-r fintel_v6\requirements.txt (line 7)) (3.5.3)
+Requirement already satisfied: idna<4,>=2.5 in .\.venv-v6\Lib\site-packages (from requests<3,>=2.32->-r fintel_v6\requirements.txt (line 7)) (3.21)
+Requirement already satisfied: urllib3<3,>=1.26 in .\.venv-v6\Lib\site-packages (from requests<3,>=2.32->-r fintel_v6\requirements.txt (line 7)) (2.8.0)
+Requirement already satisfied: certifi>=2023.5.7 in .\.venv-v6\Lib\site-packages (from requests<3,>=2.32->-r fintel_v6\requirements.txt (line 7)) (2026.11.20)
+Requirement already satisfied: feedparser-sgmllib<3,>=2 in .\.venv-v6\Lib\site-packages (from feedparser<7,>=6->-r fintel_v6\requirements.txt (line 8)) (2.1.0)
+Requirement already satisfied: python-dateutil>=2.8.2 in .\.venv-v6\Lib\site-packages (from pandas<3,>=2.2->-r fintel_v6\requirements.txt (line 11)) (4.0.0)
+Requirement already satisfied: pytz>=2020.1 in .\.venv-v6\Lib\site-packages (from pandas<3,>=2.2->-r fintel_v6\requirements.txt (line 11)) (2026.6)
+Requirement already satisfied: filelock in .\.venv-v6\Lib\site-packages (from transformers<5,>=4.45->-r fintel_v6\requirements.txt (line 13)) (4.3.3)
+Requirement already satisfied: huggingface-hub<1.0,>=0.34.0 in .\.venv-v6\Lib\site-packages (from transformers<5,>=4.45->-r fintel_v6\requirements.txt (line 13)) (0.36.2)
+Requirement already satisfied: packaging>=20.0 in .\.venv-v6\Lib\site-packages (from transformers<5,>=4.45->-r fintel_v6\requirements.txt (line 13)) (26.4)
+Requirement already satisfied: pyyaml>=5.1 in .\.venv-v6\Lib\site-packages (from transformers<5,>=4.45->-r fintel_v6\requirements.txt (line 13)) (6.0.4)
+Requirement already satisfied: regex!=2019.12.17 in .\.venv-v6\Lib\site-packages (from transformers<5,>=4.45->-r fintel_v6\requirements.txt (line 13)) (2026.12.6)
+Requirement already satisfied: tokenizers<=0.23.0,>=0.22.0 in .\.venv-v6\Lib\site-packages (from transformers<5,>=4.45->-r fintel_v6\requirements.txt (line 13)) (0.22.2)
+Requirement already satisfied: safetensors>=0.4.3 in .\.venv-v6\Lib\site-packages (from transformers<5,>=4.45->-r fintel_v6\requirements.txt (line 13)) (0.8.0)
+Requirement already satisfied: tqdm>=4.27 in .\.venv-v6\Lib\site-packages (from transformers<5,>=4.45->-r fintel_v6\requirements.txt (line 13)) (4.70.1)
+Requirement already satisfied: torch>=1.11.0 in .\.venv-v6\Lib\site-packages (from sentence-transformers<4,>=3.3->-r fintel_v6\requirements.txt (line 14)) (2.15.0)
+Requirement already satisfied: scikit-learn in .\.venv-v6\Lib\site-packages (from sentence-transformers<4,>=3.3->-r fintel_v6\requirements.txt (line 14)) (1.9.1)
+Requirement already satisfied: scipy in .\.venv-v6\Lib\site-packages (from sentence-transformers<4,>=3.3->-r fintel_v6\requirements.txt (line 14)) (1.17.1)
+Requirement already satisfied: Pillow in .\.venv-v6\Lib\site-packages (from sentence-transformers<4,>=3.3->-r fintel_v6\requirements.txt (line 14)) (13.0.0)
+Requirement already satisfied: altair!=5.4.0,!=5.4.1,<7,>=5.0.0 in .\.venv-v6\Lib\site-packages (from streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (6.4.0)
+Requirement already satisfied: click<9,>=7.0 in .\.venv-v6\Lib\site-packages (from streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (8.5.1)
+Requirement already satisfied: pydeck<1,>=0.8.0b4 in .\.venv-v6\Lib\site-packages (from streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (0.9.3)
+Requirement already satisfied: protobuf<8,>=5.26.1 in .\.venv-v6\Lib\site-packages (from streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (7.36.2)
+Requirement already satisfied: starlette<2,>=0.46.0 in .\.venv-v6\Lib\site-packages (from streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (1.10.0)
+Requirement already satisfied: uvicorn<1,>=0.30.0 in .\.venv-v6\Lib\site-packages (from streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (0.56.0)
+Requirement already satisfied: anyio<5,>=4.0.0 in .\.venv-v6\Lib\site-packages (from streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (4.16.0)
+Requirement already satisfied: python-multipart<1,>=0.0.10 in .\.venv-v6\Lib\site-packages (from streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (0.0.34)
+Requirement already satisfied: websockets<18,>=12.0.0 in .\.venv-v6\Lib\site-packages (from streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (17.4)
+Requirement already satisfied: itsdangerous<3,>=2.1.2 in .\.venv-v6\Lib\site-packages (from streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (2.2.0)
+Requirement already satisfied: watchdog<8,>=2.1.5 in .\.venv-v6\Lib\site-packages (from streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (7.1.1)
+Requirement already satisfied: narwhals>=1.15.1 in .\.venv-v6\Lib\site-packages (from plotly<7,>=5.24->-r fintel_v6\requirements.txt (line 17)) (2.30.0)
+Requirement already satisfied: colorama>=0.4 in .\.venv-v6\Lib\site-packages (from pytest<9,>=8->-r fintel_v6\requirements.txt (line 18)) (0.4.6)
+Requirement already satisfied: iniconfig>=1 in .\.venv-v6\Lib\site-packages (from pytest<9,>=8->-r fintel_v6\requirements.txt (line 18)) (2.3.1)
+Requirement already satisfied: pluggy<2,>=1.5 in .\.venv-v6\Lib\site-packages (from pytest<9,>=8->-r fintel_v6\requirements.txt (line 18)) (1.7.0)
+Requirement already satisfied: pygments>=2.7.2 in .\.venv-v6\Lib\site-packages (from pytest<9,>=8->-r fintel_v6\requirements.txt (line 18)) (2.21.0)
+Requirement already satisfied: jinja2 in .\.venv-v6\Lib\site-packages (from altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (3.1.6)
+Requirement already satisfied: jsonschema>=4.18.0 in .\.venv-v6\Lib\site-packages (from altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (4.26.0)
+Requirement already satisfied: fsspec>=2023.5.0 in .\.venv-v6\Lib\site-packages (from huggingface-hub<1.0,>=0.34.0->transformers<5,>=4.45->-r fintel_v6\requirements.txt (line 13)) (2026.9.0)
+Requirement already satisfied: psycopg-binary==3.3.9 in .\.venv-v6\Lib\site-packages (from psycopg[binary]<4,>=3.2->-r fintel_v6\requirements.txt (line 5)) (3.3.9)
+Requirement already satisfied: h11>=0.8 in .\.venv-v6\Lib\site-packages (from uvicorn<1,>=0.30.0->streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (0.16.0)
+Requirement already satisfied: wrapt<3,>=1.10 in .\.venv-v6\Lib\site-packages (from deprecated>=1.2.18->deltalake==1.5.0->-r fintel_v6\requirements.txt (line 3)) (2.5.2)
+Requirement already satisfied: zipp>=3.20 in .\.venv-v6\Lib\site-packages (from importlib_metadata>=1.0.0->delta-spark==3.3.2->-r fintel_v6\requirements.txt (line 2)) (4.1.2)
+Requirement already satisfied: lazy-importer>=0.1 in .\.venv-v6\Lib\site-packages (from importlib_metadata>=1.0.0->delta-spark==3.3.2->-r fintel_v6\requirements.txt (line 2)) (0.1.0)
+Requirement already satisfied: MarkupSafe>=2.0 in .\.venv-v6\Lib\site-packages (from jinja2->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (3.0.4)
+Requirement already satisfied: attrs>=22.2.0 in .\.venv-v6\Lib\site-packages (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (26.1.0)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in .\.venv-v6\Lib\site-packages (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (2025.9.1)
+Requirement already satisfied: referencing>=0.28.4 in .\.venv-v6\Lib\site-packages (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (0.37.0)
+Requirement already satisfied: rpds-py>=0.25.0 in .\.venv-v6\Lib\site-packages (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (2026.9.1)
+Requirement already satisfied: setuptools>=77.0.3 in .\.venv-v6\Lib\site-packages (from torch>=1.11.0->sentence-transformers<4,>=3.3->-r fintel_v6\requirements.txt (line 14)) (84.2.1)
+Requirement already satisfied: sympy>=1.13.3 in .\.venv-v6\Lib\site-packages (from torch>=1.11.0->sentence-transformers<4,>=3.3->-r fintel_v6\requirements.txt (line 14)) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in .\.venv-v6\Lib\site-packages (from torch>=1.11.0->sentence-transformers<4,>=3.3->-r fintel_v6\requirements.txt (line 14)) (3.6.1)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in .\.venv-v6\Lib\site-packages (from sympy>=1.13.3->torch>=1.11.0->sentence-transformers<4,>=3.3->-r fintel_v6\requirements.txt (line 14)) (1.3.0)
+Requirement already satisfied: joblib>=1.4.0 in .\.venv-v6\Lib\site-packages (from scikit-learn->sentence-transformers<4,>=3.3->-r fintel_v6\requirements.txt (line 14)) (1.6.0)
+Requirement already satisfied: threadpoolctl>=3.5.0 in .\.venv-v6\Lib\site-packages (from scikit-learn->sentence-transformers<4,>=3.3->-r fintel_v6\requirements.txt (line 14)) (3.8.0)
+Requirement already satisfied: cloudpickle>=3.0 in .\.venv-v6\Lib\site-packages (from joblib>=1.4.0->scikit-learn->sentence-transformers<4,>=3.3->-r fintel_v6\requirements.txt (line 14)) (3.1.3)
+[4/5] Downloading portable tools and initialising Kafka + PostgreSQL ...
+[fintel] Using existing Java 17: C:\Program Files\OpenLogic\jdk-17.0.20.8-hotspot
+[fintel] Java: C:\Program Files\OpenLogic\jdk-17.0.20.8-hotspot\bin\java.EXE
+[fintel] downloading winutils.exe ...
 
-Driver stacktrace:
-        at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2898)
-        at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2834)
-        at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2833)
-        at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62)
-        at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55)
-        at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49)
-        at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2833)
-        at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1253)
-        at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1253)
-        at scala.Option.foreach(Option.scala:407)
-        at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1253)
-        at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3102)
-        at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3036)
-        at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:3025)
-        at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:49)
-        at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:995)
-        at org.apache.spark.SparkContext.runJob(SparkContext.scala:2393)
-        at org.apache.spark.SparkContext.runJob(SparkContext.scala:2414)
-        at org.apache.spark.SparkContext.runJob(SparkContext.scala:2433)
-        at org.apache.spark.SparkContext.runJob(SparkContext.scala:2458)
-        at org.apache.spark.rdd.RDD.$anonfun$collect$1(RDD.scala:1049)
-        at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
-        at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
-        at org.apache.spark.rdd.RDD.withScope(RDD.scala:410)
-        at org.apache.spark.rdd.RDD.collect(RDD.scala:1048)
-        at org.apache.spark.sql.execution.SparkPlan.executeCollect(SparkPlan.scala:448)
-        at org.apache.spark.sql.Dataset.$anonfun$collectToPython$1(Dataset.scala:4149)
-        at org.apache.spark.sql.Dataset.$anonfun$withAction$2(Dataset.scala:4323)
-        at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:546)
-        at org.apache.spark.sql.Dataset.$anonfun$withAction$1(Dataset.scala:4321)
-        at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
-        at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
-        at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
-        at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
-        at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
-        at org.apache.spark.sql.Dataset.withAction(Dataset.scala:4321)
-        at org.apache.spark.sql.Dataset.collectToPython(Dataset.scala:4146)
-        at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-        at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
-        at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-        at java.base/java.lang.reflect.Method.invoke(Method.java:569)
-        at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
-        at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
-        at py4j.Gateway.invoke(Gateway.java:282)
-        at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
-        at py4j.commands.CallCommand.execute(CallCommand.java:79)
-        at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
-        at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: org.apache.spark.SparkException: Python worker failed to connect back.
-        at org.apache.spark.api.python.PythonWorkerFactory.createSimpleWorker(PythonWorkerFactory.scala:203)
-        at org.apache.spark.api.python.PythonWorkerFactory.create(PythonWorkerFactory.scala:109)
-        at org.apache.spark.SparkEnv.createPythonWorker(SparkEnv.scala:124)
-        at org.apache.spark.api.python.BasePythonRunner.compute(PythonRunner.scala:174)
-        at org.apache.spark.api.python.PythonRDD.compute(PythonRDD.scala:67)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.rdd.MapPartitionsRDD.compute(MapPartitionsRDD.scala:52)
-        at org.apache.spark.rdd.RDD.computeOrReadCheckpoint(RDD.scala:367)
-        at org.apache.spark.rdd.RDD.iterator(RDD.scala:331)
-        at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
-        at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
-        at org.apache.spark.scheduler.Task.run(Task.scala:141)
-        at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:621)
-        at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
-        at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
-        at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
-        at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:624)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        ... 1 more
-Caused by: java.net.SocketTimeoutException: Accept timed out
-        at java.base/sun.nio.ch.NioSocketImpl.timedAccept(NioSocketImpl.java:713)
-        at java.base/sun.nio.ch.NioSocketImpl.accept(NioSocketImpl.java:757)
-        at java.base/java.net.ServerSocket.implAccept(ServerSocket.java:675)
-        at java.base/java.net.ServerSocket.platformImplAccept(ServerSocket.java:641)
-        at java.base/java.net.ServerSocket.implAccept(ServerSocket.java:617)
-        at java.base/java.net.ServerSocket.implAccept(ServerSocket.java:574)
-        at java.base/java.net.ServerSocket.accept(ServerSocket.java:532)
-        at org.apache.spark.api.python.PythonWorkerFactory.createSimpleWorker(PythonWorkerFactory.scala:190)
-        ... 41 more
+Download blocked or failed: https://raw.githubusercontent.com/cdarlint/winutils/master/hadoop-3.3.5/bin/winutils.exe
+  HTTPError: HTTP Error 503: Service Unavailable
+Open the URL in your browser, save it as:
+  C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\tools\downloads\winutils.exe
+then run 1_setup.bat again.
 
-2026-12-06T22:58:59.774+05:30 INFO py4j.clientserver Closing down clientserver connection
-26/12/06 22:59:00 ERROR ShutdownHookManager: Exception while deleting Spark temp dir: C:\Users\2000209446\AppData\Local\Temp\spark-73c98361-4066-453c-9843-5aaabfd8cdd4
-java.io.IOException: Failed to delete: C:\Users\2000209446\AppData\Local\Temp\spark-73c98361-4066-453c-9843-5aaabfd8cdd4\userFiles-5e2a25c1-6986-4d93-a19f-8f5441049c3c\org.xerial.snappy_snappy-java-1.1.10.5.jar
-        at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:147)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:130)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:130)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:90)
-        at org.apache.spark.util.SparkFileUtils.deleteRecursively(SparkFileUtils.scala:121)
-        at org.apache.spark.util.SparkFileUtils.deleteRecursively$(SparkFileUtils.scala:120)
-        at org.apache.spark.util.Utils$.deleteRecursively(Utils.scala:1126)
-        at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4(ShutdownHookManager.scala:65)
-        at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4$adapted(ShutdownHookManager.scala:62)
-        at scala.collection.IndexedSeqOptimized.foreach(IndexedSeqOptimized.scala:36)
-        at scala.collection.IndexedSeqOptimized.foreach$(IndexedSeqOptimized.scala:33)
-        at scala.collection.mutable.ArrayOps$ofRef.foreach(ArrayOps.scala:198)
-        at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$2(ShutdownHookManager.scala:62)
-        at org.apache.spark.util.SparkShutdownHook.run(ShutdownHookManager.scala:214)
-        at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$2(ShutdownHookManager.scala:188)
-        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-        at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1928)
-        at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$1(ShutdownHookManager.scala:188)
-        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-        at scala.util.Try$.apply(Try.scala:213)
-        at org.apache.spark.util.SparkShutdownHookManager.runAll(ShutdownHookManager.scala:188)
-        at org.apache.spark.util.SparkShutdownHookManager$$anon$2.run(ShutdownHookManager.scala:178)
-        at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
-        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-26/12/06 22:59:00 ERROR ShutdownHookManager: Exception while deleting Spark temp dir: C:\Users\2000209446\AppData\Local\Temp\spark-73c98361-4066-453c-9843-5aaabfd8cdd4\userFiles-5e2a25c1-6986-4d93-a19f-8f5441049c3c
-java.io.IOException: Failed to delete: C:\Users\2000209446\AppData\Local\Temp\spark-73c98361-4066-453c-9843-5aaabfd8cdd4\userFiles-5e2a25c1-6986-4d93-a19f-8f5441049c3c\org.xerial.snappy_snappy-java-1.1.10.5.jar
-        at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:147)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursivelyUsingJavaIO(JavaUtils.java:130)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:117)
-        at org.apache.spark.network.util.JavaUtils.deleteRecursively(JavaUtils.java:90)
-        at org.apache.spark.util.SparkFileUtils.deleteRecursively(SparkFileUtils.scala:121)
-        at org.apache.spark.util.SparkFileUtils.deleteRecursively$(SparkFileUtils.scala:120)
-        at org.apache.spark.util.Utils$.deleteRecursively(Utils.scala:1126)
-        at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4(ShutdownHookManager.scala:65)
-        at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$4$adapted(ShutdownHookManager.scala:62)
-        at scala.collection.IndexedSeqOptimized.foreach(IndexedSeqOptimized.scala:36)
-        at scala.collection.IndexedSeqOptimized.foreach$(IndexedSeqOptimized.scala:33)
-        at scala.collection.mutable.ArrayOps$ofRef.foreach(ArrayOps.scala:198)
-        at org.apache.spark.util.ShutdownHookManager$.$anonfun$new$2(ShutdownHookManager.scala:62)
-        at org.apache.spark.util.SparkShutdownHook.run(ShutdownHookManager.scala:214)
-        at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$2(ShutdownHookManager.scala:188)
-        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-        at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1928)
-        at org.apache.spark.util.SparkShutdownHookManager.$anonfun$runAll$1(ShutdownHookManager.scala:188)
-        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-        at scala.util.Try$.apply(Try.scala:213)
-        at org.apache.spark.util.SparkShutdownHookManager.runAll(ShutdownHookManager.scala:188)
-        at org.apache.spark.util.SparkShutdownHookManager$$anon$2.run(ShutdownHookManager.scala:178)
-        at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
-        at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-2026-12-06T22:59:00.393+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=32 input=0 output=0 duration=5050.3ms {'pending': 0} ==========
-ERROR: The process with PID 20320 (child process of PID 44968) could not be terminated.
-Reason: There is no running instance of the task.
-SUCCESS: The process with PID 44968 (child process of PID 47328) has been terminated.
-SUCCESS: The process with PID 47328 (child process of PID 52052) has been terminated.
-2026-12-06T22:59:04.091+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=33 input=1 output=1 duration=4994.1ms {'pending': 0} ==========
-2026-12-06T22:59:05.357+05:30 WARNING __main__ RESTART engine previous exit=1
-2026-12-06T22:59:05.427+05:30 INFO __main__ START engine pid=21016
-2026-12-06T22:59:05.456+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=33 input=0 output=0 duration=5032.7ms {'pending': 0} ==========
-2026-12-06T22:59:09.155+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=34 input=0 output=0 duration=5029.7ms {'pending': 0} ==========
-2026-12-06T22:59:10.487+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=34 input=0 output=0 duration=5007.3ms {'pending': 0} ==========
-2026-12-06T22:59:14.179+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=35 input=1 output=1 duration=5016.2ms {'pending': 0} ==========
-2026-12-06T22:59:15.532+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=35 input=0 output=0 duration=5019.1ms {'pending': 0} ==========
-2026-12-06 22:59:16.886 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06 22:59:17.542 Please replace `use_container_width` with `width`.
-
-`use_container_width` will be removed after 2025-12-31.
-
-For `use_container_width=True`, use `width='stretch'`. For `use_container_width=False`, use `width='content'`.
-2026-12-06T22:59:19.190+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=36 input=0 output=0 duration=4997.0ms {'pending': 0} ==========
-:: loading settings :: url = jar:file:/C:/Users/2000209446/Downloads/Fintel/.venv-v6/Lib/site-packages/pyspark/jars/ivy-2.5.3.jar!/org/apache/ivy/core/settings/ivysettings.xml
-2026-12-06T22:59:20.619+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=36 input=0 output=0 duration=5057.2ms {'pending': 0} ==========
-Ivy Default Cache set to: C:\Users\2000209446\.ivy2\cache
-The jars for the packages stored in: C:\Users\2000209446\.ivy2\jars
-io.delta#delta-spark_2.12 added as a dependency
-org.apache.spark#spark-sql-kafka-0-10_2.12 added as a dependency
-:: resolving dependencies :: org.apache.spark#spark-submit-parent-b523dda0-afad-4f0e-ac74-a8e0d74c64b5;1.0
-        confs: [default]
-        found io.delta#delta-spark_2.12;3.3.2 in central
-        found io.delta#delta-storage;3.3.2 in central
-        found org.antlr#antlr4-runtime;4.9.3 in central
-        found org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.9 in central
-        found org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.9 in central
-        found org.apache.kafka#kafka-clients;3.4.1 in central
-        found org.lz4#lz4-java;1.8.0 in central
-        found org.xerial.snappy#snappy-java;1.1.10.5 in central
-        found org.slf4j#slf4j-api;2.0.7 in central
-        found org.apache.hadoop#hadoop-client-runtime;3.3.4 in central
-        found org.apache.hadoop#hadoop-client-api;3.3.4 in central
-        found commons-logging#commons-logging;1.1.3 in central
-        found com.google.code.findbugs#jsr305;3.0.0 in central
-        found org.apache.commons#commons-pool2;2.11.1 in central
-:: resolution report :: resolve 2271ms :: artifacts dl 201ms
-        :: modules in use:
-        com.google.code.findbugs#jsr305;3.0.0 from central in [default]
-        commons-logging#commons-logging;1.1.3 from central in [default]
-        io.delta#delta-spark_2.12;3.3.2 from central in [default]
-        io.delta#delta-storage;3.3.2 from central in [default]
-        org.antlr#antlr4-runtime;4.9.3 from central in [default]
-        org.apache.commons#commons-pool2;2.11.1 from central in [default]
-        org.apache.hadoop#hadoop-client-api;3.3.4 from central in [default]
-        org.apache.hadoop#hadoop-client-runtime;3.3.4 from central in [default]
-        org.apache.kafka#kafka-clients;3.4.1 from central in [default]
-        org.apache.spark#spark-sql-kafka-0-10_2.12;3.5.9 from central in [default]
-        org.apache.spark#spark-token-provider-kafka-0-10_2.12;3.5.9 from central in [default]
-        org.lz4#lz4-java;1.8.0 from central in [default]
-        org.slf4j#slf4j-api;2.0.7 from central in [default]
-        org.xerial.snappy#snappy-java;1.1.10.5 from central in [default]
-        ---------------------------------------------------------------------
-        |                  |            modules            ||   artifacts   |
-        |       conf       | number| search|dwnlded|evicted|| number|dwnlded|
-        ---------------------------------------------------------------------
-        |      default     |   14  |   0   |   0   |   0   ||   14  |   0   |
-        ---------------------------------------------------------------------
-:: retrieving :: org.apache.spark#spark-submit-parent-b523dda0-afad-4f0e-ac74-a8e0d74c64b5
-        confs: [default]
-        0 artifacts copied, 14 already retrieved (0kB/50ms)
-2026-12-06T22:59:24.251+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=37 input=1 output=1 duration=5041.7ms {'pending': 0} ==========
-Setting default log level to "WARN".
-To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
-2026-12-06T22:59:25.697+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=37 input=0 output=0 duration=5047.2ms {'pending': 0} ==========
-2026-12-06T22:59:29.284+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=38 input=0 output=0 duration=5012.5ms {'pending': 0} ==========
-2026-12-06T22:59:30.760+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=38 input=0 output=0 duration=5031.8ms {'pending': 0} ==========
-2026-12-06T22:59:34.336+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=39 input=1 output=1 duration=5047.4ms {'pending': 0} ==========
-2026-12-06T22:59:35.806+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=39 input=0 output=0 duration=5022.0ms {'pending': 0} ==========
-2026-12-06T22:59:39.361+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=40 input=0 output=0 duration=5014.6ms {'pending': 0} ==========
-2026-12-06T22:59:40.873+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=40 input=0 output=0 duration=5040.2ms {'pending': 0} ==========
-2026-12-06T22:59:44.372+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=41 input=1 output=1 duration=5005.4ms {'pending': 0} ==========
-2026-12-06T22:59:45.964+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=41 input=0 output=0 duration=5051.8ms {'pending': 0} ==========
-2026-12-06T22:59:49.381+05:30 INFO fintel_v6.audit.log ========== PRODUCER_NEWS | SUCCESS | batch=42 input=0 output=0 duration=5000.7ms {'pending': 0} ==========
-26/12/06 22:59:50 ERROR Inbox: Ignoring error
-java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
-        at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:677)
-        at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
-        at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
-        at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
-        at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
-        at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
-        at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-26/12/06 22:59:50 WARN Executor: Issue communicating with driver in heartbeater
-org.apache.spark.SparkException: Exception thrown in awaitResult: 
-        at org.apache.spark.util.SparkThreadUtils$.awaitResult(SparkThreadUtils.scala:56)
-        at org.apache.spark.util.ThreadUtils$.awaitResult(ThreadUtils.scala:310)
-        at org.apache.spark.rpc.RpcTimeout.awaitResult(RpcTimeout.scala:75)
-        at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:101)
-        at org.apache.spark.rpc.RpcEndpointRef.askSync(RpcEndpointRef.scala:85)
-        at org.apache.spark.storage.BlockManagerMaster.registerBlockManager(BlockManagerMaster.scala:80)
-        at org.apache.spark.storage.BlockManager.reregister(BlockManager.scala:642)
-        at org.apache.spark.executor.Executor.reportHeartBeat(Executor.scala:1240)
-        at org.apache.spark.executor.Executor.$anonfun$heartbeater$1(Executor.scala:296)
-        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
-        at org.apache.spark.util.Utils$.logUncaughtExceptions(Utils.scala:1928)
-        at org.apache.spark.Heartbeater$$anon$1.run(Heartbeater.scala:46)
-        at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
-        at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305)
-        at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305)
-        at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
-        at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
-        at java.base/java.lang.Thread.run(Thread.java:840)
-Caused by: java.lang.NullPointerException: Cannot invoke "org.apache.spark.storage.BlockManagerId.executorId()" because "idWithoutTopologyInfo" is null
-        at org.apache.spark.storage.BlockManagerMasterEndpoint.org$apache$spark$storage$BlockManagerMasterEndpoint$$register(BlockManagerMasterEndpoint.scala:677)
-        at org.apache.spark.storage.BlockManagerMasterEndpoint$$anonfun$receiveAndReply$1.applyOrElse(BlockManagerMasterEndpoint.scala:133)
-        at org.apache.spark.rpc.netty.Inbox.$anonfun$process$1(Inbox.scala:103)
-        at org.apache.spark.rpc.netty.Inbox.safelyCall(Inbox.scala:213)
-        at org.apache.spark.rpc.netty.Inbox.process(Inbox.scala:100)
-        at org.apache.spark.rpc.netty.MessageLoop.org$apache$spark$rpc$netty$MessageLoop$$receiveLoop(MessageLoop.scala:75)
-        at org.apache.spark.rpc.netty.MessageLoop$$anon$1.run(MessageLoop.scala:41)
-        ... 3 more
-2026-12-06T22:59:51.045+05:30 INFO fintel_v6.audit.log ========== PRODUCER_STOCK | SUCCESS | batch=42 input=0 output=0 duration=5044.2ms {'pending': 0} ==========
+Setup stopped. Fix the message above and run 1_setup.bat again - finished steps are skipped.
+Press any key to continue . . .
