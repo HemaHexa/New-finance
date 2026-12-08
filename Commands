@@ -1,38 +1,4 @@
 
-C:\Users\2000209446>dir C:\hadoop\bin\winutils.exe
- Volume in drive C has no label.
- Volume Serial Number is 56F3-EAA1
-
- Directory of C:\hadoop\bin
-
-02-11-2026  11:39           119,296 winutils.exe
-               1 File(s)        119,296 bytes
-               0 Dir(s)  199,702,323,200 bytes free
-
-C:\Users\2000209446>dir C:\hadoop\bin\hadoop.dll
- Volume in drive C has no label.
- Volume Serial Number is 56F3-EAA1
-
- Directory of C:\hadoop\bin
-
-02-11-2026  11:40            78,848 hadoop.dll
-               1 File(s)         78,848 bytes
-               0 Dir(s)  199,701,934,080 bytes free
-
-C:\Users\2000209446>set HADOOP_HOME=C:\hadoop
-
-C:\Users\2000209446>set hadoop.home.dir=C:\hadoop
-
-C:\Users\2000209446>set PATH=C:\hadoop\bin;%PATH%
-
-C:\Users\2000209446>cd /d "Users\2000209446\Desktop\Fintel-v6-local-windows
-The system cannot find the path specified.
-
-C:\Users\2000209446>cd /d "Users\2000209446\Desktop\Fintel-v6-local-windows\fintel"
-The system cannot find the path specified.
-
-C:\Users\2000209446>cd /d "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel"
-
 C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel>1_setup.bat
 ================================================================
  FinTel V6 local setup - no admin, no Docker, no PowerShell
@@ -327,6 +293,7 @@ Requirement already satisfied: cloudpickle>=3.0 in .\.venv-v6\Lib\site-packages 
 [4/5] Downloading portable tools and initialising Kafka + PostgreSQL ...
 [fintel] Using existing Java 17: C:\Program Files\OpenLogic\jdk-17.0.20.8-hotspot
 [fintel] Java: C:\Program Files\OpenLogic\jdk-17.0.20.8-hotspot\bin\java.EXE
+[fintel] winutils.exe exists but its SHA-256 does not match; downloading again
 [fintel] downloading winutils.exe ...
 
 Download blocked or failed: https://raw.githubusercontent.com/cdarlint/winutils/master/hadoop-3.3.5/bin/winutils.exe
