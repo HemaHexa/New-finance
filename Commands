@@ -1,308 +1,507 @@
+"""FinTel V6 local helper for restricted Windows laptops (no admin, no Docker, no PowerShell).
 
-C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel>1_setup.bat
-================================================================
- FinTel V6 local setup - no admin, no Docker, no PowerShell
- Everything is installed inside: C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel
-================================================================
-[1/5] Python: C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\tools\python\tools\python.exe
-[3/5] Installing Python packages - first run downloads about 1 GB ...
-WARNING: The following features are always enabled: truststore.
-Requirement already satisfied: pip in .\.venv-v6\Lib\site-packages (26.3)
-ERROR: Exception:
-Traceback (most recent call last):
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\cli\base_command.py", line 110, in _run_wrapper
-    status = _inner_run()
-             ^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\cli\base_command.py", line 103, in _inner_run
-    return self.run(options, args)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\cli\req_command.py", line 162, in wrapper
-    return func(self, options, args)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\commands\install.py", line 655, in run
-    requirement_set = resolver.resolve(
-                      ^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\resolution\resolvelib\resolver.py", line 103, in resolve
-    result = self._result = resolver.resolve(
-                            ^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\resolvelib\resolvers\resolution.py", line 601, in resolve
-    state = resolution.resolve(requirements, max_rounds=max_rounds)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\resolvelib\resolvers\resolution.py", line 434, in resolve
-    self._add_to_criteria(self.state.criteria, r, parent=None)
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\resolvelib\resolvers\resolution.py", line 150, in _add_to_criteria
-    if not criterion.candidates:
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\resolvelib\structs.py", line 194, in __bool__
-    return bool(self._sequence)
-           ^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\resolution\resolvelib\found_candidates.py", line 165, in __bool__
-    self._bool = any(self)
-                 ^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\resolution\resolvelib\found_candidates.py", line 149, in <genexpr>
-    return (c for c in iterator if id(c) not in self._incompatible_ids)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\resolution\resolvelib\found_candidates.py", line 95, in _iter_built_with_inserted
-    for version, func in infos:
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\resolution\resolvelib\factory.py", line 312, in iter_index_candidate_infos
-    result = self._finder.find_best_candidate(
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\package_finder.py", line 988, in find_best_candidate
-    candidates = self.find_all_candidates(project_name)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\package_finder.py", line 925, in find_all_candidates
-    page_candidates = list(page_candidates_it)
-                      ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\sources.py", line 195, in page_candidates
-    yield from self._candidates_from_page(self._link)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\package_finder.py", line 863, in process_project_url
-    index_response = self._link_collector.fetch_response(
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\collector.py", line 460, in fetch_response
-    return _get_index_content(
-           ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\collector.py", line 353, in _get_index_content
-    resp = _get_simple_response(
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\collector.py", line 153, in _get_simple_response
-    resp = session.get(url, headers=headers)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\requests\sessions.py", line 671, in get
-    return self.request("GET", url, params=params, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\network\session.py", line 545, in request
-    return super().request(method, url, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\requests\sessions.py", line 651, in request
-    resp = self.send(prep, **send_kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\requests\sessions.py", line 784, in send
-    r = adapter.send(request, **kwargs)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\cachecontrol\adapter.py", line 76, in send
-    resp = super().send(request, stream, timeout, verify, cert, proxies)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\requests\adapters.py", line 696, in send
-    resp = conn.urlopen(
-           ^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\urllib3\connectionpool.py", line 793, in urlopen
-    response = self._make_request(
-               ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\urllib3\connectionpool.py", line 470, in _make_request
-    self._validate_conn(conn)
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\urllib3\connectionpool.py", line 1125, in _validate_conn
-    conn.connect()
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\urllib3\connection.py", line 878, in connect
-    wrapped_socket, is_verified = _ssl_wrap_socket_and_match_hostname(
-                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\urllib3\connection.py", line 1042, in _ssl_wrap_socket_and_match_hostname
-    context.verify_mode = resolve_cert_reqs(cert_reqs)
-    ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\truststore\_api.py", line 333, in verify_mode
-    _original_super_SSLContext.verify_mode.__set__(  # type: ignore[attr-defined]
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\tools\python\tools\Lib\ssl.py", line 742, in verify_mode
-    super(SSLContext, SSLContext).verify_mode.__set__(self, value)
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\tools\python\tools\Lib\ssl.py", line 742, in verify_mode
-    super(SSLContext, SSLContext).verify_mode.__set__(self, value)
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\tools\python\tools\Lib\ssl.py", line 742, in verify_mode
-    super(SSLContext, SSLContext).verify_mode.__set__(self, value)
-  [Previous line repeated 475 more times]
-RecursionError: maximum recursion depth exceeded
-Requirement already satisfied: pip in .\.venv-v6\Lib\site-packages (26.3)
-ERROR: Exception:
-Traceback (most recent call last):
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\cli\base_command.py", line 110, in _run_wrapper
-    status = _inner_run()
-             ^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\cli\base_command.py", line 103, in _inner_run
-    return self.run(options, args)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\cli\req_command.py", line 162, in wrapper
-    return func(self, options, args)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\commands\install.py", line 655, in run
-    requirement_set = resolver.resolve(
-                      ^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\resolution\resolvelib\resolver.py", line 103, in resolve
-    result = self._result = resolver.resolve(
-                            ^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\resolvelib\resolvers\resolution.py", line 601, in resolve
-    state = resolution.resolve(requirements, max_rounds=max_rounds)
-            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\resolvelib\resolvers\resolution.py", line 434, in resolve
-    self._add_to_criteria(self.state.criteria, r, parent=None)
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\resolvelib\resolvers\resolution.py", line 150, in _add_to_criteria
-    if not criterion.candidates:
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\resolvelib\structs.py", line 194, in __bool__
-    return bool(self._sequence)
-           ^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\resolution\resolvelib\found_candidates.py", line 165, in __bool__
-    self._bool = any(self)
-                 ^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\resolution\resolvelib\found_candidates.py", line 149, in <genexpr>
-    return (c for c in iterator if id(c) not in self._incompatible_ids)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\resolution\resolvelib\found_candidates.py", line 95, in _iter_built_with_inserted
-    for version, func in infos:
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\resolution\resolvelib\factory.py", line 312, in iter_index_candidate_infos
-    result = self._finder.find_best_candidate(
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\package_finder.py", line 988, in find_best_candidate
-    candidates = self.find_all_candidates(project_name)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\package_finder.py", line 925, in find_all_candidates
-    page_candidates = list(page_candidates_it)
-                      ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\sources.py", line 195, in page_candidates
-    yield from self._candidates_from_page(self._link)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\package_finder.py", line 863, in process_project_url
-    index_response = self._link_collector.fetch_response(
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\collector.py", line 460, in fetch_response
-    return _get_index_content(
-           ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\collector.py", line 353, in _get_index_content
-    resp = _get_simple_response(
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\index\collector.py", line 153, in _get_simple_response
-    resp = session.get(url, headers=headers)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\requests\sessions.py", line 671, in get
-    return self.request("GET", url, params=params, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_internal\network\session.py", line 545, in request
-    return super().request(method, url, *args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\requests\sessions.py", line 651, in request
-    resp = self.send(prep, **send_kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\requests\sessions.py", line 784, in send
-    r = adapter.send(request, **kwargs)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\cachecontrol\adapter.py", line 76, in send
-    resp = super().send(request, stream, timeout, verify, cert, proxies)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\requests\adapters.py", line 696, in send
-    resp = conn.urlopen(
-           ^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\urllib3\connectionpool.py", line 793, in urlopen
-    response = self._make_request(
-               ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\urllib3\connectionpool.py", line 470, in _make_request
-    self._validate_conn(conn)
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\urllib3\connectionpool.py", line 1125, in _validate_conn
-    conn.connect()
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\urllib3\connection.py", line 878, in connect
-    wrapped_socket, is_verified = _ssl_wrap_socket_and_match_hostname(
-                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\urllib3\connection.py", line 1042, in _ssl_wrap_socket_and_match_hostname
-    context.verify_mode = resolve_cert_reqs(cert_reqs)
-    ^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\.venv-v6\Lib\site-packages\pip\_vendor\truststore\_api.py", line 333, in verify_mode
-    _original_super_SSLContext.verify_mode.__set__(  # type: ignore[attr-defined]
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\tools\python\tools\Lib\ssl.py", line 742, in verify_mode
-    super(SSLContext, SSLContext).verify_mode.__set__(self, value)
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\tools\python\tools\Lib\ssl.py", line 742, in verify_mode
-    super(SSLContext, SSLContext).verify_mode.__set__(self, value)
-  File "C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\tools\python\tools\Lib\ssl.py", line 742, in verify_mode
-    super(SSLContext, SSLContext).verify_mode.__set__(self, value)
-  [Previous line repeated 475 more times]
-RecursionError: maximum recursion depth exceeded
-Requirement already satisfied: truststore in .\.venv-v6\Lib\site-packages (0.10.5)
-Requirement already satisfied: pyspark==3.5.3 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 1)) (3.5.3)
-Requirement already satisfied: delta-spark==3.3.2 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 2)) (3.3.2)
-Requirement already satisfied: deltalake==1.5.0 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 3)) (1.5.0)
-Requirement already satisfied: kafka-python<3,>=2.3.3 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 4)) (2.3.3)
-Requirement already satisfied: psycopg<4,>=3.2 in .\.venv-v6\Lib\site-packages (from psycopg[binary]<4,>=3.2->-r fintel_v6\requirements.txt (line 5)) (3.3.9)
-Requirement already satisfied: psycopg-pool<4,>=3.2 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 6)) (3.3.3)
-Requirement already satisfied: requests<3,>=2.32 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 7)) (2.34.2)
-Requirement already satisfied: feedparser<7,>=6 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 8)) (6.0.14)
-Requirement already satisfied: python-dotenv<2,>=1 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 9)) (1.2.4)
-Requirement already satisfied: numpy<2,>=1.26 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 10)) (1.26.4)
-Requirement already satisfied: pandas<3,>=2.2 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 11)) (2.3.3)
-Requirement already satisfied: pyarrow<21,>=18 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 12)) (20.0.0)
-Requirement already satisfied: transformers<5,>=4.45 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 13)) (4.57.6)
-Requirement already satisfied: sentence-transformers<4,>=3.3 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 14)) (3.4.1)
-Requirement already satisfied: faiss-cpu<2,>=1.8 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 15)) (1.16.1)
-Requirement already satisfied: streamlit<2,>=1.68 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 16)) (1.68.0)
-Requirement already satisfied: plotly<7,>=5.24 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 17)) (6.9.0)
-Requirement already satisfied: pytest<9,>=8 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 18)) (8.4.2)
-Requirement already satisfied: psutil<8,>=6 in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 19)) (7.2.2)
-Requirement already satisfied: tzdata in .\.venv-v6\Lib\site-packages (from -r fintel_v6\requirements.txt (line 20)) (2026.6)
-Requirement already satisfied: py4j==0.10.9.7 in .\.venv-v6\Lib\site-packages (from pyspark==3.5.3->-r fintel_v6\requirements.txt (line 1)) (0.10.9.7)
-Requirement already satisfied: importlib_metadata>=1.0.0 in .\.venv-v6\Lib\site-packages (from delta-spark==3.3.2->-r fintel_v6\requirements.txt (line 2)) (10.2.0)
-Requirement already satisfied: arro3-core>=0.5.0 in .\.venv-v6\Lib\site-packages (from deltalake==1.5.0->-r fintel_v6\requirements.txt (line 3)) (0.9.1)
-Requirement already satisfied: deprecated>=1.2.18 in .\.venv-v6\Lib\site-packages (from deltalake==1.5.0->-r fintel_v6\requirements.txt (line 3)) (1.3.1)
-Requirement already satisfied: typing-extensions>=4.6 in .\.venv-v6\Lib\site-packages (from psycopg<4,>=3.2->psycopg[binary]<4,>=3.2->-r fintel_v6\requirements.txt (line 5)) (4.16.0)
-Requirement already satisfied: charset_normalizer<4,>=2 in .\.venv-v6\Lib\site-packages (from requests<3,>=2.32->-r fintel_v6\requirements.txt (line 7)) (3.5.3)
-Requirement already satisfied: idna<4,>=2.5 in .\.venv-v6\Lib\site-packages (from requests<3,>=2.32->-r fintel_v6\requirements.txt (line 7)) (3.21)
-Requirement already satisfied: urllib3<3,>=1.26 in .\.venv-v6\Lib\site-packages (from requests<3,>=2.32->-r fintel_v6\requirements.txt (line 7)) (2.8.0)
-Requirement already satisfied: certifi>=2023.5.7 in .\.venv-v6\Lib\site-packages (from requests<3,>=2.32->-r fintel_v6\requirements.txt (line 7)) (2026.11.20)
-Requirement already satisfied: feedparser-sgmllib<3,>=2 in .\.venv-v6\Lib\site-packages (from feedparser<7,>=6->-r fintel_v6\requirements.txt (line 8)) (2.1.0)
-Requirement already satisfied: python-dateutil>=2.8.2 in .\.venv-v6\Lib\site-packages (from pandas<3,>=2.2->-r fintel_v6\requirements.txt (line 11)) (4.0.0)
-Requirement already satisfied: pytz>=2020.1 in .\.venv-v6\Lib\site-packages (from pandas<3,>=2.2->-r fintel_v6\requirements.txt (line 11)) (2026.6)
-Requirement already satisfied: filelock in .\.venv-v6\Lib\site-packages (from transformers<5,>=4.45->-r fintel_v6\requirements.txt (line 13)) (4.3.3)
-Requirement already satisfied: huggingface-hub<1.0,>=0.34.0 in .\.venv-v6\Lib\site-packages (from transformers<5,>=4.45->-r fintel_v6\requirements.txt (line 13)) (0.36.2)
-Requirement already satisfied: packaging>=20.0 in .\.venv-v6\Lib\site-packages (from transformers<5,>=4.45->-r fintel_v6\requirements.txt (line 13)) (26.4)
-Requirement already satisfied: pyyaml>=5.1 in .\.venv-v6\Lib\site-packages (from transformers<5,>=4.45->-r fintel_v6\requirements.txt (line 13)) (6.0.4)
-Requirement already satisfied: regex!=2019.12.17 in .\.venv-v6\Lib\site-packages (from transformers<5,>=4.45->-r fintel_v6\requirements.txt (line 13)) (2026.12.6)
-Requirement already satisfied: tokenizers<=0.23.0,>=0.22.0 in .\.venv-v6\Lib\site-packages (from transformers<5,>=4.45->-r fintel_v6\requirements.txt (line 13)) (0.22.2)
-Requirement already satisfied: safetensors>=0.4.3 in .\.venv-v6\Lib\site-packages (from transformers<5,>=4.45->-r fintel_v6\requirements.txt (line 13)) (0.8.0)
-Requirement already satisfied: tqdm>=4.27 in .\.venv-v6\Lib\site-packages (from transformers<5,>=4.45->-r fintel_v6\requirements.txt (line 13)) (4.70.1)
-Requirement already satisfied: torch>=1.11.0 in .\.venv-v6\Lib\site-packages (from sentence-transformers<4,>=3.3->-r fintel_v6\requirements.txt (line 14)) (2.15.0)
-Requirement already satisfied: scikit-learn in .\.venv-v6\Lib\site-packages (from sentence-transformers<4,>=3.3->-r fintel_v6\requirements.txt (line 14)) (1.9.1)
-Requirement already satisfied: scipy in .\.venv-v6\Lib\site-packages (from sentence-transformers<4,>=3.3->-r fintel_v6\requirements.txt (line 14)) (1.17.1)
-Requirement already satisfied: Pillow in .\.venv-v6\Lib\site-packages (from sentence-transformers<4,>=3.3->-r fintel_v6\requirements.txt (line 14)) (13.0.0)
-Requirement already satisfied: altair!=5.4.0,!=5.4.1,<7,>=5.0.0 in .\.venv-v6\Lib\site-packages (from streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (6.4.0)
-Requirement already satisfied: click<9,>=7.0 in .\.venv-v6\Lib\site-packages (from streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (8.5.1)
-Requirement already satisfied: pydeck<1,>=0.8.0b4 in .\.venv-v6\Lib\site-packages (from streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (0.9.3)
-Requirement already satisfied: protobuf<8,>=5.26.1 in .\.venv-v6\Lib\site-packages (from streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (7.36.2)
-Requirement already satisfied: starlette<2,>=0.46.0 in .\.venv-v6\Lib\site-packages (from streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (1.10.0)
-Requirement already satisfied: uvicorn<1,>=0.30.0 in .\.venv-v6\Lib\site-packages (from streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (0.56.0)
-Requirement already satisfied: anyio<5,>=4.0.0 in .\.venv-v6\Lib\site-packages (from streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (4.16.0)
-Requirement already satisfied: python-multipart<1,>=0.0.10 in .\.venv-v6\Lib\site-packages (from streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (0.0.34)
-Requirement already satisfied: websockets<18,>=12.0.0 in .\.venv-v6\Lib\site-packages (from streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (17.4)
-Requirement already satisfied: itsdangerous<3,>=2.1.2 in .\.venv-v6\Lib\site-packages (from streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (2.2.0)
-Requirement already satisfied: watchdog<8,>=2.1.5 in .\.venv-v6\Lib\site-packages (from streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (7.1.1)
-Requirement already satisfied: narwhals>=1.15.1 in .\.venv-v6\Lib\site-packages (from plotly<7,>=5.24->-r fintel_v6\requirements.txt (line 17)) (2.30.0)
-Requirement already satisfied: colorama>=0.4 in .\.venv-v6\Lib\site-packages (from pytest<9,>=8->-r fintel_v6\requirements.txt (line 18)) (0.4.6)
-Requirement already satisfied: iniconfig>=1 in .\.venv-v6\Lib\site-packages (from pytest<9,>=8->-r fintel_v6\requirements.txt (line 18)) (2.3.1)
-Requirement already satisfied: pluggy<2,>=1.5 in .\.venv-v6\Lib\site-packages (from pytest<9,>=8->-r fintel_v6\requirements.txt (line 18)) (1.7.0)
-Requirement already satisfied: pygments>=2.7.2 in .\.venv-v6\Lib\site-packages (from pytest<9,>=8->-r fintel_v6\requirements.txt (line 18)) (2.21.0)
-Requirement already satisfied: jinja2 in .\.venv-v6\Lib\site-packages (from altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (3.1.6)
-Requirement already satisfied: jsonschema>=4.18.0 in .\.venv-v6\Lib\site-packages (from altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (4.26.0)
-Requirement already satisfied: fsspec>=2023.5.0 in .\.venv-v6\Lib\site-packages (from huggingface-hub<1.0,>=0.34.0->transformers<5,>=4.45->-r fintel_v6\requirements.txt (line 13)) (2026.9.0)
-Requirement already satisfied: psycopg-binary==3.3.9 in .\.venv-v6\Lib\site-packages (from psycopg[binary]<4,>=3.2->-r fintel_v6\requirements.txt (line 5)) (3.3.9)
-Requirement already satisfied: h11>=0.8 in .\.venv-v6\Lib\site-packages (from uvicorn<1,>=0.30.0->streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (0.16.0)
-Requirement already satisfied: wrapt<3,>=1.10 in .\.venv-v6\Lib\site-packages (from deprecated>=1.2.18->deltalake==1.5.0->-r fintel_v6\requirements.txt (line 3)) (2.5.2)
-Requirement already satisfied: zipp>=3.20 in .\.venv-v6\Lib\site-packages (from importlib_metadata>=1.0.0->delta-spark==3.3.2->-r fintel_v6\requirements.txt (line 2)) (4.1.2)
-Requirement already satisfied: lazy-importer>=0.1 in .\.venv-v6\Lib\site-packages (from importlib_metadata>=1.0.0->delta-spark==3.3.2->-r fintel_v6\requirements.txt (line 2)) (0.1.0)
-Requirement already satisfied: MarkupSafe>=2.0 in .\.venv-v6\Lib\site-packages (from jinja2->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (3.0.4)
-Requirement already satisfied: attrs>=22.2.0 in .\.venv-v6\Lib\site-packages (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (26.1.0)
-Requirement already satisfied: jsonschema-specifications>=2023.03.6 in .\.venv-v6\Lib\site-packages (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (2025.9.1)
-Requirement already satisfied: referencing>=0.28.4 in .\.venv-v6\Lib\site-packages (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (0.37.0)
-Requirement already satisfied: rpds-py>=0.25.0 in .\.venv-v6\Lib\site-packages (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit<2,>=1.68->-r fintel_v6\requirements.txt (line 16)) (2026.9.1)
-Requirement already satisfied: setuptools>=77.0.3 in .\.venv-v6\Lib\site-packages (from torch>=1.11.0->sentence-transformers<4,>=3.3->-r fintel_v6\requirements.txt (line 14)) (84.2.1)
-Requirement already satisfied: sympy>=1.13.3 in .\.venv-v6\Lib\site-packages (from torch>=1.11.0->sentence-transformers<4,>=3.3->-r fintel_v6\requirements.txt (line 14)) (1.14.0)
-Requirement already satisfied: networkx>=2.5.1 in .\.venv-v6\Lib\site-packages (from torch>=1.11.0->sentence-transformers<4,>=3.3->-r fintel_v6\requirements.txt (line 14)) (3.6.1)
-Requirement already satisfied: mpmath<1.4,>=1.1.0 in .\.venv-v6\Lib\site-packages (from sympy>=1.13.3->torch>=1.11.0->sentence-transformers<4,>=3.3->-r fintel_v6\requirements.txt (line 14)) (1.3.0)
-Requirement already satisfied: joblib>=1.4.0 in .\.venv-v6\Lib\site-packages (from scikit-learn->sentence-transformers<4,>=3.3->-r fintel_v6\requirements.txt (line 14)) (1.6.0)
-Requirement already satisfied: threadpoolctl>=3.5.0 in .\.venv-v6\Lib\site-packages (from scikit-learn->sentence-transformers<4,>=3.3->-r fintel_v6\requirements.txt (line 14)) (3.8.0)
-Requirement already satisfied: cloudpickle>=3.0 in .\.venv-v6\Lib\site-packages (from joblib>=1.4.0->scikit-learn->sentence-transformers<4,>=3.3->-r fintel_v6\requirements.txt (line 14)) (3.1.3)
-[4/5] Downloading portable tools and initialising Kafka + PostgreSQL ...
-[fintel] Using existing Java 17: C:\Program Files\OpenLogic\jdk-17.0.20.8-hotspot
-[fintel] Java: C:\Program Files\OpenLogic\jdk-17.0.20.8-hotspot\bin\java.EXE
-[fintel] winutils.exe exists but its SHA-256 does not match; downloading again
-[fintel] downloading winutils.exe ...
+Run through the .bat files in the project root; they call this with the venv Python.
 
-Download blocked or failed: https://raw.githubusercontent.com/cdarlint/winutils/master/hadoop-3.3.5/bin/winutils.exe
-  HTTPError: HTTP Error 503: Service Unavailable
-Open the URL in your browser, save it as:
-  C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel\tools\downloads\winutils.exe
-then run 1_setup.bat again.
+    python windows\\fintel_local.py setup        download portable tools, init PostgreSQL/Kafka, write .env.v6
+    python windows\\fintel_local.py start-infra  start PostgreSQL and Kafka in the background
+    python windows\\fintel_local.py stop-infra   stop them
+    python windows\\fintel_local.py status       show what is running
 
-Setup stopped. Fix the message above and run 1_setup.bat again - finished steps are skipped.
-Press any key to continue . . .
+Everything lives inside the project folder (tools\\ and data-local\\). Nothing is
+installed system-wide, no registry keys or services are created, and no admin
+rights are needed. Every download is checked against a pinned SHA-256. If the
+network blocks a download, save the file from a browser into tools\\downloads\\
+under the file name printed in the error and run setup again.
+"""
+import configparser
+import hashlib
+import os
+import secrets
+import shutil
+import socket
+import subprocess
+import sys
+import tarfile
+import time
+import urllib.request
+import zipfile
+from pathlib import Path
 
-C:\Users\2000209446\Desktop\Fintel-v6-local-windows\fintel>
+ROOT = Path(__file__).resolve().parents[1]
+TOOLS = ROOT / 'tools'
+DOWNLOADS = TOOLS / 'downloads'
+LOCAL = ROOT / 'data-local'
+LOGS = LOCAL / 'logs'
+CFG = ROOT / 'windows' / 'local.cfg'
+WINDOWS = os.name == 'nt'
+KAFKA_CLUSTER_ID = 'MkU3OEVBNTcwNTJENDM2Qk'
+
+# name -> (url, file name in tools\downloads, sha256)
+ARTIFACTS = {
+    'jdk': ('https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1+2/'
+            'OpenJDK17U-jdk_x64_windows_hotspot_17.0.21.1_2.zip',
+            'OpenJDK17U-jdk_x64_windows_hotspot_17.0.21.1_2.zip',
+            'eafba0944f777abdc74d5aad16049c9b5a1275b6ce99e2939ba9f7f3e6f08c87'),
+    'kafka': ('https://archive.apache.org/dist/kafka/3.9.1/kafka_2.13-3.9.1.tgz', 'kafka_2.13-3.9.1.tgz',
+              'dd4399816e678946cab76e3bd1686103555e69bc8f2ab8686cda71aa15bc31a3'),
+    'postgres': ('https://get.enterprisedb.com/postgresql/postgresql-16.16-1-windows-x64-binaries.zip',
+                 'postgresql-16.16-1-windows-x64-binaries.zip',
+                 '5c0d06f3d26a929ecb36dd931409f1e51a4181355794a259b90aae8bffc57a9f'),
+    'winutils': ('https://raw.githubusercontent.com/cdarlint/winutils/master/hadoop-3.3.5/bin/winutils.exe',
+                 'winutils.exe', 'a0ca6e358357c41ef56ebdb02c38e4a4d55da7ca7a13001678bb2ef7d644adea'),
+    'hadoop_dll': ('https://raw.githubusercontent.com/cdarlint/winutils/master/hadoop-3.3.5/bin/hadoop.dll',
+                   'hadoop.dll', 'd3dd64afdc85f2a7eb5345abf2ecaa744b0a157de40859313337d47f81ee1c7b'),
+}
+MAVEN = 'https://repo1.maven.org/maven2/'
+JARS = {  # Delta Lake + Spark Kafka connector, the jars Spark would otherwise fetch through Ivy at startup
+    'io/delta/delta-spark_2.12/3.3.2/delta-spark_2.12-3.3.2.jar':
+        '4e92085d5d794cf949c50bb665b91384857cad58680c2d0bfc9c7ad353e98e85',
+    'io/delta/delta-storage/3.3.2/delta-storage-3.3.2.jar':
+        'c096975a2ca97ccc9b4005aa5cce16c9ac3903139d340da6665b66ace67d7c36',
+    'org/apache/spark/spark-sql-kafka-0-10_2.12/3.5.3/spark-sql-kafka-0-10_2.12-3.5.3.jar':
+        '195a2bb70a614d75cf81530ead790b20d9c1e7d4ae5b424048d0e0c41c14dc9c',
+    'org/apache/spark/spark-token-provider-kafka-0-10_2.12/3.5.3/spark-token-provider-kafka-0-10_2.12-3.5.3.jar':
+        'bcdeb0839671c9032d07be21d19b02faaa556369a7b3ab1a568ce34071b6ce53',
+    'org/apache/kafka/kafka-clients/3.4.1/kafka-clients-3.4.1.jar':
+        '9d0a9058c8ede79db6e54ae378ed16fe8d1bead2894635a4aa6aa0b7981668c6',
+    'org/apache/commons/commons-pool2/2.11.1/commons-pool2-2.11.1.jar':
+        'ea0505ee7515e58b1ac0e686e4d1a5d9f7d808e251a61bc371aa0595b9963f83',
+}
+NSE_FILES = {'NSE_EQUITY_CSV': ('https://archives.nseindia.com/content/equities/EQUITY_L.csv', 'EQUITY_L.csv'),
+             'NIFTY50_CSV': ('https://www.niftyindices.com/IndexConstituent/ind_nifty50list.csv', 'ind_nifty50list.csv')}
+
+
+# ------------------------------------------------------------------ helpers
+def say(msg):
+    print('[fintel] ' + msg, flush=True)
+
+
+def config():
+    c = configparser.ConfigParser()
+    c.read_dict({'postgres': {'mode': 'portable', 'port': '55432', 'existing_database_url': ''},
+                 'kafka': {'port': '9092', 'heap': '768m'},
+                 'spark': {'cores': 'auto', 'driver_memory': '3g'},
+                 'model': {'download_finbert': 'true'},
+                 'paths': {'bin_override_postgres': ''}})
+    if CFG.exists():
+        c.read(CFG, encoding='utf-8')
+    return c
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for block in iter(lambda: f.read(1 << 20), b''):
+            h.update(block)
+    return h.hexdigest()
+
+
+def fetch(url, name, digest=None, required=True):
+    """Download once into tools\\downloads (or reuse a file the user placed there)."""
+    DOWNLOADS.mkdir(parents=True, exist_ok=True)
+    target = DOWNLOADS / name
+    if target.exists() and (digest is None or sha256(target) == digest):
+        return target
+    if target.exists():
+        say(f'{name} exists but its SHA-256 does not match; downloading again')
+    tmp = target.with_suffix(target.suffix + '.part')
+    say(f'downloading {name} ...')
+    try:
+        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (FinTel local setup)'})
+        with urllib.request.urlopen(req, timeout=60) as r, open(tmp, 'wb') as f:
+            shutil.copyfileobj(r, f, 1 << 20)
+    except Exception as exc:
+        tmp.unlink(missing_ok=True)
+        if not required:
+            say(f'optional download failed ({type(exc).__name__}); continuing')
+            return None
+        raise SystemExit(f'\nDownload blocked or failed: {url}\n  {type(exc).__name__}: {exc}\n'
+                         f'Open the URL in your browser, save it as:\n  {target}\nthen run 1_setup.bat again.')
+    if digest and sha256(tmp) != digest:
+        tmp.unlink(missing_ok=True)
+        raise SystemExit(f'SHA-256 mismatch for {name}; the proxy may have altered it. Download it manually to {target}.')
+    os.replace(tmp, target)
+    return target
+
+
+# Parts of the PostgreSQL zip we never need. pgAdmin 4 also has paths longer than
+# Windows' 260-character limit, which would make extraction fail.
+SKIP_PARTS = ('/pgAdmin 4/', '/StackBuilder/', '/doc/', '/symbols/')
+
+
+def extract(archive, dest, strip_top=True):
+    """Extract zip/tgz into dest, removing the single top-level folder."""
+    if dest.exists():
+        return dest
+    tmp = dest.with_name(dest.name + '.extracting')
+    shutil.rmtree(tmp, ignore_errors=True)
+    tmp.mkdir(parents=True)
+    say(f'extracting {archive.name} ...')
+    if archive.name.endswith(('.tgz', '.tar.gz')):
+        with tarfile.open(archive) as t:
+            t.extractall(tmp, filter='data') if hasattr(tarfile, 'data_filter') else t.extractall(tmp)
+    else:
+        with zipfile.ZipFile(archive) as z:
+            z.extractall(tmp, [m for m in z.namelist() if not any(part in '/' + m for part in SKIP_PARTS)])
+    inner = list(tmp.iterdir())
+    src = inner[0] if strip_top and len(inner) == 1 and inner[0].is_dir() else tmp
+    shutil.move(str(src), str(dest))
+    shutil.rmtree(tmp, ignore_errors=True)
+    return dest
+
+
+def port_open(port, host='127.0.0.1'):
+    with socket.socket() as s:
+        s.settimeout(0.5)
+        return s.connect_ex((host, port)) == 0
+
+
+def wait_port(port, seconds, what):
+    deadline = time.monotonic() + seconds
+    while time.monotonic() < deadline:
+        if port_open(port):
+            return True
+        time.sleep(1)
+    raise SystemExit(f'{what} did not open port {port} within {seconds}s; see {LOGS}')
+
+
+def exe(name):
+    return name + '.exe' if WINDOWS else name
+
+
+def java():
+    home = TOOLS / 'jdk'
+    if (home / 'bin' / exe('java')).exists():
+        return str(home / 'bin' / exe('java'))
+    found = shutil.which('java')
+    if not found:
+        raise SystemExit('Java not found; run 1_setup.bat')
+    return found
+
+
+def pg_bin():
+    override = config()['paths']['bin_override_postgres'].strip()
+    return Path(override) if override else TOOLS / 'pgsql' / 'bin'
+
+
+def detached():
+    if WINDOWS:
+        return dict(creationflags=subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.DETACHED_PROCESS
+                    | subprocess.CREATE_NO_WINDOW, close_fds=True)
+    return dict(start_new_session=True, close_fds=True)
+
+
+def read_env():
+    env = {}
+    path = ROOT / '.env.v6'
+    if path.exists():
+        for line in path.read_text(encoding='utf-8').splitlines():
+            if '=' in line and not line.lstrip().startswith('#'):
+                k, v = line.split('=', 1)
+                env[k.strip()] = v.strip()
+    return env
+
+
+def write_env(updates):
+    """Update .env.v6 in place (created from .env.v6.example), keeping other lines."""
+    path = ROOT / '.env.v6'
+    if not path.exists():
+        shutil.copyfile(ROOT / '.env.v6.example', path)
+    lines = path.read_text(encoding='utf-8').splitlines()
+    seen = set()
+    for i, line in enumerate(lines):
+        key = line.split('=', 1)[0].strip()
+        if '=' in line and key in updates:
+            lines[i] = f'{key}={updates[key]}'
+            seen.add(key)
+    lines += [f'{k}={v}' for k, v in updates.items() if k not in seen]
+    path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
+
+# ------------------------------------------------------------------ setup steps
+def setup_java():
+    if WINDOWS:
+        existing_java = shutil.which('java')
+ 
+        if existing_java:
+            java_path = Path(existing_java).resolve()
+            java_home = java_path.parent.parent
+ 
+            result = subprocess.run(
+                [existing_java, '-version'],
+                capture_output=True,
+                text=True
+            )
+ 
+            version_output = result.stdout + result.stderr
+ 
+            if result.returncode == 0 and 'version "17.' in version_output:
+                os.environ['JAVA_HOME'] = str(java_home)
+                os.environ['PATH'] = (
+                    str(java_home / 'bin') + os.pathsep +
+                    os.environ.get('PATH', '')
+                )
+                say('Using existing Java 17: ' + str(java_home))
+            else:
+                extract(fetch(*ARTIFACTS['jdk']), TOOLS / 'jdk')
+        else:
+            extract(fetch(*ARTIFACTS['jdk']), TOOLS / 'jdk')
+ 
+    say('Java: ' + java())
+
+
+def setup_hadoop():
+    if not WINDOWS:
+        return
+    bin_dir = TOOLS / 'hadoop' / 'bin'
+    bin_dir.mkdir(parents=True, exist_ok=True)
+    for key in ('winutils', 'hadoop_dll'):
+        src = fetch(*ARTIFACTS[key])
+        if not (bin_dir / src.name).exists():
+            shutil.copyfile(src, bin_dir / src.name)
+    say('Hadoop winutils ready (needed by Spark on Windows)')
+
+
+def setup_jars():
+    folder = TOOLS / 'jars'
+    folder.mkdir(parents=True, exist_ok=True)
+    for path, digest in JARS.items():
+        name = path.rsplit('/', 1)[1]
+        if not (folder / name).exists():
+            shutil.copyfile(fetch(MAVEN + path, name, digest), folder / name)
+    say(f'Spark jars ready in {folder} (no Maven/Ivy download at runtime)')
+
+
+def kafka_properties(port):
+    data = (LOCAL / 'kafka').as_posix()
+    return '\n'.join([
+        'process.roles=broker,controller', 'node.id=1',
+        f'controller.quorum.voters=1@127.0.0.1:{port + 1}',
+        f'listeners=PLAINTEXT://127.0.0.1:{port},CONTROLLER://127.0.0.1:{port + 1}',
+        f'advertised.listeners=PLAINTEXT://127.0.0.1:{port}',
+        'controller.listener.names=CONTROLLER', 'inter.broker.listener.name=PLAINTEXT',
+        'listener.security.protocol.map=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT',
+        f'log.dirs={data}', 'num.partitions=3', 'auto.create.topics.enable=false',
+        'offsets.topic.replication.factor=1', 'transaction.state.log.replication.factor=1',
+        'transaction.state.log.min.isr=1', 'log.retention.hours=72', ''])
+
+
+def kafka_cmd(main, *args):
+    cfg = config()
+    libs = str(TOOLS / 'kafka' / 'libs' / '*')  # wildcard classpath avoids "input line is too long"
+    LOGS.mkdir(parents=True, exist_ok=True)
+    return [java(), '-Xms256m', '-Xmx' + cfg['kafka']['heap'], '-Duser.timezone=Asia/Kolkata',
+            f'-Dkafka.logs.dir={LOGS.as_posix()}', f'-Dlog4j.configuration=file:{(TOOLS / "kafka" / "config" / "log4j.properties").as_posix()}',
+            '-cp', libs, main, *args]
+
+
+def setup_kafka():
+    extract(fetch(*ARTIFACTS['kafka']), TOOLS / 'kafka')
+    port = int(config()['kafka']['port'])
+    props = LOCAL / 'kafka-server.properties'
+    LOCAL.mkdir(parents=True, exist_ok=True)
+    props.write_text(kafka_properties(port), encoding='utf-8')
+    if not (LOCAL / 'kafka' / 'meta.properties').exists():
+        say('formatting Kafka KRaft storage ...')
+        subprocess.run(kafka_cmd('kafka.tools.StorageTool', 'format', '-t', KAFKA_CLUSTER_ID, '-c', str(props)),
+                       check=True, cwd=ROOT)
+    say(f'Kafka ready (KRaft, 127.0.0.1:{port}, 3 partitions, RF 1)')
+
+
+def setup_postgres():
+    cfg = config()['postgres']
+    if cfg['mode'].strip().lower() == 'existing':
+        url = cfg['existing_database_url'].strip()
+        if not url:
+            raise SystemExit('windows\\local.cfg: postgres mode=existing needs existing_database_url')
+        write_env({'DATABASE_URL': url})
+        say('Using existing PostgreSQL from local.cfg')
+        return
+    if WINDOWS and not config()['paths']['bin_override_postgres'].strip():
+        extract(fetch(*ARTIFACTS['postgres']), TOOLS / 'pgsql')
+    port = int(cfg['port'])
+    data = LOCAL / 'pgdata'
+    env = read_env()
+    password = env.get('POSTGRES_PASSWORD', '')
+    if not password or password == 'CHANGE_ME':
+        password = secrets.token_hex(16)  # hex: no URL-encoding problems
+    if not (data / 'PG_VERSION').exists():
+        say('initialising PostgreSQL cluster (user fintel) ...')
+        pw = LOCAL / 'pw.tmp'
+        pw.write_text(password, encoding='utf-8')
+        try:
+            subprocess.run([str(pg_bin() / exe('initdb')), '-D', str(data), '-U', 'fintel', '-A', 'scram-sha-256',
+                            '--pwfile', str(pw), '-E', 'UTF8', '--locale=C'], check=True)
+        finally:
+            pw.unlink(missing_ok=True)
+    write_env({'POSTGRES_DB': 'fintel', 'POSTGRES_USER': 'fintel', 'POSTGRES_PASSWORD': password,
+               'DATABASE_URL': f'postgresql://fintel:{password}@127.0.0.1:{port}/fintel'})
+    start_postgres()
+    env = dict(os.environ, PGPASSWORD=password)
+    exists = subprocess.run([str(pg_bin() / exe('psql')), '-h', '127.0.0.1', '-p', str(port), '-U', 'fintel', '-d', 'postgres',
+                             '-tAc', "SELECT 1 FROM pg_database WHERE datname='fintel'"],
+                            env=env, capture_output=True, text=True, check=True).stdout.strip()
+    if exists != '1':
+        subprocess.run([str(pg_bin() / exe('createdb')), '-h', '127.0.0.1', '-p', str(port), '-U', 'fintel', 'fintel'],
+                       env=env, check=True)
+    say(f'PostgreSQL ready (127.0.0.1:{port}, database fintel; password stored in .env.v6)')
+
+
+def setup_nse():
+    found = {}
+    for key, (url, name) in NSE_FILES.items():
+        path = fetch(url, name, None, required=False)
+        if path:
+            found[key] = str(path)
+    if found:
+        write_env(found)
+        say('NSE registry CSVs cached as offline fallback')
+    else:
+        say('NSE registry not reachable now; startup will retry online (see README if it stays blocked)')
+
+
+def setup_model():
+    if config()['model']['download_finbert'].strip().lower() != 'true':
+        return
+    os.environ.setdefault('HF_HOME', str(TOOLS / 'hf-home'))
+    try:
+        from huggingface_hub import snapshot_download
+        snapshot_download('ProsusAI/finbert', ignore_patterns=['*.h5', '*.msgpack', '*.ot', 'flax_*', 'tf_*', 'rust_*'])
+        from transformers import AutoModelForSequenceClassification, AutoTokenizer
+        AutoTokenizer.from_pretrained('ProsusAI/finbert'); AutoModelForSequenceClassification.from_pretrained('ProsusAI/finbert')
+        write_env({'HF_HUB_OFFLINE': '1'})
+        say('FinBERT (ProsusAI/finbert) cached in tools\\hf-home; runtime works offline')
+    except Exception as exc:
+        write_env({'HF_HUB_OFFLINE': '0'})
+        say(f'FinBERT download failed ({type(exc).__name__}). See README "FinBERT behind a proxy".')
+
+
+def write_paths_bat():
+    """Environment for every .bat: portable Java, winutils, Spark jars, model cache."""
+    cfg = config()
+    cores = cfg['spark']['cores'].strip()
+    if cores == 'auto':
+        cores = str(max(1, min(4, os.cpu_count() or 2)))
+    lines = ['@echo off', 'rem Generated by windows\\fintel_local.py setup - do not edit, edit local.cfg instead.']
+    if (TOOLS / 'jdk').exists():
+        lines += [f'set "JAVA_HOME={TOOLS / "jdk"}"', 'set "PATH=%JAVA_HOME%\\bin;%PATH%"']
+    if (TOOLS / 'hadoop').exists():
+        lines += [f'set "HADOOP_HOME={TOOLS / "hadoop"}"', 'set "PATH=%HADOOP_HOME%\\bin;%PATH%"']
+    venv_python = ROOT / '.venv-v6' / 'Scripts' / 'python.exe'
+    lines += [f'set "SPARK_LOCAL_JARS_DIR={TOOLS / "jars"}"', f'set "HF_HOME={TOOLS / "hf-home"}"',
+              f'set "PYSPARK_PYTHON={venv_python}"', f'set "PYSPARK_DRIVER_PYTHON={venv_python}"',
+              f'set "FINTEL_LOG_DIR={LOGS}"', f'set "SPARK_MASTER_DEFAULT=local[{cores}]"',
+              f'set "SPARK_DRIVER_MEMORY_DEFAULT={cfg["spark"]["driver_memory"]}"',
+              f'set "FINTEL_CORES={cores}"',
+              'set "PYTHONUTF8=1"', 'set "TOKENIZERS_PARALLELISM=false"']
+    (ROOT / 'windows' / 'paths.bat').write_text('\r\n'.join(lines) + '\r\n', encoding='utf-8')
+
+
+def setup():
+    for d in (TOOLS, DOWNLOADS, LOCAL, LOGS):
+        d.mkdir(parents=True, exist_ok=True)
+    setup_java()
+    setup_hadoop()
+    setup_jars()
+    setup_kafka()
+    setup_postgres()
+    setup_nse()
+    setup_model()
+    write_paths_bat()
+    say('setup complete')
+
+
+# ------------------------------------------------------------------ run control
+def pid_file(name):
+    return LOCAL / f'{name}.pid'
+
+
+def start_postgres():
+    cfg = config()['postgres']
+    if cfg['mode'].strip().lower() == 'existing':
+        return
+    port = int(cfg['port'])
+    if port_open(port):
+        return
+    LOGS.mkdir(parents=True, exist_ok=True)
+    say('starting PostgreSQL ...')
+    subprocess.run([str(pg_bin() / exe('pg_ctl')), '-D', str(LOCAL / 'pgdata'), '-l', str(LOGS / 'postgres.log'), '-w', '-t', '60',
+                    '-o', f'-p {port} -c listen_addresses=127.0.0.1 -c timezone=Asia/Kolkata -c max_connections=60'
+                    + ('' if WINDOWS else f" -c unix_socket_directories='{LOCAL}'"),
+                    'start'], check=True, stdin=subprocess.DEVNULL, **detached())
+    wait_port(port, 60, 'PostgreSQL')
+
+
+def start_kafka():
+    port = int(config()['kafka']['port'])
+    if port_open(port):
+        return
+    say('starting Kafka (logs in data-local\\logs\\kafka.out) ...')
+    out = open(LOGS / 'kafka.out', 'ab')
+    p = subprocess.Popen(kafka_cmd('kafka.Kafka', str(LOCAL / 'kafka-server.properties')), cwd=ROOT,
+                         stdout=out, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, **detached())
+    pid_file('kafka').write_text(str(p.pid))
+    wait_port(port, 180, 'Kafka')
+
+
+def start_infra():
+    start_postgres()
+    start_kafka()
+    say('infrastructure running')
+
+
+def kill(pid, force):
+    if WINDOWS:
+        subprocess.run(['taskkill', '/PID', str(pid), '/T'] + (['/F'] if force else []), capture_output=True)
+    else:
+        import signal
+        try:
+            os.kill(pid, signal.SIGKILL if force else signal.SIGTERM)
+        except ProcessLookupError:
+            pass
+
+
+def alive(pid):
+    if WINDOWS:
+        out = subprocess.run(['tasklist', '/FI', f'PID eq {pid}', '/NH'], capture_output=True, text=True).stdout
+        return str(pid) in out
+    try:
+        os.kill(pid, 0)
+        return True
+    except OSError:
+        return False
+
+
+def stop_infra():
+    pid = pid_file('kafka')
+    if pid.exists():
+        n = int(pid.read_text())
+        say('stopping Kafka ...')
+        kill(n, WINDOWS)  # a console-less Java process on Windows only stops with /F
+        for _ in range(20):
+            if not alive(n):
+                break
+            time.sleep(1)
+        else:
+            kill(n, True)  # Kafka recovers its logs on the next start
+        pid.unlink(missing_ok=True)
+    cfg = config()['postgres']
+    if cfg['mode'].strip().lower() != 'existing' and (LOCAL / 'pgdata' / 'postmaster.pid').exists():
+        say('stopping PostgreSQL ...')
+        subprocess.run([str(pg_bin() / exe('pg_ctl')), '-D', str(LOCAL / 'pgdata'), '-m', 'fast', '-w', 'stop'])
+    say('infrastructure stopped (data kept in data-local\\)')
+
+
+def status():
+    cfg = config()
+    for name, port in (('PostgreSQL', int(cfg['postgres']['port'])), ('Kafka', int(cfg['kafka']['port'])),
+                       ('Dashboard', 8501)):
+        say(f'{name:<11} 127.0.0.1:{port}  {"UP" if port_open(port) else "down"}')
+
+
+if __name__ == '__main__':
+    commands = {'setup': setup, 'start-infra': start_infra, 'stop-infra': stop_infra, 'status': status,
+                'write-paths': write_paths_bat}
+    if len(sys.argv) != 2 or sys.argv[1] not in commands:
+        raise SystemExit('usage: fintel_local.py ' + '|'.join(commands))
+    commands[sys.argv[1]]()
